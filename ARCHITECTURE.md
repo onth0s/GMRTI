@@ -57,8 +57,33 @@ architectures within declared domains.
 
 **Aa.13 Allegorical Polyphony (Allegory)**: A concrete, domain-bounded
 polyphonic-encoding path whose intermediate nodes and edges reside in an
-accessible operational domain, preserving destination-isomorphism with an
-abstract target concept to reduce transmission entropy.
+accessible operational domain, preserving relational structure via a
+structure-preserving morphism (functor) to an abstract target concept to reduce
+transmission entropy.
+
+**Aa.14 Domain Risk Coefficient (DRC)**: The domain-assigned risk posture
+calibrating interpretive charity and verification depth across Generative,
+Refinement, and Audit modes (§3a.4, §3c.2).
+
+**Aa.15 Minimal Intelligibility Bootstrap (MIB & CZP)**: The two-layer decoding
+substrate — framework-independent Minimal Substrate plus the Covenant Zero
+Protocol bootstrapping the GMRTI Primitive Covenant (§2e.5).
+
+**Aa.16 Boundary-Tracing Encapsulation (BTE)**: Containment wrapper enclosing
+localized repairs with declared interface edges — opaque to live edit
+propagation and transparent to audit scans (§2h).
+
+**Aa.17 Dynamic Re-Anchoring**: Smoothed moving-average stabilization of
+Artifact Anchors under gradual drift paired with a discrete Paradigm-Shift Reset
+Gate for discontinuous Axiomatic replacement (§4b.3).
+
+**Aa.18 Federated Graph & Artifact Anchor**: Distributed institutional semantic
+topology stabilized by externalized textual anchors and an active Maintenance
+Covenant (§2d).
+
+**Aa.19 Topological Consistency Audit (TCA)**: Adversarial consistency protocol
+auditing declared subgraphs for mutual-exclusion violations and bad-faith repair
+refusal (§3g.4).
 
 ```diagram LR
 TITLE: GMRTI Irreducible Domain Entities

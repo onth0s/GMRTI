@@ -10,13 +10,15 @@ dependency_boundary:
   - GMRTI-OPERATIONAL-ACTION-THRESHOLD
 invariants:
   - >-
-      Measured quantitatively using the Behavioral Convergence Proxy (Path-Count
-      metric).
+      Defined as prior-weighted Shannon entropy over compatible quotient classes
+      relative to a mutually ratified, frozen, add-only probe suite (with
+      unweighted Hartley log-count as the uniform-prior upper bound).
   - >-
-      For a single covenant pair the path count measures pairwise
-      reconstruction divergence; it estimates intrinsic signal entropy only
-      under the zero-charity Minimal Substrate posture (DRC 1.0) along
-      combined Path-Stripping Probes (§2f.5iv).
+      Global unsatisfiability hands off via paraconsistent Minimal Unsatisfiable
+      Core (MUC) and Maximal Consistent Subset (MCS) localization to Stage 3/4.
+  - >-
+      Estimated operationally via the Behavioral Convergence Proxy (two-sided
+      confounded estimator analogous to Shannon cross-entropy under prior P).
   - >-
       Graph-Space Partitioning Axiom: under Audit-Mode exact equivalence
       (epsilon = 0 on a declared finite operational probe suite), candidate

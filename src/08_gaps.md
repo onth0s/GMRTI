@@ -46,18 +46,22 @@ G_R \text{ compatible with } S\}|$) would count raw compatible reconstructed
 graph topologies, presupposing an individuation criterion for distinct,
 non-isomorphic edge-configurations without engaging the metaagnostic boundary.
 - *Resolution (The Partition-Structure Axiom)*: Under Audit-Mode exact
-  equivalence ($\varepsilon = 0$ on a declared, frozen, add-only operational
-  probe suite), functional equivalence is transitive and discretizes candidate
-  receiving covenant graph space into a genuine quotient partition of
-  equivalence classes $\{[G_R]\}$: two topologies $G_1, G_2$ belong to the same
-  class ($[G_1] = [G_2]$) if and only if they license indistinguishable
-  downstream operational inferences across all declared probes. A class $[G_R]$
-  is compatible with $S$ iff at least one representative $G \in [G_R]$ satisfies
-  $S$. Under tolerance-bounded comosí ($\varepsilon > 0$), functional congruence
-  is reflexive and symmetric but non-transitive, inducing a tolerance covering
-  of overlapping neighborhoods rather than disjoint equivalence classes. The set
-  $\{[G_R]\}$ in $H_s(S)$ is strictly defined at the $\varepsilon = 0$
-  Audit-Mode quotient level.
+  equivalence ($\varepsilon = 0$ on a mutually ratified, frozen, add-only
+  operational probe suite $\Pi$, where the receiver or auditor may inject
+  distinguishing probes up to DRC coverage to prevent trivialization),
+  functional equivalence is transitive and discretizes candidate receiving
+  covenant graph space into a genuine quotient partition of equivalence classes
+  $\{[G_R]\}$: two topologies $G_1, G_2$ belong to the same class ($[G_1] =
+  [G_2]$) if and only if they license indistinguishable downstream operational
+  inferences across all probes in $\Pi$. A class $[G_R]$ is compatible with $S$
+  iff at least one representative $G \in [G_R]$ satisfies $S$ (if no global
+  class satisfies $S$, paraconsistent MUC/MCS localization isolates the
+  contradiction for Stage 3/4 repair per §1a.6). Under tolerance-bounded comosí
+  ($\varepsilon > 0$), functional congruence is reflexive and symmetric but
+  non-transitive, inducing a tolerance covering of overlapping neighborhoods
+  rather than disjoint equivalence classes. The prior-weighted Shannon entropy
+  $H_s(S \mid \Pi, P)$ (and its uniform-prior Hartley upper bound) is strictly
+  defined at the $\varepsilon = 0$ Audit-Mode quotient level.
 - *Operational Alignment*: This quotient partition grounds the Behavioral
   Convergence Proxy (Path-Count Metric) directly in the topology, bounding
   Hartley entropy to finite, operationally distinguishable classes without
@@ -121,5 +125,5 @@ bedrock, and shows exactly where the next round of testing belongs.
 
 **8c.2** Future iterations of the GMRTI progress by systematically resolving
     these contentions through the Ratified Execution Protocol, graduating
-    provisional mitigations into stable architectural invariants only after
-    adversarial survival.
+    provisional mitigations to `[STABLE]` authorial closure only after review
+    and transitive `Ma.3` dependency closure (`METHODOLOGY.md`).

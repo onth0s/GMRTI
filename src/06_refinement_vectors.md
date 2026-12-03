@@ -48,12 +48,15 @@ helpful examples, so you have to check that every cut is genuinely redundant.
 5. **Irreducibility Check**: After each full iteration, explicitly identify
    which axiomatic commitments have been preserved, which have been silently
    replaced, and whether replacements represent genuine improvements or
-   undetected covenant intrusions by the LLM's own priors. This check must
-   include: (a) a word-for-word comparison of all vocabulary definitions against
-   the preceding pass, since definitional softening is the most invisible form
-   of covenant intrusion; and (b) a length-and-redundancy audit of all working
-   artifacts in the repository's `refinery/` workspace, since Refinery
-   compression is a confirmed failure mode.
+   undetected covenant intrusions by the LLM's own priors — **provided that
+   rejecting a Mirror critique as covenant intrusion cites a concrete violated
+   invariant or distinguishing operational probe** (preventing unfalsifiable
+   confirmation-bias dismissal). This check must include: (a) a word-for-word
+   comparison of all vocabulary definitions against the preceding pass, since
+   definitional softening is the most invisible form of covenant intrusion; and
+   (b) a length-and-redundancy audit of all working artifacts in the
+   repository's `refinery/` workspace, since Refinery compression is a confirmed
+   failure mode.
 6. **Return to step 1** with the refined declaration.
 
 ```diagram
@@ -104,12 +107,17 @@ preservation.
 
 **The Compression Burden-of-Proof Rule**: To distinguish legitimate editorial
 tightening from destructive compression, GMRTI establishes a symmetric
-burden-of-proof standard. Within the canonical treatise, an alternative path is
-protected only when it carries an explicit route-independence annotation or
-structural tag (`[ALLEGORY]`, `[PLAIN]`, or distinct intermediate structure);
-untagged duplicate restatements may be pruned. Conversely, cutting an annotated
-or demonstrably route-independent path is legitimate only when at least one of
-the following holds: (1) the removed path is demonstrated under Core Path
+burden-of-proof standard bounded by a **Context-Budget & Marginal-Utility Cap**.
+Within the canonical treatise, an alternative polyphonic path is protected only
+when it carries an explicit route-independence annotation (`[ALLEGORY]` or
+distinct intermediate structure; `[PLAIN]` blocks are separately retained for
+lossy accessibility in `PEBBLE.md`, not as epistemic polyphonic paths); untagged
+duplicate restatements may be pruned. Furthermore, polyphonic expansion is
+capped when marginal entropy reduction falls below the reader/agentic
+context-budget threshold (preventing monotonic bloat from degrading
+comprehension and agentic context windows). Conversely, cutting a protected,
+route-independent path within budget is legitimate only when at least one of the
+following holds: (1) the removed path is demonstrated under Core Path
 Minimization (§2f.6) to be both *destination-isomorphic* and
 *non-route-independent* with a surviving path (proving true duplicate
 redundancy); (2) the content is demonstrated false, contradictory, or orphaned
@@ -172,9 +180,10 @@ drifted.
 
 - **6c.2i** Treats past documents as Covenant Declarations from a *t₁* covenant
     that may differ significantly from the current *t₂* covenant.
-- **6c.2ii** Performs Generative Reconstruction on those documents, attempting
-    to recover the *t₁* edge-structure rather than projecting the *t₂*
-    interpretation onto it.
+- **6c.2ii** Performs Generative Reconstruction on those documents against
+    **frozen $t_1$ behavioral predictions and worked test cases** archived
+    alongside the notes, surfacing internal consistency gaps and covenant drift
+    without assuming an uncorrupted $t_1$ oracle.
 - **6c.2iii** Produces a divergence report identifying where *t₁* and *t₂*
     edge-structures conflict — which is a direct map of the covenant's drift
     over the intervening period.

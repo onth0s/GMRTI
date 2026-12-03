@@ -20,6 +20,8 @@ inductive EdgeType where
   | Normative
   | Identity
   | Referential
+  | Excludes
+  | Mereological
   | Structural
   deriving DecidableEq, Repr
 

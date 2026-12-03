@@ -20,12 +20,14 @@ practical work.
     has been localized to the Axiomatic layer and confirmed as irreducible —
     meaning the parties genuinely differ in foundational commitments rather than
     in their understanding of each other (§3f).
-- **3a.1iii** *Cost-Bounded Termination*: further refinement would exceed the
-    DRC-adjusted benefit threshold. In low-risk domains, a weaker comosí may be
-    rationally sufficient even when deeper repair remains theoretically
-    possible. This condition prevents the framework from becoming
-    self-consuming: a method that cannot say "enough for now" is
-    indistinguishable from a method that cannot act. `[STABLE]`
+- **3a.1iii** *Cost-Bounded Termination*: the observed marginal divergence
+    reduction over the last $m$ probes or repair cycles falls below a
+    domain-declared operational effort budget (time, friction, or retry cap
+    $k_{\max}$). In low-risk domains, a weaker comosí may be rationally
+    sufficient even when deeper repair remains theoretically possible. This
+    condition prevents the framework from becoming self-consuming: a method that
+    cannot say "enough for now" is indistinguishable from a method that cannot
+    act. `[STABLE]`
 
 **3a.2** Distinguishing 3a.1i from 3a.1ii is one of the framework's most
     demanding practical challenges. Distinguishing either from 3a.1iii is
@@ -127,14 +129,19 @@ can see what you are building on.
     to the rest of the covenant.
 - **3b.1iii** Flagging any regions the transmitting party suspects may be
     Anchor-Only Subgraphs in the receiving covenant.
-- **3b.1iv** Applying Polyphonic Encoding to any claim suspected of operating at
-    the Structural or Axiomatic layer — providing multiple independent routes to
-    the same semantic destination.
-- **3b.1v** `[STABLE]` Stage 1 applies only the Tier 1 Coarse Cut
+- **3b.1iv** Applying Polyphonic Encoding proactively to any recognized or
+    declared claim suspected of operating at the Structural or Axiomatic layer —
+    providing multiple independent routes to the same semantic destination (and
+    applying it retroactively whenever Stage 3 surfaces an unrecognized
+    axiom per §2f.4iii).
+- **3b.1v** `[STABLE]` Stage 1 mandates *at least* the Tier 1 Coarse Cut
   (Inferential / Causal / Other) in Refinement and Audit modes (moderate-to-high
   DRC) for initial Covenant Declaration orientation; in Generative Mode (low
-  DRC), taxonomy tagging at declaration is optional. Tier 2 8-type granularity
-  is strictly deferred to Stage 3 JIT-OM divergence resolution.
+  DRC), taxonomy tagging at declaration is optional. Tier 2 10-type granularity
+  is strictly deferred to Stage 3 JIT-OM divergence resolution by default,
+  except under the **Opt-In Upfront Edge-Forcing Rule**: an author may
+  proactively annotate load-bearing claims with Tier 2 operators in Stage 1
+  (§2g.7) when shared primitive training warrants preemptive disambiguation.
 
 
 **3b.2** Covenant Declaration is not a demand for agreement. It is a demand for
@@ -153,16 +160,17 @@ can see what you are building on.
 guessing; second, use what you already know to fill in the gaps and write down
 every spot where you had to guess.
 
-**3c.1** Stage 2 is temporally divided to resolve the tension between pure
-    reception and active interpretation:
-- **3c.1i (Mirror Mapping Phase):** The receiving party operates strictly as a
-  Rationally Agnostic Mirror, suspending interpretive charity to passively map
-  the transmitting party's declared edges exactly as stated, identifying
-  structural gaps.
-- **3c.1ii (Generative Bridging Phase):** Interpretive charity is calibrated to
-  the active DRC and re-engaged. The receiver uses their own covenant's
-  topology to build active bridges and scaffolds across the gaps identified
-  during the Mirror Mapping Phase. `[STABLE]`
+**3c.1** Stage 2 is structured as a **two-pass explicit assumption-tagging
+    discipline** (rather than claiming literal human suspension of involuntary
+    top-down language processing):
+- **3c.1i (Mirror Audit Pass):** The receiving party audits the transmitting
+  party's declared edges strictly against what is written, explicitly tagging
+  every inference not directly licensed by the text as an *unstated assumption*
+  or structural gap.
+- **3c.1ii (Generative Bridging Pass):** Interpretive charity is calibrated to
+  the active DRC and applied explicitly. The receiver uses their own covenant's
+  topology to build active bridges and scaffolds across the gaps tagged in the
+  Mirror Audit Pass. `[STABLE]`
 
 **3c.2 — The Domain Risk Coefficient (DRC)** `[STABLE]`
 
@@ -240,9 +248,16 @@ disagree at the deepest level.
     were in fact downstream effects of surface failures.
 - **3d.2ii** Once Surface divergences are resolved, the process repeats at the
     Structural layer.
-- **3d.2iii** Only after exhausting Surface and Structural repairs does the
-    process proceed to the Axiomatic layer — because declaring Irreducibility
-    prematurely is one of the framework's most consequential error modes.
+- **3d.2iii** Only after exhausting Surface and Structural repairs — or
+    triggering the **Axiomatic Escalation Short-Circuit** — does the process
+    proceed to the Axiomatic layer, because declaring Irreducibility prematurely
+    is one of the framework's most consequential error modes.
+- **3d.2iv (Axiomatic Escalation Short-Circuit)**: To prevent greedy local
+    patching of surface symptoms caused by a single root clash, if divergences
+    recur across $\ge k_{\text{esc}}$ distinct surface sites sharing a common
+    upstream dependency — or if local surface repairs generate mutually
+    conflicting constraints — localization short-circuits directly to the
+    Structural or Axiomatic layer.
 
 **3d.3** At each layer, the divergence type is identified and named explicitly.
     Naming the type is not merely taxonomic — it determines the appropriate
@@ -283,10 +298,11 @@ connects two ideas.
     transmission's purposes. This is a JIT-OM operation applied at the edge-type
     level rather than the concept-type level.
 - **3e.1iv** *Temporal Drift Repair (Archival Reconstruction)*: the encoding
-    party's earlier state, reconstructed via documentation or the Temporal
-    Stranger protocol (Section 6c), must be consulted to re-establish the
-    original *t₁* edge-structure. The receiver must then distinguish between
-    what has drifted and what was originally transmitted.
+    party's earlier state is audited via the Temporal Stranger protocol (Section
+    6c) against **frozen $t_1$ behavioral predictions and worked test cases**
+    archived alongside the notes — testing internal consistency and surfacing
+    drift against frozen outputs rather than assuming an uncorrupted $t_1$
+    oracle.
 - **3e.1v** *Meta-DRC Divergence Repair (DRC Negotiation & Defaulting)*
     `[PROVISIONAL]`: The parties pause the primary transmission and explicitly
     negotiate the DRC for the domain (multi-party protocol, deferred beyond the
@@ -322,8 +338,10 @@ Terminated, Irreducible}` with a domain-declared retry budget $k_{\max} \ge 1$:
   and resets rejection count).
 - `reject(proposal)`: `Under-Review -> Active` if `reject_count < k_max`
   (triggers alternative routing); when `reject_count == k_max`, transitions to
-  `Irreducible` (§3f.1) if localized to the Axiomatic layer with evidence
-  complete, or `Terminated` (§3a.1iii) otherwise.
+  `Terminated` (`Cost-Bounded / Budget Exhausted`, §3a.1iii). Exhausting
+  `k_max` never directly implies `Irreducible`: entering `Irreducible` (§3f.1)
+  requires positive mutual confirmation of incompatible axiomatic premises plus
+  the Stage 5 evidence package.
 - `pause(scope)`: `Active -> Paused` (halts primary traversal; initiates
   localized diagnostic probe).
 - `resume()`: `Paused -> Active` (restores traversal following diagnostic or
@@ -343,7 +361,7 @@ TITLE: Content–Protocol Stratification State Machine
 | Performative Act | Transition | Condition / Guard |
 | `propose(target, edge_type)` | Active -> Under-Review | Submits candidate repair or edge typing |
 | `accept(proposal)` | Under-Review -> Active | Ratifies typing; resets rejection count |
-| `reject(proposal)` | Under-Review -> Active / Terminated / Irreducible | Retries if `reject_count < k_max`; else `Irreducible` (Axiomatic) or `Terminated` |
+| `reject(proposal)` | Under-Review -> Active / Terminated | Retries if `reject_count < k_max`; else `Terminated` (Budget Exhausted, §3a.1iii) |
 | `pause(scope)` | Active -> Paused | Halts primary traversal for localized probe |
 | `resume()` | Paused -> Active | Restores traversal after repair ratification |
 | `default(drc_level)` | Under-Review / Paused -> Active | Enforces highest staked DRC on meta-dispute |
@@ -360,17 +378,20 @@ TITLE: Content–Protocol Stratification State Machine
 
 ### 3f — Stage 5: Irreducibility Declaration `[STABLE]`
 `[PLAIN]` Stage 5 is an honest stalemate: if you have tested every repair down
-to bedrock and still disagree, you name it as a real difference in values rather
-than a wording mix-up.
+to bedrock and still disagree, you name it as a real difference in foundational
+commitments or values rather than a wording mix-up.
 
-**3f.1** If localization reaches the Axiomatic layer and the divergence survives
-    all repair attempts — including mandatory Polyphonic Encoding of the
-    axiomatic claims in question — an Irreducibility Declaration is issued: a
-    formal acknowledgment that the divergence is not a transmission failure but
-    a genuine difference in foundational commitments. A valid declaration
+**3f.1** If localization reaches the Axiomatic layer and both parties positively
+    confirm incompatible foundational premises after exhausting Surface,
+    Structural, and mandatory Axiomatic Polyphonic Encoding repairs, an
+    Irreducibility Declaration is issued: a formal acknowledgment that the
+    divergence is not a transmission failure but a genuine difference in
+    foundational commitments (logical, ontological, epistemological, or value
+    axioms). Mere exhaustion of the retry budget $k_{\max}$ produces
+    Cost-Bounded Termination (§3a.1iii), not Irreducibility. A valid declaration
     requires an explicit **evidence package**: Surface/Structural repairs
     attempted, polyphonic paths tested, Path-Stripping Probe results, and
-    exhaustion of the $k_{\max}$ retry budget.
+    mutually ratified statements of the incompatible axiomatic premises.
 
 **3f.2** The Irreducibility Declaration has significant practical consequences:
     `[PROVISIONAL]`
@@ -406,9 +427,12 @@ DIVERGENCE: Treating irreducibility as permanent dogma or issuing it prematurely
 `[PLAIN]` Don't polish forever. Stop refining once the extra effort costs more
 than the remaining risk of misunderstanding.
 
-**3g.1** Recursive refinement is not meant to continue indefinitely. A GMRTI
-    process should stop when the expected epistemic gain from one more cycle
-    falls below the DRC-adjusted cost of continuing.
+**3g.1** Recursive refinement is not meant to continue indefinitely. Because
+    undetected divergence is uncomputable under metaagnosticism, a GMRTI process
+    uses an **empirical marginal-yield stopping rule**: stop when observed
+    divergence reduction over the last $m$ probes or repair cycles falls below a
+    domain-declared operational effort budget (time, friction, or $k_{\max}$),
+    rather than attempting to convert epistemic bits into human attention units.
 
 **3g.2** This principle is not a retreat from rigor. It is a way of preserving
     rigor against self-consuming refinement. A framework that can never say

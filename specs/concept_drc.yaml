@@ -7,6 +7,8 @@ intent: >-
 dependencies:
   - GMRTI-COVENANT
   - GMRTI-ENTROPY
+dependency_boundary:
+  - GMRTI-OPERATIONAL-ACTION-THRESHOLD
 invariants:
   - >-
       DRC values range continuously from 0.0 (conversational, low consequence)

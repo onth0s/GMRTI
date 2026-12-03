@@ -8,20 +8,23 @@ words. The GMRTI gives you the tools to tell the difference.
 **7a.1** The GMCR (General Method for Conflict Resolution) is the primary
     downstream application of the GMRTI. Its logical dependency:
 
-- **7a.1i** Conflict resolution, as conventionally practiced, cannot distinguish
-    between conflicts rooted in genuine value disagreement and conflicts rooted
-    in transmission failure masquerading as value disagreement.
-- **7a.1ii** Without this distinction, resolution attempts are systematically
-    mis-targeted: applying negotiation and compromise to what is actually an
-    Anchor-Only Subgraph, or applying clarification to what is actually an
-    Axiomatic divergence.
-- **7a.1iii** The GMRTI provides the diagnostic apparatus for making this
-    distinction — specifically through Divergence Localization and the
-    Irreducibility Declaration [provisional dependency boundary: §3f.2].
-- **7a.1iv** The GMCR therefore presupposes the GMRTI: it can only begin its
-    proper work once the GMRTI has established whether the conflict is, at root,
-    a transmission failure or a genuine value conflict [provisional dependency
-    boundary: §3f.2].
+- **7a.1i** Conflict resolution, as conventionally practiced, cannot cleanly
+    separate five distinct conflict sources: (1) transmission failure
+    masquerading as substantive dispute, (2) axiomatic disagreement (spanning
+    logical, ontological, epistemological, and value commitments), (3)
+    empirical/evidential disagreement over unobserved facts, (4) zero-sum
+    material scarcity, and (5) strategic incentive traps (such as Prisoner's
+    Dilemmas where rational defection dominates despite perfect understanding).
+- **7a.1ii** Without isolating transmission failure first, resolution attempts
+    are systematically mis-targeted: applying negotiation or mechanism design to
+    an Anchor-Only Subgraph, or applying semantic clarification to an Axiomatic,
+    empirical, scarcity, or incentive conflict.
+- **7a.1iii** The GMRTI provides the diagnostic apparatus for isolating source
+    (1) — specifically through Divergence Localization and the Irreducibility
+    Declaration [provisional dependency boundary: §3f.2].
+- **7a.1iv** The GMCR therefore presupposes the GMRTI: it can only target
+    sources (2)–(5) accurately once the GMRTI has ruled out or repaired
+    transmission failure [provisional dependency boundary: §3f.2].
 
 **7a.2** In its logical dependency, the GMCR presupposes the GMRTI's diagnostic
     separation (§7a.1iv); in live operation, the two run in an interleaved
@@ -35,11 +38,11 @@ It doesn't solve one single disagreement — it gives humanity the basic
 coordination tools needed to solve big problems together and survive.
 
 **7b.1** The civilizational stakes of the GMRTI/GMCR project rest on the
-    hypothesis that civilizations self-destruct before achieving the
-    coordination required for survival — and that this self-destruction is not
-    primarily the result of resource scarcity or malice but of the systematic
-    inability to distinguish fixable miscommunication from genuine value
-    conflict at scale.
+    hypothesis that civilizations fail to achieve the coordination required for
+    survival not solely from resource scarcity, strategic incentive traps, or
+    malice, but also because the systematic inability to separate fixable
+    miscommunication from genuine axiomatic, empirical, and material conflicts
+    amplifies every other coordination failure at scale.
 
 **7b.2** Under this hypothesis, the Fermi Paradox's silence is at least
     partially explained by the near-universal failure of civilizations to
@@ -87,11 +90,12 @@ just talking past each other.
 
 **7c.3** The GMRTI's actual and achievable ambition is **accurate
     disagreement**: the capacity to determine, efficiently and reliably, whether
-    a given conflict is rooted in resolvable transmission failure or irreducible
-    value difference — and to act accordingly. This is the contribution to the
-    GMCR. This is the civilization-level intervention. Not universal
-    understanding, but the consistent ability to know *what we are actually
-    disagreeing about*. `[STABLE]`
+    a given conflict is rooted in resolvable transmission failure or in a
+    non-semantic driver (axiomatic commitment, empirical dispute, material
+    scarcity, or incentive structure) — and to act accordingly. This is the
+    contribution to the GMCR. This is the civilization-level intervention. Not
+    universal understanding, but the consistent ability to know *what we are
+    actually disagreeing about*. `[STABLE]`
 
 ```mirror probe
 TITLE: Accurate Disagreement vs. Consensus
@@ -140,37 +144,41 @@ covenant convergence and DRC-bounded operational congruence per §3c.3
 participating covenants. `[PROVISIONAL]`
 
 **7d.2 — The 7-Tuple Specification Architecture** A complete CPD operationalizes
-an abstraction through seven irreducible structural components:
+an abstraction through **seven canonical specification facets** (chosen for
+operational clarity rather than formal algebraic minimality, as $\Omega
+\subseteq \Sigma$ and $I$ acts as safety predicates over $\langle P, \Sigma, T
+\rangle$):
     $$\operatorname{CPD} = \langle P, \Sigma, T, I, E, Y, \Omega \rangle$$
-- **Preconditions ($P$)**: The irreducible environmental, institutional, and
-  semantic substrate required before instantiation can occur.
+- **Preconditions ($P$)**: The environmental, institutional, and semantic
+  substrate required before instantiation can occur.
 - **State Space ($\Sigma$)**: The differentiated set of operational states
-  through which the instantiated abstraction passes.
-- **Transition Function ($T$)**: The permitted input-driven state transitions
-  ($T : \Sigma \times \text{Inputs} \rightarrow \Sigma$, where $\text{Inputs}$
-  is the domain-declared action/event set), constitutive of operational
-  chronology.
-- **Invariants ($I$)**: Conditions that mechanically hold throughout execution,
-  not dependent on agent goodwill.
+  through which the instantiated abstraction passes (including error and dispute
+  states).
+- **Transition Relation ($T$)**: A **non-deterministic, multi-agent transition
+  relation** $T \subseteq \Sigma \times \text{Actors} \times \text{Inputs}
+  \times \mathcal{P}(\Sigma)$, supporting concurrent actor inputs, timeouts,
+  partial observability, and dispute branches.
+- **Invariants ($I$)**: Safety predicates over $\langle P, \Sigma, T \rangle$
+  that mechanically hold throughout execution, not dependent on agent goodwill.
 - **Enforcement Architecture ($E$)**: The domain mechanism that gives the
   abstraction operational force independently of momentary authorial preference.
-- **Yield ($Y$)**: The concrete material or institutional consequences
-  produced by successful execution.
-- **Terminal Condition ($\Omega$)**: The explicit boundary condition under which
-  the *instantiated abstraction* terminates, without requiring dissolution of
-  its surrounding domain. `[PROVISIONAL]`
+- **Yield ($Y$)**: The concrete external material or institutional consequences
+  produced upon execution (distinct from merely entering $\Omega$).
+- **Terminal Condition ($\Omega \subseteq \Sigma$)**: The subset of terminal
+  states under which the *instantiated abstraction* terminates, without
+  requiring dissolution of its surrounding domain. `[PROVISIONAL]`
 
 ```table
 TITLE: CPD 7-Tuple Specification Anatomy
-| Symbol | Component | Operational Role |
+| Symbol | Facet | Operational Role |
 |---|---|---|
 | $P$ | Preconditions | Environmental, institutional, and semantic substrate required |
-| $\Sigma$ | State Space | Differentiated set of operational states |
-| $T$ | Transition Function | Domain-declared input-driven state transitions |
-| $I$ | Invariants | Conditions holding mechanically throughout execution |
+| $\Sigma$ | State Space | Differentiated operational states (including error/dispute states) |
+| $T$ | Transition Relation | Non-deterministic multi-agent transitions ($\Sigma \times \text{Actors} \times \text{Inputs} \times \mathcal{P}(\Sigma)$) |
+| $I$ | Invariants | Safety predicates holding mechanically over $\langle P, \Sigma, T \rangle$ |
 | $E$ | Enforcement | Domain mechanism supplying binding operational force |
-| $Y$ | Yield | Concrete material or institutional consequences |
-| $\Omega$ | Terminal Condition | Boundary condition terminating the instance |
+| $Y$ | Yield | External material or institutional consequences produced |
+| $\Omega$ | Terminal Condition | Terminal state subset ($\Omega \subseteq \Sigma$) ending the instance |
 ```
 
 **7d.3 — Anti-Perpetuation Mechanisms** Where an operational abstraction
@@ -201,13 +209,21 @@ governing its instantiation within the operational domain of chess:
   recording mechanism. (Without an active game, resignation cannot instantiate
   the abstraction).
 - **State Space ($\Sigma$)**: $\Sigma = \{\text{GameActive},
-  \text{ResignationDeclared}, \text{ResignationRecorded},
-  \text{GameTerminated}\}$.
-- **Transition Function ($T$)**: The irreversible chronological sequence
-  $\text{GameActive} \rightarrow \text{ResignationDeclared} \rightarrow
-  \text{ResignationRecorded} \rightarrow \text{GameTerminated}$. No transition
-  permits $\text{GameTerminated} \rightarrow \text{GameActive}$ within the same
-  instance.
+  \text{ResignationDeclared}, \text{DisputedResignation}, \text{ClockFlagged},
+  \text{ResignationRecorded}, \text{GameTerminated}\}$.
+- **Actors & Inputs**: `Actors = {White, Black, Arbiter, Clock}`; `Inputs =
+  {declare_resign, contest, flag_fall, confirm, override}`.
+- **Transition Relation ($T$)**: Normal sequence $\text{GameActive}
+  \xrightarrow{\text{Player}: \text{declare\_resign}} \text{ResignationDeclared}
+  \xrightarrow{\text{Arbiter}: \text{confirm}} \text{ResignationRecorded}
+  \rightarrow \text{GameTerminated}$, plus error/dispute branches:
+  $\text{GameActive} \xrightarrow{\text{Clock}: \text{flag\_fall}}
+  \text{ClockFlagged} \xrightarrow{\text{Arbiter}: \text{confirm}}
+  \text{GameTerminated}$, and $\text{ResignationDeclared}
+  \xrightarrow{\text{Player}: \text{contest}} \text{DisputedResignation}
+  \xrightarrow{\text{Arbiter}: \text{override}} \{\text{GameActive},
+  \text{ResignationRecorded}\}$. No transition exits $\text{GameTerminated}$
+  within the same instance.
 - **Invariants ($I$)**: Only an active participant in the game can resign
   (spectators cannot resign on behalf of a player); resignation is attributable
   to the player; once validly recorded, it produces the prescribed game result
@@ -216,13 +232,13 @@ governing its instantiation within the operational domain of chess:
   FIDE/match ruleset supply operational force. CPD does not assert that the
   rules of chess are metaphysically true, but that given the domain's governing
   architecture, this is the mechanism through which resignation becomes binding.
-- **Yield ($Y$)**: Prescribed game termination and result recorded
-  ($\text{ValidResignation} \Rightarrow \text{GameTermination}$). Board position
-  (winning or losing) does not alter resignation validity.
-- **Terminal Condition ($\Omega$)**: $\Omega = \text{GameTerminated}$. The
-  instantiated abstraction terminates upon recording the result; this dissolves
-  the specific game instance without requiring the dissolution of the
-  institution of chess.
+- **Yield ($Y$)**: Tournament rating/standings update and prize/pairing
+  consequences triggered by the recorded result (external institutional yield
+  beyond the state transition to $\Omega$).
+- **Terminal Condition ($\Omega \subseteq \Sigma$)**: $\Omega =
+  \{\text{GameTerminated}\}$. The instantiated abstraction terminates upon
+  recording the result; this dissolves the specific game instance without
+  requiring the dissolution of the institution of chess.
 
 ```diagram LR
 TITLE: Valid Chess Resignation State Machine

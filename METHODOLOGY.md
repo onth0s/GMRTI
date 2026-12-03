@@ -12,25 +12,26 @@ non-negotiable behavioral contracts for authoring and refactoring the treatise.
 - `[OPEN]`: A known unresolved design challenge. High semantic entropy is
   expected.
 - `[PROVISIONAL]`: A claim held with operational confidence but still open to
-  fundamental revision. It has not yet survived a full adversarial audit.
+  fundamental revision or awaiting authorial closure and transitive Ma.3
+  dependency alignment.
 - `[STABLE]`: Authorial closure — a formal structural commitment not currently
   undergoing revision in order to prevent infinite regress and self-consuming
   refinement (see §3g.2). Changes here propagate broadly, so any refactor that
   alters a `[STABLE]` claim must deliberately invoke the Refinement Cycle.
-  *Epistemic boundary*: `[STABLE]` marks authorial closure and dependency-clean
-  integration (Ma.3), not an assertion of metaphysical truth, final proof, or
-  permanent immunity from revision.
+  *Epistemic boundary*: `[STABLE]` marks authorial closure after review and
+  transitive dependency-clean integration (Ma.3), not an assertion of
+  metaphysical truth, final proof, or permanent immunity from revision.
 - `[RECURSIVE]`: A claim that applies to the framework itself and must be
   checked for self-consistency (e.g., the claim that all language is
   high-entropy applies to the language of GMRTI).
 - `[ALLEGORY]` (or `[ALLEGORY: <TargetConcept>]`): A concrete domain-specific
-  worked instantiation serving as an independent, destination-isomorphic
+  worked instantiation serving as an independent, functorially structured
   polyphonic-encoding path to an abstract target concept.
-- `[PLAIN]`: A plain-language seed sentence for a section or concept, written
-  at a high-school reading level. Extracted by `pebble.py` to compile
-  `PEBBLE.md`. Must appear as the first sub-paragraph of a section, before any
-  formal notation or jargon is introduced. Never carries an epistemic claim —
-  it is a transmission layer, not an invariant.
+- `[PLAIN]`: A lossy, non-normative plain-language entry ramp for a section or
+  concept, written at a high-school reading level and compiled into the plain
+  companion guide (`PEBBLE.md`). Must appear as the first sub-paragraph of a
+  section, before any formal notation or jargon is introduced. Never carries an
+  epistemic claim and is not a destination-isomorphic polyphonic proof path.
 
 **Ma.2 — Compound Status Markers**
 
@@ -50,35 +51,35 @@ Claims may carry compound markers (e.g., `[STABLE][RECURSIVE]`,
 In compound forms, the primary epistemic status dictates the claim's invariant
 rigidity; the secondary tag specifies its reflexive scope or structural role.
 
-**Ma.3 — Invariant Dependency Constraint** `[STABLE]`
+**Ma.3 — Transitive Invariant Dependency Constraint** `[STABLE]`
 
-No `[STABLE]` claim or architectural invariant may rest upon, cite as
-foundational, or require the truth of a `[PROVISIONAL]` or `[OPEN]` claim
-without an explicit provisional dependency boundary declaration. When a
-`[STABLE]` claim requires support from an evolving concept, the dependent
-concept must either be audited and graduated to `[STABLE]` via the Refinement
-Cycle, or the upstream claim must be constrained to a bounded heuristic scope.
-Graduation is a structural, dependency-ordered operation: invariants may only
-depend on validated invariants.
+No `[STABLE]` claim or specification may rest — **directly or transitively** —
+upon a `[PROVISIONAL]` or `[OPEN]` claim without an explicit provisional
+dependency boundary declaration. If `[STABLE]` claim $X$ carries a provisional
+dependency boundary on `[PROVISIONAL]` claim $Y$, any downstream `[STABLE]`
+claim $Z$ depending on $X$ inherits the transitive dependency and must also
+declare the provisional boundary on $Y$ (preventing one-hop dependency
+laundering). When a `[STABLE]` claim requires support from an evolving concept,
+either the upstream concept must graduate to `[STABLE]`, or every dependent
+claim along the chain must declare the bounded heuristic scope.
 
 **Ma.4 — Graduation Criteria** `[STABLE]`
 
 A claim graduates from `[PROVISIONAL]` to `[STABLE]` (authorial closure) when it
-satisfies **Invariant Dependency (Ma.3)**: all concepts, mechanisms, and
-definitions upon which the claim rests must themselves be `[STABLE]`, or carry
-an explicit provisional dependency boundary declaration. A claim whose
-load-bearing dependencies remain un-graduated without a declared boundary is
-structurally blocked from `[STABLE]` status.
+satisfies both: (1) explicit authorial review and closure against active
+dissonances, and (2) **Transitive Invariant Dependency (Ma.3)** — all direct and
+transitive dependencies must be `[STABLE]`, or every `[PROVISIONAL]`/`[OPEN]`
+ancestor must be explicitly declared in a provisional dependency boundary.
 
 > [!NOTE]
 > **Agentic Context vs. Provenance Tradeoff:** Extended audit logs and
 > changelogs are valuable during philosophical development, and in an ideal
 > world every claim would retain an explicit provenance and audit track record
 > alongside it. In practice, carrying full audit history inside the treatise
-> pollutes agentic context windows and degrades signal-to-noise. Because `git`
-> already preserves the complete commit-level history implicitly, this
-> repository deliberately trades in-document audit trails for a clean current
-> monolith and periodically purges resolved logs via `nuke.ps1`.
+> pollutes agentic context windows and degrades signal-to-noise. Because version
+> control (`git`) already preserves the complete commit-level history
+> implicitly, this repository deliberately trades in-document audit trails for a
+> clean current monolith and periodically purges resolved update-cycle logs.
 
 ```diagram LR
 TITLE: Authorial Closure Gate (Ma.3 + Ma.4)

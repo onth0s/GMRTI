@@ -6,6 +6,8 @@ intent: >-
 dependencies:
   - GMRTI-COVENANT
   - GMRTI-ENTROPY
+dependency_boundary:
+  - GMRTI-OPERATIONAL-ACTION-THRESHOLD
 invariants:
   - >-
       Deliberate provision of multiple independent edge-paths to the same

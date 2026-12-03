@@ -1,8 +1,8 @@
 # Glossary
 
-The following terms carry precise technical meaning throughout this document and
-must not be substituted with natural-language synonyms without explicit
-redefinition:
+The following terms carry bounded, operationally anchored technical roles
+throughout this document and must not be substituted with natural-language
+synonyms without explicit redefinition:
 
 #### * GMRTI
 General Method for Refinement and Transmission of Ideas `[STABLE]`
@@ -19,10 +19,11 @@ among participating [[Semantic Covenant|covenants]] using the [[CPD 7-Tuple]].
 `[PROVISIONAL]`
 
 #### * CPD 7-Tuple
-The formal anatomy of a [[Constructo-Pragmatist Definition (CPD)]]:
-preconditions $P$, state space $\Sigma$, transition function $T$, invariants
-$I$, enforcement architecture $E$, yield $Y$, and terminal condition $\Omega$.
-`[PROVISIONAL]`
+The seven canonical specification facets of a
+[[Constructo-Pragmatist Definition (CPD)]]: preconditions $P$, state space
+$\Sigma$, non-deterministic multi-agent transition relation $T$, safety
+invariants $I$, enforcement architecture $E$, external yield $Y$, and terminal
+state subset $\Omega \subseteq \Sigma$. `[PROVISIONAL]`
 
 #### * Self-Consuming Clause
 An architectural constraint within a [[Constructo-Pragmatist Definition (CPD)]]
@@ -39,8 +40,9 @@ rather than persisting indefinitely. `[PROVISIONAL]`
 
 #### * Semantic Covenant
 (*convenio semántico*) — The totality of meaning-relations held by a rational
-entity at a given moment; a personal, circumstantial, and mutable directed
-graph. Not a fixed dictionary but a living topology. `[STABLE]`
+entity at a given moment; a personal, circumstantial, and mutable **typed,
+weighted directed hypergraph** (with binary directed edges as the 2-ary special
+case). Not a fixed dictionary but a living topology. `[STABLE]`
 
 #### * Comosí
 The functional overlap between two [[Semantic Covenant|semantic covenants]]
@@ -54,31 +56,36 @@ that residual [[Semantic Entropy]] is negligible relative to natural language
 within a trained community. `[STABLE]`
 
 #### * Metaagnosticism
-The epistemological position that: (a) precise definitions are structurally
-unavailable due to the circular, self-referential nature of
-language-as-symbol-system; and (b) the impossibility of verifying whether
-certainty has been achieved is itself a first-order epistemic condition, not
-merely a practical limitation. The *meta* in metaagnosticism names precisely
-this second clause: not only is certainty unavailable, but the verification of
-whether one has achieved it is also unavailable — making the epistemic limit
-operate at one level above ordinary fallibilism. `[STABLE][RECURSIVE]`
+The reflexive epistemological posture operating under two working boundaries:
+(a) absolute, context-free definitions are unavailable due to the circular,
+self-referential nature of language-as-symbol-system; and (b) verification of
+whether certainty has been achieved is treated as operationally unavailable in
+practice — an adopted epistemic boundary rather than a dogmatic certainty claim
+about impossibility. The *meta* in metaagnosticism names this second-order
+posture, operating one level above ordinary fallibilism. `[STABLE][RECURSIVE]`
 
 #### * Semantic Entropy
-The log-measure of structural ambiguity in a transmitted signal, denoted as
-$H_s(S)$. Represents the log-count of distinct functional equivalence classes of
-receiving-covenant edge-configurations compatible with the signal under the
-[[Graph-Space Partitioning Axiom]] (a class $[G_R]$ is compatible with $S$ iff
-at least one representative $G \in [G_R]$ satisfies $S$). In practice, it is
-operationalized via the [[Behavioral Convergence Proxy]] (Path-Count Metric).
-`[STABLE]` [provisional dependency boundary: §3c.3, §8b.1]
+The log-measure of structural ambiguity in a transmitted signal relative to a
+mutually ratified, frozen, add-only probe suite $\Pi$ and domain-plausible prior
+$P([G_R])$, denoted $H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R]
+\mid S)$ (with unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the
+uniform-prior upper bound when $P$ is unavailable; under the §8b.1 quotient, a
+class $[G_R]$ is compatible with $S$ iff at least one representative $G \in
+[G_R]$ satisfies $S$). Operationally estimated — with two-sided confounding
+caveats — via the [[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]`
+[provisional dependency boundary: §3c.3, §8b.1]
 
 #### * Behavioral Convergence Proxy
-The operational path-count metric for [[Semantic Entropy]]: the number of
-independent [[Polyphonic Encoding]] paths that must be successfully
-reconstructed and verified by the receiver under Audit-Mode
-[[Domain Risk Coefficient (DRC)|DRC]] before reaching the
-[[Operational Action Threshold]]. `[STABLE]` [provisional dependency boundary:
-§3c.3, §8b.1]
+The operational path-count estimator for [[Semantic Entropy]]: the number of
+independent [[Polyphonic Encoding]] paths that must be reconstructed and
+verified by the receiver under Audit-Mode [[Domain Risk Coefficient (DRC)|DRC]]
+before reaching the [[Operational Action Threshold]]. For a single covenant
+pair, it measures pairwise reconstruction divergence (analogous to Shannon
+cross-entropy under prior $P$) and acts as a **two-sided (confounded)
+estimator** — inflated by correlated paths or Anchor-Only Subgraphs and deflated
+by lucky comosí — converging only under Audit-Mode Path-Stripping Probes against
+ratified $\Pi$ (§1a.6). `[STABLE]` [provisional dependency boundary: §3c.3,
+§8b.1]
 
 #### * Graph-Space Partitioning Axiom
 The formal individuation criterion resolving §8b.1: under Audit-Mode exact
@@ -123,9 +130,10 @@ An edge-cluster with maximal structural centrality within a
 identity (§2b). `[STABLE]`
 
 #### * Anchor-Only Subgraph
-A divergence type in which the receiver holds a shared surface label with zero
-internal relational depth attached to it, requiring [[Polyphonic Encoding]] to
-construct internal topology (§2c.1i). `[STABLE]`
+A divergence type in which the receiver holds a domain-empty lexical handle — a
+shared surface label carrying only generic lexical/syntactic associations with
+zero domain-operational edges attached to it, requiring [[Polyphonic Encoding]]
+to construct operational topology (§2c.1i). `[STABLE]`
 
 #### * Temporal Drift Divergence
 Divergence arising not from difference between two people, but from a single
@@ -178,12 +186,12 @@ primary proactive transmission fidelity strategy. `[STABLE]`
 
 #### * Allegory (Worked Instantiation)
 A concrete, domain-bounded [[Polyphonic Encoding|polyphonic-encoding]] path
-whose intermediate nodes and edges reside in an accessible operational domain,
-preserving destination-isomorphism with an abstract target concept
-($\operatorname{Action}_C(A) \cong
-\operatorname{Action}_C(\operatorname{Allegory}(A))$) under
-[[Core Path Minimization]] (§2f.6) to reduce [[Semantic Entropy]]. `[STABLE]`
-[provisional dependency boundary: §7d.1]
+whose intermediate nodes and edges reside in an accessible operational domain
+$\mathcal{D}_{\text{allegory}}$, preserving relational structure via a
+structure-preserving morphism (functor) $F : \mathcal{D}_{\text{allegory}} \to
+\mathcal{D}_{\text{target}}$ that maps allegorical operational relations to
+target-domain inferences under [[Core Path Minimization]] (§2f.6) to reduce
+[[Semantic Entropy]]. `[STABLE]` [provisional dependency boundary: §7d.1]
 
 #### * Redundancy-Masking
 The failure mode in which successful [[Polyphonic Encoding]] conceals a local

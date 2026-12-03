@@ -6,9 +6,8 @@ else is not copying — it is reconstruction. The receiver has to rebuild your
 idea from the signals you send, using their own inner dictionary, which is never
 quite the same as yours.
 
-**1a.1** Every idea `[->structural]` exists, in its original working form, as a
-    configuration of relations `[->structural]` within a semantic covenant.
-    `[STABLE]`
+**1a.1** Every idea `[->identity]` is a working configuration of relational
+    edges `[->mereological]` within a semantic covenant. `[STABLE]`
 
 **1a.2** Distinct experiential histories `[->causal]` produce non-identical
     semantic covenants; no two semantic covenants are identical, because each is
@@ -90,33 +89,49 @@ compatible with what was transmitted. The receiver selects one of these
 configurations — typically without awareness that selection is occurring — and
 treats it as the transmitted content.
 
-We formalize Semantic Entropy $H_s(S)$ of a consistent surface signal $S$
-relative to a receiving covenant and a **frozen, add-only operational probe
-suite** as the log of the number of distinct functional equivalence classes
-$[G_R]$ compatible with $S$ without contradiction ($|\{[G_R]\}| \ge 1$; an empty
-set $|\{[G_R]\}| = 0$ denotes **Signal Contradiction / Unsatisfiability**, not
-zero entropy; under the §8b.1 quotient, a class $[G_R]$ is compatible with $S$
-iff at least one representative $G \in [G_R]$ satisfies $S$; dropping or
-weakening probes mid-cycle is invalid, whereas expanding the suite can only
-refine or increase $H_s(S)$): $$H_s(S) = \log_2 |\{[G_R] : [G_R] \text{ is
-compatible with } S\}|$$ Because direct measurement of $H_s(S)$ is constrained
-by metaagnosticism, we operationalize it via the **Behavioral Convergence Proxy
+We formalize Semantic Entropy $H_s(S \mid \Pi, P)$ of a consistent surface
+signal $S$ relative to a receiving covenant, a **mutually ratified, frozen,
+add-only operational probe suite $\Pi$**, and a domain-plausible prior
+distribution $P([G_R])$ over distinct functional equivalence classes $[G_R]$
+compatible with $S$ ($|\{[G_R]\}| \ge 1$; under the §8b.1 quotient, a class
+$[G_R]$ is compatible with $S$ iff at least one representative $G \in [G_R]$
+satisfies $S$):
+$$H_s(S \mid \Pi, P) = -\sum_{[G_R] \text{ compatible with } S} P([G_R] \mid S) \log_2 P([G_R] \mid S)$$
+Where a domain-plausible prior $P$ is unavailable, unweighted Hartley entropy
+$H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with }
+S\}|$ serves as the uniform-prior upper bound (worst-case diagnostic floor). To
+prevent **probe-suite trivialization** (where a coarse $\Pi$ artificially
+collapses distinct topologies into one class so $H_s \to 0$), probe-suite
+adequacy is separated from signal clarity: the receiver or auditor retains the
+right to inject distinguishing probes up to DRC coverage before freezing $\Pi$
+for a cycle (dropping or weakening probes mid-cycle is invalid; expanding $\Pi$
+monotonically refines or increases $H_s$).
+
+When $|\{[G_R]\}| = 0$ globally (**Signal Contradiction / Unsatisfiability**),
+$H_s$ is undefined rather than zero; instead of halting in classical global
+collapse, the protocol applies **paraconsistent containment** — isolating a
+**Minimal Unsatisfiable Core (MUC)** and maximal consistent subsets (MCS) so the
+local contradiction hands off directly to Stage 3/4 Divergence Localization and
+Targeted Repair while leaving consistent regions intact.
+
+Because direct measurement of $H_s(S \mid \Pi, P)$ is constrained by
+metaagnosticism, we operationalize it via the **Behavioral Convergence Proxy
 (Path-Count Metric)**: the number of independent Polyphonic Encoding paths that
 must be successfully reconstructed and verified by the receiver before they
 reach the Operational Action Threshold [provisional dependency boundary: §3c.3,
 §8b.1]. For a single pair of covenants $(C_T, C_R)$, this path count measures
-pairwise reconstruction divergence (analogous to cross-entropy), not intrinsic
-signal entropy directly: if each independent non-void path also exhibits
-*filtering independence* over rival equivalence classes (contracting the
-compatible class space by a factor $k > 1$, which topological route-independence
-alone does not guarantee), the required path count scales as $O(H_s(S) / \log_2
-k)$. Because correlated paths and Anchor-Only Subgraphs inflate the count while
-lucky comosí deflates it, the metric is a **two-sided (confounded) estimator**
-rather than a strict bound; it converges to a reliable estimator of $H_s(S)$
-only when evaluated under minimal interpretive charity (Audit Mode, DRC → 1.0)
-along combined Path-Stripping Probes (§2f.5iv) against the declared probe suite.
-Thus, a high path count under those conditions indicates high initial semantic
-entropy.
+pairwise reconstruction divergence (analogous to Shannon cross-entropy under
+prior $P$), not intrinsic signal entropy directly: if each independent non-void
+path also exhibits *filtering independence* over rival equivalence classes
+(contracting the posterior mass by a factor $k > 1$, which topological
+route-independence alone does not guarantee), the required path count scales as
+$O(H_s(S \mid \Pi, P) / \log_2 k)$. Because correlated paths and Anchor-Only
+Subgraphs inflate the count while lucky comosí deflates it, the metric is a
+**two-sided (confounded) estimator** rather than a strict bound; it converges to
+a reliable estimator only when evaluated under minimal interpretive charity
+(Audit Mode, DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against
+the ratified probe suite $\Pi$. Thus, a high path count under those conditions
+indicates high initial semantic entropy.
 
 The GMRTI's central purpose is the controlled reduction of semantic entropy:
 progressively constraining the space of consistent receiving-covenant
@@ -178,9 +193,11 @@ will stop the plan from falling apart at the worst possible moment.
 
 **1b.3** The GMRTI's foundational thesis: a systematic method for locating and
     repairing transmission failures is a prerequisite for any General Method for
-    Conflict Resolution, because without it, conflict resolution cannot
-    distinguish genuine value disagreements from resolvable miscommunication.
-    `[STABLE]`
+    Conflict Resolution, because without it, conflict resolution cannot isolate
+    resolvable miscommunication from non-semantic conflict drivers — including
+    genuine axiomatic disagreements (logical, ontological, epistemological, or
+    value commitments), empirical/evidential disputes, zero-sum material
+    scarcity, and strategic incentive traps. `[STABLE]`
 
 ### 1c — The Three Transmission Modes `[STABLE]`
 

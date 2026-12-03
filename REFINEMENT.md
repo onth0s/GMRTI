@@ -10,9 +10,10 @@ The workflow for evolving the framework is a strict sequence:
 - **Ra.1 Adversarial Audit (`DISSONANCE.md`)**: An auditor (human or agent)
   reviews the framework and logs structural gaps, contradictions, or high
   semantic entropy zones into a `DISSONANCE.md` artifact.
-- **Ra.2 Context-Free Review**: Another context-free agent reviews the
-  `DISSONANCE.md` against the current working revision of GMRTI to validate the
-  claims.
+- **Ra.2 Session-Stateless Review**: A separate session-stateless adversarial
+  reviewer (noting per §2e.2 and §8b.2 that a fresh session still carries
+  pretrained priors, mitigated via cross-model or opposed-prompt audits)
+  validates `DISSONANCE.md` against the current working revision of GMRTI.
 - **Ra.3 Decision Log (`DECISIONS.md`)**: A `DECISIONS.md` file is generated,
   acting strictly as a bullet-point list of *WHAT* must be addressed (the
   marching orders).
@@ -37,26 +38,23 @@ maintained. It must be strictly followed for all changes dictated by
   Markdown source files sequentially. **Crucially**, this is an imperatively
   procedural execution: if something breaks on Sequence Phase 3, DO NOT PROCEED
   with Sequence Phase 4.
-- **Rb.5 Phase 5 (Alignment Audit)**: A context-free review ensures the new
-  content aligns with the ratified plan, verifies that no invariant was broken,
-  and strictly validates the Invariant Dependency Constraint (Ma.3) and
-  Graduation Criteria (Ma.4) before any `[PROVISIONAL]` → `[STABLE]` graduation
-  is ratified.
+- **Rb.5 Phase 5 (Alignment Audit)**: A session-stateless adversarial review
+  ensures the new content aligns with the ratified plan, verifies that no
+  invariant was broken, and strictly validates Transitive Invariant Dependency
+  (Ma.3) and Graduation Criteria (Ma.4) before any `[PROVISIONAL]` → `[STABLE]`
+  graduation is ratified.
 
-### Rc — Tooling Verification & Execution Boundaries
-All REP execution boundaries must be verified locally before transition to the
-next phase:
+### Rc — Local Reference Verification Boundaries (Non-Normative)
+All REP execution boundaries must be verified locally before transitioning to
+the next phase (specific CLI commands for the current local tooling live in
+`README.md` and `AGENTS.md`, decoupled from the theoretical framework):
 
-- **Rc.1 Formatting Check**: `python wrap.py --check` ensures all markdown and
-  YAML sources adhere to the canonical line width without untracked drift.
-- **Rc.2 Monolithic Synchronization**: `python rewrite.py --check` guarantees
-  the
-  root monolithic document is in strict byte-level sync with modular sources.
-- **Rc.3 Specification & Unit Tests**: `python -m pytest tests/ -v` validates
-  spec schemas, link integrity, and parser contracts.
-
-Per `AGENTS.md`, verification is performed exclusively locally via these Python
-scripts and `pytest`.
+- **Rc.1 Formatting Check**: Verifies all markdown and YAML sources adhere to
+  canonical line-width formatting without untracked drift.
+- **Rc.2 Monolithic Synchronization**: Guarantees the root monolithic document
+  and plain companion are in strict byte-level sync with modular sources.
+- **Rc.3 Specification & Unit Tests**: Validates spec schemas, transitive Ma.3
+  dependency boundaries, link/wikilink integrity, and parser contracts.
 
 ```diagram LR
 TITLE: Ratified Execution Protocol (REP) Pipeline

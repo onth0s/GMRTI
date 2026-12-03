@@ -52,23 +52,33 @@ def test_section_cross_references_resolve(base_dir):
 
 
 def test_specs_ma3_dependency_invariant(base_dir):
-    """Ma.3: STABLE specs must not depend on PROVISIONAL/OPEN specs without boundary."""
+    """Ma.3: STABLE specs must declare direct and transitive PROVISIONAL/OPEN boundaries."""
     spec_files = sorted(glob.glob(os.path.join(base_dir, "specs", "*.yaml")))
     by_id = {}
     for sf in spec_files:
         data = yaml.safe_load(open(sf, encoding="utf-8"))
         by_id[data["concept_id"]] = data
 
+    def transitive_deps(start: str) -> set[str]:
+        seen, stack = set(), list(by_id.get(start, {}).get("dependencies", []))
+        while stack:
+            cur = stack.pop()
+            if cur in seen or cur == start:
+                continue
+            seen.add(cur)
+            stack.extend(by_id.get(cur, {}).get("dependencies", []))
+        return seen
+
     violations = []
     for cid, data in by_id.items():
         if data.get("status") != "STABLE":
             continue
         boundaries = set(data.get("dependency_boundary", []))
-        for dep in data.get("dependencies", []):
+        for dep in sorted(transitive_deps(cid)):
             dep_status = by_id.get(dep, {}).get("status")
             if dep_status in ("PROVISIONAL", "OPEN") and dep not in boundaries:
                 violations.append((cid, dep, dep_status))
-    assert not violations, f"Ma.3 spec violations (STABLE -> PROVISIONAL/OPEN): {violations}"
+    assert not violations, f"Ma.3 transitive spec violations (STABLE -> PROVISIONAL/OPEN): {violations}"
 
 
 def test_key_terms_have_glossary_entries(base_dir):

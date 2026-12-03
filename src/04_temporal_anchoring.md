@@ -63,20 +63,32 @@ $A_{decl,t}$.
   $\lambda = 0.15$ as an operational default, and $\lambda = 1.0$ as the
   degenerate no-anchor limit):
   $$A_{t+1} = (1 - \lambda)A_t + \lambda A_{decl,t} = A_t + \lambda (A_{decl,t} - A_t)$$
-- **Lag-Bounded Tracking Principle**: Under an incoming sequence of declarations
-  with bounded drift rate $\delta = \sup_t \|A_{decl,t+1} - A_{decl,t}\|$, the
-  steady-state tracking lag of the smoothed anchor, measured post-update
-  relative to the current reference declaration, is bounded by:
-  $$\limsup_{t \to \infty} \|A_{t+1} - A_{decl,t}\| \le \delta \frac{1 - \lambda}{\lambda}$$
-The update is a continuous-space heuristic modeling revision inertia (on
-discrete textual anchors, it is operationalized by admitting a bounded fraction
-of proposed deltas per maintenance epoch); $A_t$ as a discrete directed graph is
-not directly averaged, and any transient initial offset decays geometrically as
-$(1 - \lambda)^t$. At $\lambda = 1.0$ the lag is $0$ (no anchor, full tracking),
-consistent with §4b.3i. This frames the choice of $\lambda$ as a formal
-tradeoff: smaller $\lambda$ suppresses local variance and prevents oscillation,
-while larger $\lambda$ minimizes steady-state tracking lag behind authentic
-covenant evolution.
+- **Lag-Bounded Tracking Principle**: Equipping declaration states with a
+  normalized operational distance metric $d(A_{decl,t+1}, A_{decl,t}) \in [0,
+  1]$
+  (measured as normalized probe-response or weighted hypergraph edit distance),
+  under an incoming sequence of gradual declarations with bounded drift rate
+  $\delta = \sup_t d(A_{decl,t+1}, A_{decl,t})$, the steady-state tracking lag
+  of the smoothed anchor, measured post-update relative to the current reference
+  declaration, is bounded by:
+  $$\limsup_{t \to \infty} d(A_{t+1}, A_{decl,t}) \le \delta \frac{1 - \lambda}{\lambda}$$
+- **Discontinuous Paradigm-Shift Reset Gate**: Exponential smoothing assumes
+  gradual drift ($\delta$ small). When a ratified Axiomatic replacement (§2b,
+  §6c.3) produces a discontinuous jump exceeding a declared threshold
+  $d(A_{decl,t}, A_t) > \Delta_{\text{paradigm}}$, EMA smoothing at
+  $\lambda = 0.15$ would trap the Artifact Anchor in an incoherent hybrid state
+  for $\sim 15+$ epochs ($0.85^{15} \approx 0.087$). Crossing
+  $\Delta_{\text{paradigm}}$ therefore bypasses smoothing and triggers an
+  explicit **discrete anchor reset** ($A_{t+1} := A_{decl,t}$) logged as a
+  paradigm transition. The update is a continuous-space heuristic modeling
+  revision inertia (on discrete textual anchors, it is operationalized by
+  admitting a bounded fraction of proposed deltas per maintenance epoch); $A_t$
+  as a discrete hypergraph is not directly averaged, and any transient initial
+  offset decays geometrically as $(1 - \lambda)^t$. At $\lambda = 1.0$ the lag
+  is $0$ (no anchor, full tracking), consistent with §4b.3i. This frames the
+  choice of $\lambda$ as a formal tradeoff: smaller $\lambda$ suppresses local
+  variance and prevents oscillation, while larger $\lambda$ minimizes
+  steady-state tracking lag behind authentic covenant evolution.
 
 ```diagram LR
 TITLE: Dynamic Re-Anchoring Exponential Smoothing Loop

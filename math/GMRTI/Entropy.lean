@@ -102,7 +102,8 @@ def compatibleClasses {V : Type} [DecidableEq V]
     (Q : Finset (Finset (Covenant V))) (S : Signal V) : Finset (Finset (Covenant V)) :=
   Q.filter (fun cls ↦ classSatisfiesSignal cls S)
 
-/-- Quotient-level Hartley Semantic Entropy `H_s(S) = log₂ |{[G_R]}|` (§1a.6, §8b.1). -/
+/-- Quotient-level Hartley Semantic Entropy `H_max(S | Π) = log₂ |{[G_R]}|` (§1a.6, §8b.1),
+formalizing the uniform-prior upper bound of prior-weighted Shannon Semantic Entropy. -/
 noncomputable def quotientSemanticEntropy {V : Type} [DecidableEq V]
     (Q : Finset (Finset (Covenant V))) (S : Signal V) : ℝ :=
   Real.log ((compatibleClasses Q S).card : ℝ) / Real.log 2

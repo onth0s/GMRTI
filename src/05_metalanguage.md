@@ -22,9 +22,12 @@ them.
 - **5a.1iii** *Social constructs* (Tuesday, justice, promise): fidelity varies
     dramatically across cultural covenants; Anchor-Only Subgraph is common.
     Semantic entropy is high across cultural distance.
-- **5a.1iv** *Qualia* (redness as experienced): transmission fidelity is in
-    principle unknowable; the metaagnostic condition is most acute here.
-    Semantic entropy is maximally irreducible.
+- **5a.1iv** *Qualia* (redness as experienced): first-person phenomenological
+    fidelity is in principle unknowable; *phenomenological* entropy is
+    maximally irreducible under metaagnosticism, whereas *operational*
+    (behavioral) entropy $H_s(S \mid \Pi, P)$ under §8b.1 may still converge to
+    zero across declared behavioral probes (even when private qualia remain
+    inverted or unverified).
 - **5a.1v** *Relational concepts* (above, between): fidelity depends on whether
     the relevant relational frame is shared.
 - **5a.1vi** *Normative concepts* (ought, good, fair): fidelity is extremely low

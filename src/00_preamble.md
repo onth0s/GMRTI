@@ -61,8 +61,10 @@ Sections follow the pattern `N`, `Na`, `Na.1`, `Na.1i` for four levels of depth:
 - `Na.1i` — Roman-numeral sub-clause (e.g. `3a.1i`, `2e.5i`)
 
 When pointing to a specific dissonance or claim for critique, cite the shortest
-address that uniquely identifies it. Addresses identify clauses within the
-current compiled revision only and are not stable across revisions.
+address that uniquely identifies it. Numeric clause addresses (`§Na.1`) identify
+clauses within the current compiled revision only and are not stable across
+revisions; cross-revision Drift Logging (§4b.1ii) and external verification
+artifacts anchor to stable semantic concept IDs (`specs/`) and glossary terms.
 
 ### 0.3 Status Markers
 `[PLAIN]` Every claim in this document carries a small tag showing how settled
@@ -78,8 +80,9 @@ which parts are still under construction.
 - `[RECURSIVE]` — Applies to the framework itself; check for reflexivity
 - `[ALLEGORY]` — Concrete domain-specific instantiation serving as an
   independent polyphonic-encoding path to an abstract target
-- `[PLAIN]` — Plain-language entry ramp compiled into `PEBBLE.md`; written
-  at a high-school reading level; not an epistemic invariant
+- `[PLAIN]` — Lossy, non-normative plain-language entry ramp compiled into
+  `PEBBLE.md` at a high-school reading level; not an epistemic invariant or
+  destination-isomorphic polyphonic proof path
 
 ```table
 TITLE: Treatise Status Marker Reference

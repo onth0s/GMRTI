@@ -9,11 +9,13 @@ dependencies:
   - GMRTI-POLYPHONY
   - GMRTI-COVENANT
   - GMRTI-COMOSI
+dependency_boundary:
+  - GMRTI-OPERATIONAL-ACTION-THRESHOLD
 invariants:
   - >-
-      Must maintain destination-isomorphism: the allegorical path must
-      terminate at the identical abstract conceptual destination and license
-      congruent downstream operational inferences.
+      Must preserve relational structure via a structure-preserving morphism
+      (functor) from the allegorical operational domain to target-domain
+      inferences.
   - >-
       Must preserve route-independence: the allegorical path must traverse
       disjoint intermediate topological structures drawn from an accessible,

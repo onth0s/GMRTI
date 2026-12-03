@@ -5,15 +5,21 @@
 connects to other words and ideas. Change the connections, and you change what
 the word means, even if the word itself stays the same.
 
-**2a.1** A semantic covenant can be modeled as a directed graph in which edges
-    represent the meaning-carrying relations between conceptual regions.
+**2a.1** A semantic covenant is modeled as a **typed, weighted directed
+    hypergraph** in which directed hyperedges $e = (\text{src}, \text{dst},
+    \tau, w)$ represent meaning-carrying relations of type $\tau$ and optional
+    salience/confidence weight $w \in [0, 1]$ between conceptual regions.
+    Hyperedges natively express $n$-ary relations (such as *between* in
+    §5a.1v), context-conditioned edges ("A causes B given C"), and higher-order
+    edges over edge-sets, with binary directed edges as the common 2-ary
+    special case.
 
-**2a.2** **Meaning `[->structural]` resides in relational edges, where
-    edge-cluster density `[->identity]` constitutes the concept rather than an
-    isolated atom.** A concept is not a self-subsistent semantic particle; it is
-    a localized stability in a relational field. The label attached to that
-    region
-    is a handle, not a container of meaning in itself. `[STABLE][RECURSIVE]`
+**2a.2** **Meaning `[->structural]` resides in relational edges, where an
+    edge-cluster of sufficient density `[->identity]` constitutes the concept
+    rather than an isolated atom.** A concept is not a self-subsistent semantic
+    particle; it is a localized stability in a relational network. The label
+    attached to that region is a handle, not a container of meaning in itself.
+    `[STABLE][RECURSIVE]`
 
 
 **2a.3** This avoids the substantialist temptation: we are not positing a realm
@@ -32,9 +38,11 @@ reintroduce the node under a different name. This is resolved as follows:
     node-entities at their termini. Edges are *primitive relational events* from
     which all structure is built. What we call a node is an emergent density in
     the edge-field, not an input to it.
-- **2a.4ii** The analogy is to field physics rather than particle physics: the
-    field is primary, and particle-like stability emerges at regions of
-    sufficient relational density.
+- **2a.4ii** The formal grounding is **pure-relational (morphism-first)**, as
+    in object-free category theory: morphisms (relational events) are primitive
+    and compose with one another, while "nodes" are defined post-hoc as
+    equivalence classes / identity bundles of co-occurring morphisms — requiring
+    no pre-existing coordinate manifold or substrate of substantialist atoms.
 - **2a.4iii** This means the edge-primacy claim is not viciously circular. The
     edges are not "between" pre-existing nodes; nodes are post-hoc labels for
     regions where edges have become sufficiently dense and stable to warrant
@@ -105,20 +113,27 @@ Stage 3:
   purposes of reasoning or action.
 - **Referential edges** — what expression points to what object, event, region,
   or other expression.
-- **Structural edges** — non-reductive connective relations that organize a
-  covenant's topology without collapsing into any of the diagnostic categories
-  above; at the operational-role level (§2e.5ii), structural routing is
-  composed from the three core primitives (`[->causal]`, `[->inferential]`,
-  `[->identity]`).
+- **Excludes / Negation edges** — mutual exclusion, incompatibility, or
+  inhibition between conceptual regions or edge-types (grounding §3g.4's
+  declared mutual-exclusion checks).
+- **Mereological / Taxonomic edges** — containment, part-whole (`part-of`), and
+  subsumption (`is-a`) relations organizing hierarchical structure.
+- **Structural edges** — organizational and scoping relations (such as context
+  conditioning, quantifier scoping, and cross-cluster routing) that organize a
+  covenant's topology without collapsing into any of the categories above.
+
+All Tier 2 hyperedges optionally carry a salience/confidence weight $w \in [0,
+1]$.
 
 **Taxonomy Switching Rule**: The GMRTI operates under the Tier 1 coarse cut by
 default during initial Covenant Declaration (note: `[->identity]` is a core
 primitive bootstrapped by CZP in §2e.5ii, whose fine-grained disambiguation from
-`Structural` and `Referential` edges is deferred to Tier 2 unless flagged). If a
-divergence is detected in Stage 2 and localized in Stage 3 as an Edge-Type
-Misattribution, the JIT-OM protocol triggers the activation of the Tier 2 full
-taxonomy locally for that subgraph, transitioning the classification from
-'Other' or correcting the initial coarse cut to resolve the mismatch.
+`Structural`, `Mereological`, and `Referential` edges is deferred to Tier 2
+unless flagged). If a divergence is detected in Stage 2 and localized in Stage 3
+as an Edge-Type Misattribution, the JIT-OM protocol triggers the activation of
+the Tier 2 10-type taxonomy locally for that subgraph, transitioning the
+classification from 'Other' or correcting the initial coarse cut to resolve the
+mismatch.
 
 ```table
 TITLE: Two-Tier Edge Taxonomy
@@ -127,7 +142,8 @@ TITLE: Two-Tier Edge Taxonomy
 | Tier 1 (Coarse) | Inferential / Causal | Logical consequence vs. worldly production | Stage 1 (Covenant Declaration) |
 | Tier 1 (Coarse) | Other | Deferred non-causal/non-inferential links | Stage 1 (Covenant Declaration) |
 | Tier 2 (Refined) | Procedural / Normative / Affective | Method sequence, obligation, salience | Stage 3 (JIT-OM Repair) |
-| Tier 2 (Refined) | Identity / Referential / Structural | Equivalence, designation, network tissue | Stage 3 (JIT-OM Repair) |
+| Tier 2 (Refined) | Identity / Referential / Excludes | Equivalence, designation, mutual exclusion | Stage 3 (JIT-OM Repair) |
+| Tier 2 (Refined) | Mereological / Structural | Part-whole (`part-of`/`is-a`), scoping/routing | Stage 3 (JIT-OM Repair) |
 ```
 
 
@@ -184,20 +200,22 @@ Path-Stripping Probing and PCP (§2f.5iv–v).
 
 
 ### 2c — Divergence Taxonomy `[STABLE]`
-`[PLAIN]` A map can go wrong in two main ways right now — it can be empty where
-it should have something, or have the wrong thing — plus a third way when your
-notes go stale over time. Knowing which kind of error you are dealing with tells
-you how to fix it.
+`[PLAIN]` A map can go wrong in two main ways right now — a word can be a hollow
+label with no working connections behind it, or it can have the wrong
+connections — plus a third way when your notes go stale over time. Knowing which
+kind of error you are dealing with tells you how to fix it.
 
 **2c.1** The GMRTI identifies three primary divergence types:
 
-- **2c.1i — Anchor-Only Subgraph** — The
-  transmitting covenant attempts to reference an edge-cluster for which the
-  receiving covenant has a shared surface label (a word or artifact) but
-  possesses zero internal relational depth attached to it. The receiver is not
-  pointing at a void, but at a hollow shell. This is the deepest and most
-  dangerous divergence type, requiring Polyphonic Encoding to construct internal
-  topology behind the shared label.
+- **2c.1i — Anchor-Only Subgraph** — The transmitting covenant attempts to
+  reference an edge-cluster for which the receiving covenant holds a
+  **domain-empty lexical handle**: a shared surface label carrying only generic
+  lexical or syntactic associations with zero domain-operational edges attached
+  to it. The receiver is not pointing at a void (which would violate §2a.2),
+  nor at conflicting domain rules (Edge Divergence), but at a hollow lexical
+  shell. This is the deepest and most dangerous divergence type, requiring
+  Polyphonic Encoding to construct domain-operational topology behind the
+  shared label.
 - **2c.1ii — Edge Divergence** — Both covenants possess an edge-cluster
   associated with the same surface label, but the internal topology of those
   clusters conflicts. The covenants appear to share a concept but operate with
@@ -227,7 +245,7 @@ you how to fix it.
 TITLE: Divergence Taxonomy & Diagnostic Signatures
 | Divergence Type | Receiver State | Required Repair |
 |---|---|---|
-| Anchor-Only Subgraph | Shared label with zero internal edges | Generative Scaffolding + [[Polyphonic Encoding]] |
+| Anchor-Only Subgraph | Domain-empty lexical handle (zero domain-operational edges) | Generative Scaffolding + [[Polyphonic Encoding]] |
 | Edge Divergence | Shared label with conflicting topology | Local Alignment + [[Boundary-Tracing Encapsulation]] |
 | Edge-Type Misattribution | Shared A-to-B link with mismatched type | Explicit Type Declaration via [[Just-In-Time Ontological Marking (JIT-OM)\|JIT-OM]] |
 | Temporal Drift Divergence | Covenant shift between t_1 and t_2 | Archival Reconstruction ([[Temporal Stranger]]) |
@@ -367,35 +385,39 @@ layers:
 - **2e.5i — The Minimal Substrate** (framework-independent): The weakest shared
   assumption required for *any* structured communication to begin. It requires
   only that both agents can: (a) distinguish signals from non-signals; (b)
-  detect structural similarity between relational configurations; (c)
-  distinguish their own conceptual regions from one another (internal
-  individuability). This substrate carries no GMRTI-specific content and makes
-  no claim about edge-types, taxonomies, or relational grammar. `[STABLE]`
+  detect repetition and contrast across sequential signals; (c) distinguish
+  their own internal states or conceptual regions from one another (internal
+  individuability). This substrate carries no GMRTI-specific content and
+  presupposes no shared salience criteria, analogical matching, edge-types, or
+  relational grammar. `[STABLE]`
 
 - **2e.5ii — The Primitive Covenant** (GMRTI-specific): The additional shared
   assumptions required for GMRTI-mediated communication specifically. This
   includes the three core primitive relational operators (`[->causal]`,
   `[->inferential]`, `[->identity]`) bootstrapped via CZP, the edge-primacy
   structural commitment (2a.2), and the Tier 1 coarse taxonomy
-  (inferential/causal/other). Of the remaining five relational operators,
-  `[->procedural]`, `[->referential]`, and `[->structural]` may be derived
-  compositionally from the three core primitives, whereas `[->normative]` and
-  `[->affective]` cannot be reduced to non-normative or non-experiential
-  primitives and are negotiated locally via JIT-OM. The Primitive Covenant is
-  itself a semantic framework subject to transmission error — its establishment
-  between agents is a transmission problem that the MIB does not solve but CZP
-  and JIT-OM address. `[STABLE]`
+  (inferential/causal/other). Of the remaining seven Tier 2 operators,
+  `[->procedural]`, `[->referential]`, `[->excludes]`, `[->mereological]`, and
+  `[->structural]` are operationally introduced via interactive ostension or
+  compositional templates, whereas `[->normative]` and `[->affective]` cannot be
+  reduced to non-normative or non-experiential primitives and are negotiated
+  locally via JIT-OM. The Primitive Covenant is itself a semantic framework
+  subject to transmission error — its establishment between agents is a
+  transmission problem that the MIB does not solve but CZP and JIT-OM address.
+  `[STABLE]`
 
 - **2e.5iii — The Covenant Zero Protocol (CZP)**: The procedure for
   bootstrapping the GMRTI-specific Primitive Covenant from the Minimal
-  Substrate. CZP operates via ostensive reference and structural association
-  games: (a) agents map causal relations by pairing physical signals with
-  temporal co-occurrence (defining `[->causal]`); (b) agents map inferential
-  relations by verifying pattern co-occurrence and logical consistency checks
-  (defining `[->inferential]`); (c) agents map identity by establishing signal
+  Substrate. CZP operates via interactive ostensive reference and structural
+  association games (establishing shared salience and relational similarity
+  matching rather than presupposing them in the Minimal Substrate): (a) agents
+  map causal relations by pairing physical signals with temporal co-occurrence
+  (defining `[->causal]`); (b) agents map inferential relations by verifying
+  pattern co-occurrence and logical consistency checks (defining
+  `[->inferential]`); (c) agents map identity by establishing signal
   substitution (defining `[->identity]`). Once these core primitives are
-  established, the coarse taxonomy is active and derived operators can be
-  composed.
+  established, the coarse taxonomy is active and Tier 2 operators can be
+  deployed as needed.
 
 Calibrating the DRC to maximum (1.0) reduces interpretive charity to the Minimal
 Substrate baseline. GMRTI-mediated repair additionally requires the Primitive
@@ -449,8 +471,10 @@ one route is blocked, the others still carry the meaning.
 - **2f.3iv** *This document*: key concepts are stated abstractly in Appendix G
     (Glossary), instantiated concretely via allegories where applicable (e.g.,
     §1a.5i, §1a.5ii, §7d.4), and contextualized within examples. Each
-    independent instantiation (`[ALLEGORY]`, `[PLAIN]`, formal definition)
-    serves as a distinct route to the same destination.
+    independent formal or allegorical instantiation (`[ALLEGORY]`, formal
+    definition, worked example) serves as a distinct route to the same
+    destination (whereas `[PLAIN]` blocks serve as lossy accessibility entry
+    ramps rather than destination-isomorphic routes).
 
 **2f.4** The relationship between Polyphonic Encoding and transmission depth
     layers is asymmetric and critical: `[STABLE]`
@@ -462,12 +486,12 @@ one route is blocked, the others still carry the meaning.
     from Polyphonic Encoding, as multiple routes reduce the probability of total
     reconstruction failure.
 - **2f.4iii** **Axiomatic Edge-Cluster transmission requires mandatory
-    Polyphonic Encoding.** Axiomatic claims are precisely those that
-    transmitters are least likely to encode redundantly — because they are so
-    foundational that the transmitter may not recognize them as claims at all,
-    treating them instead as obvious background. This is the most dangerous
-    single gap in spontaneous communication practice, and the GMRTI explicitly
-    prescribes redundancy at this layer as non-optional. `[STABLE]`
+    Polyphonic Encoding — proactively for all recognized/declared Axiomatic
+    claims in Stage 1, and retroactively upon any newly surfaced Axiomatic
+    cluster in Stage 3.** Because hidden axiomatic claims are often invisible to
+    their holder until divergence pressure surfaces them (§2b), the mandate
+    binds upfront wherever an axiom is declared and triggers immediately
+    whenever Stage 3 reveals an undeclared axiom. `[STABLE]`
 
 **2f.5 — Redundancy-Masking: The Failure Mode of Polyphonic Encoding**
 `[STABLE]`
@@ -499,12 +523,21 @@ one route is blocked, the others still carry the meaning.
 `[STABLE]`
 
 To resolve the threat of a false comosí sustained by redundancy-masking, the
-GMRTI introduces the **Path-Stripping Probing** protocol. The receiver
-temporarily disables all but one polyphonic path, forcing the system to
-reconstruct using only that single path. If reconstruction fails or drops below
-the Operational Action Threshold [provisional dependency boundary: §3c.3], a
-hidden void is localized. This bounds the risk of redundancy-masking,
-transforming it from a structural limit into a testable boundary.
+GMRTI introduces the **Path-Stripping Probing** protocol. Because a stateful
+receiver who has already absorbed multiple paths cannot cognitively "un-read" a
+backup path, PSP is stratified into two operational regimes:
+- **Split-Cohort / Fresh-Session PSP** (true isolation): Independent naive
+  receivers or stateless agent sessions receive only a single path $p_i$ with
+  $p_{\neq i}$ stripped.
+- **Single-Cue Reconstruction** (stateful heuristic for $N=1$ Self-Annotation
+  or $N=2$ dialogue): The receiver reconstructs the target from a single
+  isolated cue while explicitly logging prior-path bleed, treated as a weaker
+  diagnostic signal than split-cohort isolation.
+
+If reconstruction under the isolated path fails or drops below the Operational
+Action Threshold [provisional dependency boundary: §3c.3], a hidden void is
+localized. This bounds the risk of redundancy-masking, transforming it from a
+structural limit into a testable boundary.
 
 **Polyphonic Node Detection**: PSP produces false positives on legitimately
 polysemous/disjunctive hub nodes — nodes where a single lexical label routes
@@ -628,8 +661,9 @@ declaration. The receiver, in order to decode `A + B`, must traverse the
 relational edge between A and B. This traversal is enforced by the expression's
 syntax; it cannot be bypassed.
 
-We prescribe a formal set of canonical relational operators (the 3 CZP
-primitives plus 5 derived/JIT-OM operators):
+We prescribe a formal set of ten canonical relational operators (the 3 CZP
+primitives plus 7 Tier 2 JIT-OM operators, each optionally carrying a
+salience/confidence weight $w \in [0, 1]$):
 - `[->inferential]` (logical consequence)
 - `[->causal]` (physical/worldly production)
 - `[->procedural]` (methodological sequence)
@@ -637,7 +671,9 @@ primitives plus 5 derived/JIT-OM operators):
 - `[->identity]` (semantic equivalence)
 - `[->referential]` (object designation)
 - `[->affective]` (salience/motivation)
-- `[->structural]` (topological link)
+- `[->excludes]` (negation / mutual exclusion / inhibition)
+- `[->mereological]` (containment: `part-of` / `is-a`)
+- `[->structural]` (organizational / scoping / context-conditioning link)
 
 A compositional expression that specifies not only *that* A connects to B but
 *what kind* of connection it is — e.g., `A [->causal] B` versus `A
@@ -665,15 +701,18 @@ expression without traversing these edges; they are constitutive of the
 expression's decodability.
 
 The result is what the GMRTI terms an *apodictic comosí*: a functional overlap
-between covenants so tightly constrained by syntactic structure that the
-residual semantic entropy — while not literally zero — is negligible *relative
-to natural language* within the domain defined by shared mathematical training.
-(It is not negligible absolutely: convention disputes — open vs. closed
-intervals, ring-with-unity vs. ring-without — demonstrate that even formal
-notation retains residual entropy.) The definition of a limit can be stated in a
-single formal sentence and received with near-univocal fidelity by any reader
-who shares that training, without iterative repair, without Polyphonic Encoding,
-without JIT-OM. The syntax has done the entropy-reduction work in advance.
+between covenants so tightly constrained by syntactic structure that —
+**conditional on grounded primitive training** (§2g.6i) — the residual semantic
+entropy, while not literally zero, is negligible *relative to natural language*
+within the domain defined by that shared training. Syntax enforces
+symbol-to-symbol structural discipline, whereas semantic grounding is supplied
+by the community's ostensive and operational training (preventing purely
+syntactic rule-following without operational grasp). (Residual entropy is never
+zero absolutely: convention disputes — open vs. closed intervals,
+ring-with-unity vs. ring-without — show that even formal notation retains
+residual entropy.) Within a grounded community, the definition of a limit can be
+stated in a single formal sentence and received with near-univocal fidelity
+without iterative repair, Polyphonic Encoding, or JIT-OM.
 
 **2g.6 — Scope and Limits of Syntactic Edge-Forcing** `[STABLE]`
 
@@ -704,16 +743,15 @@ bounded by two structural conditions:
     1
     Tier 1 coarse declarations), key stable claims in this treatise are formally
     edge-forced in situ:
-- **§1a.1 (In Situ):** `Every idea [->structural] exists... as a configuration
-  of
-  relations [->structural] within a semantic covenant.`
+- **§1a.1 (In Situ):** `Every idea [->identity] is a working configuration of
+  relational edges [->mereological] within a semantic covenant.`
 - **§1a.2 (In Situ):** `Distinct experiential histories [->causal] produce
   non-identical semantic covenants...`
 - **§1a.3 (In Situ):** `Transmission of an idea... [->inferential] requires
   *reconstruction* (signal decoding [->procedural] edge mapping)...`
 - **§2a.2 (In Situ):** `Meaning [->structural] resides in relational edges,
-  where
-  edge-cluster density [->identity] constitutes the concept...`
+  where an edge-cluster of sufficient density [->identity] constitutes the
+  concept...`
 
 
 ### 2h — Boundary-Tracing Encapsulation `[STABLE]`
@@ -726,12 +764,15 @@ boundary around your fix so the ripples don't spread.
     of unrelated concepts. To *attenuate* this propagation, the GMRTI introduces
     **Boundary-Tracing Encapsulation**.
 
-**2h.2** Localized repairs must be enclosed in a boundary-covenant wrapper. This
-    treats the modified subgraph as a single black-box node with a strictly
-    declared interface (input/output edges). The wrapper attenuates edge
-    propagation, confining the *direct* effects of meaning-shifts to the
-    encapsulated region and reducing — though not eliminating — their
-    destabilizing impact on the surrounding covenant graph.
+**2h.2** Localized repairs must be enclosed in a boundary-covenant wrapper that
+    is **opaque to live edit propagation but transparent to audit scans**. For
+    live repair propagation, the wrapper treats the modified subgraph as a
+    black-box node with a strictly declared interface (input/output edges),
+    confining direct meaning-shifts to the encapsulated region. For diagnostic
+    audits — specifically Dependency-Tracing Scans (§2b.2) and Path-Stripping
+    Probing (§2f.5iv) — the wrapper is expanded (or weighted by its internal
+    node cardinality) so encapsulation neither distorts the 30% dependent-node
+    ratio nor shields internal voids from inspection.
 
 - **2h.2i — The Submarine Watertight Bulkhead Allegory**
     `[ALLEGORY: ENCAPSULATION]`
