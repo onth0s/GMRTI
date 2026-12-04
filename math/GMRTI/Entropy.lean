@@ -103,10 +103,77 @@ def compatibleClasses {V : Type} [DecidableEq V]
   Q.filter (fun cls ↦ classSatisfiesSignal cls S)
 
 /-- Quotient-level Hartley Semantic Entropy `H_max(S | Π) = log₂ |{[G_R]}|` (§1a.6, §8b.1),
-formalizing the uniform-prior upper bound of prior-weighted Shannon Semantic Entropy. -/
+formalizing the uniform-prior upper bound of prior-weighted Shannon Semantic Entropy.
+Totalized over `ℝ` via Mathlib's `Real.log 0 = 0`; use `quotientSemanticEntropy?` for
+partial semantics where unsatisfiable signals (`card = 0`) are `none` (undefined). -/
 noncomputable def quotientSemanticEntropy {V : Type} [DecidableEq V]
     (Q : Finset (Finset (Covenant V))) (S : Signal V) : ℝ :=
   Real.log ((compatibleClasses Q S).card : ℝ) / Real.log 2
+
+/-- Partial Quotient-level Hartley Semantic Entropy (§1a.6, §8b.1):
+returns `none` on Signal Contradiction / Unsatisfiability (`|{[G_R]}| = 0`),
+and `some (log₂ |{[G_R]}|)` when at least one equivalence class is compatible. -/
+noncomputable def quotientSemanticEntropy? {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) : Option ℝ :=
+  if (compatibleClasses Q S).card = 0 then none
+  else some (quotientSemanticEntropy Q S)
+
+/-- An unsatisfiable signal (`|{[G_R]}| = 0`) maps to `none` (undefined) rather than `0`. -/
+theorem quotientSemanticEntropy?_eq_none_iff {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) :
+    quotientSemanticEntropy? Q S = none ↔ (compatibleClasses Q S).card = 0 := by
+  dsimp [quotientSemanticEntropy?]
+  split_ifs with h
+  · simp [h]
+  · simp [h]
+
+/-- A satisfiable signal (`0 < |{[G_R]}|`) yields `some (quotientSemanticEntropy Q S)`. -/
+theorem quotientSemanticEntropy?_eq_some_of_pos {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V)
+    (hpos : 0 < (compatibleClasses Q S).card) :
+    quotientSemanticEntropy? Q S = some (quotientSemanticEntropy Q S) := by
+  dsimp [quotientSemanticEntropy?]
+  have hne : (compatibleClasses Q S).card ≠ 0 := Nat.ne_of_gt hpos
+  simp [hne]
+
+/-- Adding constraints to a signal monotonically restricts compatible equivalence classes. -/
+theorem compatibleClasses_subset {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S₁ S₂ : Signal V)
+    (h : ∀ e ∈ S₁.constraints, e ∈ S₂.constraints) :
+    compatibleClasses Q S₂ ⊆ compatibleClasses Q S₁ := by
+  intro cls hcls
+  rw [compatibleClasses, Finset.mem_filter] at hcls ⊢
+  refine ⟨hcls.1, ?_⟩
+  rcases hcls.2 with ⟨C, hC_mem, hC_sat⟩
+  exact ⟨C, hC_mem, fun e he ↦ hC_sat e (h e he)⟩
+
+/-- Monotonicity of compatible equivalence class count under constraint accumulation. -/
+theorem compatibleClasses_card_mono {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S₁ S₂ : Signal V)
+    (h : ∀ e ∈ S₁.constraints, e ∈ S₂.constraints) :
+    (compatibleClasses Q S₂).card ≤ (compatibleClasses Q S₁).card :=
+  Finset.card_le_card (compatibleClasses_subset Q S₁ S₂ h)
+
+/-- Strict contraction of compatible equivalence class count when constraint accumulation
+eliminates at least one previously compatible equivalence class. -/
+theorem compatibleClasses_card_lt_of_eliminated {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S₁ S₂ : Signal V)
+    (h : ∀ e ∈ S₁.constraints, e ∈ S₂.constraints)
+    (cls_invalid : Finset (Covenant V))
+    (h_mem : cls_invalid ∈ compatibleClasses Q S₁)
+    (h_not : ¬ classSatisfiesSignal cls_invalid S₂) :
+    (compatibleClasses Q S₂).card < (compatibleClasses Q S₁).card := by
+  have hsub := compatibleClasses_subset Q S₁ S₂ h
+  have hnot_in : cls_invalid ∉ compatibleClasses Q S₂ := by
+    intro hc
+    rw [compatibleClasses, Finset.mem_filter] at hc
+    exact h_not hc.2
+  have hne : compatibleClasses Q S₂ ≠ compatibleClasses Q S₁ := by
+    intro heq
+    apply hnot_in
+    rw [heq]
+    exact h_mem
+  exact Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hsub, hne⟩)
 
 /-- Quotient-level semantic entropy is monotonically nonincreasing under constraint accumulation. -/
 theorem quotientSemanticEntropy_mono {V : Type} [DecidableEq V]
@@ -115,13 +182,7 @@ theorem quotientSemanticEntropy_mono {V : Type} [DecidableEq V]
     (hpos : 0 < (compatibleClasses Q S₂).card) :
     quotientSemanticEntropy Q S₂ ≤ quotientSemanticEntropy Q S₁ := by
   dsimp [quotientSemanticEntropy]
-  have hsub : compatibleClasses Q S₂ ⊆ compatibleClasses Q S₁ := by
-    intro cls hcls
-    rw [compatibleClasses, Finset.mem_filter] at hcls ⊢
-    refine ⟨hcls.1, ?_⟩
-    rcases hcls.2 with ⟨C, hC_mem, hC_sat⟩
-    exact ⟨C, hC_mem, fun e he ↦ hC_sat e (h e he)⟩
-  have hcard := Finset.card_le_card hsub
+  have hcard := compatibleClasses_card_mono Q S₁ S₂ h
   have hpos_real : (0 : ℝ) < ((compatibleClasses Q S₂).card : ℝ) := Nat.cast_pos.mpr hpos
   have hle_real : ((compatibleClasses Q S₂).card : ℝ) ≤ ((compatibleClasses Q S₁).card : ℝ) :=
     Nat.cast_le.mpr hcard
@@ -129,5 +190,26 @@ theorem quotientSemanticEntropy_mono {V : Type} [DecidableEq V]
     Real.log_le_log hpos_real hle_real
   have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   exact div_le_div_of_nonneg_right hlog (le_of_lt hlog2_pos)
+
+/-- Strict contraction of quotient-level Hartley Semantic Entropy `H_max(S | Π)`
+when constraint accumulation eliminates at least one compatible equivalence class
+while preserving satisfiability (`0 < card`). -/
+theorem quotientSemanticEntropy_strict_lt_of_eliminated {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S₁ S₂ : Signal V)
+    (h : ∀ e ∈ S₁.constraints, e ∈ S₂.constraints)
+    (hpos : 0 < (compatibleClasses Q S₂).card)
+    (cls_invalid : Finset (Covenant V))
+    (h_mem : cls_invalid ∈ compatibleClasses Q S₁)
+    (h_not : ¬ classSatisfiesSignal cls_invalid S₂) :
+    quotientSemanticEntropy Q S₂ < quotientSemanticEntropy Q S₁ := by
+  dsimp [quotientSemanticEntropy]
+  have hcard := compatibleClasses_card_lt_of_eliminated Q S₁ S₂ h cls_invalid h_mem h_not
+  have hpos_real : (0 : ℝ) < ((compatibleClasses Q S₂).card : ℝ) := Nat.cast_pos.mpr hpos
+  have hlt_real : ((compatibleClasses Q S₂).card : ℝ) < ((compatibleClasses Q S₁).card : ℝ) :=
+    Nat.cast_lt.mpr hcard
+  have hlog : Real.log ((compatibleClasses Q S₂).card : ℝ) < Real.log ((compatibleClasses Q S₁).card : ℝ) :=
+    Real.log_lt_log hpos_real hlt_real
+  have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  exact div_lt_div_of_pos_right hlog hlog2_pos
 
 end GMRTI

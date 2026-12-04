@@ -6,12 +6,20 @@ import GMRTI.Entropy
 # GMRTI Polyphonic Encoding Formal Model
 
 Formal representation of Polyphonic Encoding (§1c.3, §2d, concept_polyphony.yaml)
-as multipath transmission over semantic covenants.
+as multipath transmission over the §8b.1 quotient of semantic covenants.
 
-Per project decisions (AGENTS.md):
-- Proves weak monotonicity: adding a polyphonic path weakly decreases or preserves semantic entropy.
-- The strong monotonicity form (strict entropy reduction under topologically disjoint,
-  destination-isomorphic paths) is accounted and deferred pending §8b.1 resolution.
+Proves both weak and strict monotonicity for the quotient-level Hartley ceiling
+`H_max(S | Π)`:
+- Weak monotonicity: adding a polyphonic path never increases `H_max(S | Π)`.
+- Strict reduction: whenever a polyphonic path eliminates at least one previously
+  compatible equivalence class while preserving satisfiability, `H_max(S | Π)`
+  strictly decreases (driven by the eliminated-class witness; no partition-structure
+  axiom is needed).
+
+Note: For prior-weighted Shannon Semantic Entropy `H_s(S | Π, P)`, strict reduction
+holds only in expectation over a new constraint (non-negative mutual information),
+not pointwise for every realization, since eliminating a high-prior class can
+locally increase `H_s`.
 -/
 
 namespace GMRTI
@@ -33,34 +41,45 @@ theorem addPolyphonicPath_contains {V : Type} (S : Signal V) (path : PolyphonicP
   dsimp [addPolyphonicPath]
   exact List.mem_append_left path.edges he
 
-/-- Weak Polyphony Monotonicity Theorem (Candidate Count):
-Adding a polyphonic path never increases the number of compatible receiving topologies. -/
-theorem polyphony_candidates_monotone {V : Type} [DecidableEq V]
-    (U : Finset (Covenant V)) (S : Signal V) (path : PolyphonicPath V) :
-    (compatibleCovenants U (addPolyphonicPath S path)).card ≤ (compatibleCovenants U S).card :=
-  compatible_card_mono U S (addPolyphonicPath S path) (addPolyphonicPath_contains S path)
+/-- Weak Polyphony Monotonicity Theorem (Quotient Class Count):
+Adding a polyphonic path never increases the number of compatible equivalence classes (§8b.1). -/
+theorem polyphony_classes_monotone {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) (path : PolyphonicPath V) :
+    (compatibleClasses Q (addPolyphonicPath S path)).card ≤ (compatibleClasses Q S).card :=
+  compatibleClasses_card_mono Q S (addPolyphonicPath S path) (addPolyphonicPath_contains S path)
 
-/-- Weak Polyphony Monotonicity Theorem (Semantic Entropy):
-Adding a polyphonic path weakly decreases or preserves Hartley Semantic Entropy
-whenever candidate count remains positive. -/
-theorem polyphony_entropy_weak_monotone {V : Type} [DecidableEq V]
-    (U : Finset (Covenant V)) (S : Signal V) (path : PolyphonicPath V)
-    (hpos : 0 < (compatibleCovenants U (addPolyphonicPath S path)).card) :
-    semanticEntropy U (addPolyphonicPath S path) ≤ semanticEntropy U S :=
-  semanticEntropy_mono U S (addPolyphonicPath S path) (addPolyphonicPath_contains S path) hpos
+/-- Weak Polyphony Monotonicity Theorem (Quotient Hartley Entropy):
+Adding a polyphonic path weakly decreases or preserves quotient-level Hartley Semantic
+Entropy `H_max(S | Π)` whenever at least one compatible class remains. -/
+theorem polyphony_quotient_entropy_weak_monotone {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) (path : PolyphonicPath V)
+    (hpos : 0 < (compatibleClasses Q (addPolyphonicPath S path)).card) :
+    quotientSemanticEntropy Q (addPolyphonicPath S path) ≤ quotientSemanticEntropy Q S :=
+  quotientSemanticEntropy_mono Q S (addPolyphonicPath S path) (addPolyphonicPath_contains S path) hpos
 
--- ============================================================================
--- TODO (strong): Polyphonic Entropy Strict Reduction Theorem
---
--- Pending resolution of §8b.1 (src/08_gaps.md) and formalization of the
--- partition-structure axiom:
--- Prove that if `path` is topologically disjoint from all paths in `S` and
--- destination-isomorphic, and the compatible hypothesis space contains at
--- least one covenant that violates `path`, then:
---   semanticEntropy U (addPolyphonicPath S path) < semanticEntropy U S
---
--- Action required: When weak proof is verified and §8b.1 is closed,
--- formalize DisjointIsomorphicPath and complete the strict reduction proof.
--- ============================================================================
+/-- Strict Polyphony Reduction Theorem (Quotient Class Count):
+If a polyphonic path eliminates at least one previously compatible equivalence class,
+the compatible quotient cardinality strictly shrinks. -/
+theorem polyphony_classes_strict_shrink {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) (path : PolyphonicPath V)
+    (cls_invalid : Finset (Covenant V))
+    (h_mem : cls_invalid ∈ compatibleClasses Q S)
+    (h_not : ¬ classSatisfiesSignal cls_invalid (addPolyphonicPath S path)) :
+    (compatibleClasses Q (addPolyphonicPath S path)).card < (compatibleClasses Q S).card :=
+  compatibleClasses_card_lt_of_eliminated Q S (addPolyphonicPath S path)
+    (addPolyphonicPath_contains S path) cls_invalid h_mem h_not
+
+/-- Strict Polyphony Reduction Theorem (Quotient Hartley Entropy):
+If a polyphonic path eliminates at least one previously compatible equivalence class
+while leaving at least one compatible class, `H_max(S | Π)` strictly decreases. -/
+theorem polyphony_quotient_entropy_strict_lt {V : Type} [DecidableEq V]
+    (Q : Finset (Finset (Covenant V))) (S : Signal V) (path : PolyphonicPath V)
+    (hpos : 0 < (compatibleClasses Q (addPolyphonicPath S path)).card)
+    (cls_invalid : Finset (Covenant V))
+    (h_mem : cls_invalid ∈ compatibleClasses Q S)
+    (h_not : ¬ classSatisfiesSignal cls_invalid (addPolyphonicPath S path)) :
+    quotientSemanticEntropy Q (addPolyphonicPath S path) < quotientSemanticEntropy Q S :=
+  quotientSemanticEntropy_strict_lt_of_eliminated Q S (addPolyphonicPath S path)
+    (addPolyphonicPath_contains S path) hpos cls_invalid h_mem h_not
 
 end GMRTI

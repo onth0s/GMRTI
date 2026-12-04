@@ -106,13 +106,18 @@ satisfies $S$):
 $$H_s(S \mid \Pi, P) = -\sum_{[G_R] \text{ compatible with } S} P([G_R] \mid S) \log_2 P([G_R] \mid S)$$
 Where a domain-plausible prior $P$ is unavailable, unweighted Hartley entropy
 $H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with } S\}|$
-serves as the uniform-prior upper bound (worst-case ceiling). To prevent
-**probe-suite trivialization** (where a coarse $\Pi$ artificially collapses
-distinct topologies into one class so $H_s \to 0$), probe-suite adequacy is
-separated from signal clarity: the receiver or auditor retains the right to
-inject distinguishing probes up to DRC coverage before freezing $\Pi$ for a
-cycle (dropping or weakening probes mid-cycle is invalid; expanding $\Pi$
-monotonically refines or increases $H_s$).
+serves as the uniform-prior upper bound (worst-case ceiling). Under constraint
+accumulation ($S_1 \subseteq S_2$, preserving satisfiability), the Hartley
+ceiling $H_{\max}(S \mid \Pi)$ is monotonically non-increasing; prior-weighted
+Shannon entropy $H_s(S \mid \Pi, P)$ is guaranteed to decrease only **in
+expectation** over a new constraint (non-negative mutual information), as a
+specific constraint eliminating a high-prior class can locally increase $H_s$
+even while $H_{\max}$ contracts. To prevent **probe-suite trivialization**
+(where a coarse $\Pi$ artificially collapses distinct topologies into one class
+so $H_s \to 0$), probe-suite adequacy is separated from signal clarity: the
+receiver or auditor retains the right to inject distinguishing probes up to DRC
+coverage before freezing $\Pi$ for a cycle (dropping or weakening probes
+mid-cycle is invalid; expanding $\Pi$ monotonically refines or increases $H_s$).
 
 When $|\{[G_R]\}| = 0$ globally (**Signal Contradiction / Unsatisfiability**),
 $H_s$ is undefined rather than zero; instead of halting in classical global
@@ -129,16 +134,18 @@ reach the Operational Action Threshold [provisional dependency boundary: §8b.1]
 For a single pair of covenants $(C_T, C_R)$, this path count measures pairwise
 reconstruction divergence (analogous to Shannon cross-entropy under prior $P$),
 not intrinsic signal entropy directly: if each independent non-void path also
-exhibits *filtering independence* over rival equivalence classes (contracting
-the posterior mass by a factor $k > 1$, which topological route-independence
-alone does not guarantee), the required path count scales as
-$O(H_s(S \mid \Pi, P) / \log_2 k)$. Because correlated paths and Anchor-Only
-Subgraphs inflate the count while lucky comosí deflates it, the metric is a
-**two-sided (confounded) estimator** rather than a strict bound; it converges to
-a reliable estimator only when evaluated under minimal interpretive charity
-(Audit Mode, DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against
-the ratified probe suite $\Pi$. Thus, a high path count under those conditions
-indicates high initial semantic entropy. `[PROVISIONAL]`
+exhibits *filtering independence* over rival equivalence classes (eliminating a
+constant fraction $1 - 1/k$ of remaining classes per path with $k > 1$, which
+topological route-independence alone does not guarantee), the required path
+count scales as $O(H_{\max}(S \mid \Pi) / \log_2 k)$ under the Hartley ceiling
+(and tracks $-\log_2 P([G^*]) / \log_2 k$ for the true class $[G^*]$ under a
+skewed prior $P$). Because correlated paths and Anchor-Only Subgraphs inflate
+the count while lucky comosí deflates it, the metric is a **two-sided
+(confounded) estimator** rather than a strict bound; it converges to a reliable
+estimator only when evaluated under minimal interpretive charity (Audit Mode,
+DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against the ratified
+probe suite $\Pi$. Thus, a high path count under those conditions indicates high
+initial semantic entropy. `[PROVISIONAL]`
 
 - **Worked Toy Calculation ($H_s(S \mid \Pi, P)$):** Suppose four candidate
   topologies $\{[G_1], [G_2], [G_3], [G_4]\}$ are distinguishable by a 2-probe
@@ -159,14 +166,16 @@ indicates high initial semantic entropy. `[PROVISIONAL]`
   clustering by $\Pi$-behavior, and computing empirical entropy with a
   small-sample (e.g., Miller–Madow) bias correction.
 
-The GMRTI's central purpose is the controlled reduction of semantic entropy:
-progressively constraining the space of consistent receiving-covenant
-configurations until the residual divergence is either negligible for the
-transmission's purposes, or explicitly locatable and typeable when it is not.
-This is not entropy elimination — metaagnosticism establishes that as
-unachievable — but entropy management: bringing the receiving covenant's
-configuration into a neighborhood of the transmitting covenant's configuration
-that is close enough for the work at hand.
+The GMRTI's central purpose is the controlled reduction of semantic entropy —
+monotonically contracting the Hartley ceiling $H_{\max}(S \mid \Pi)$ and
+reducing prior-weighted $H_s(S \mid \Pi, P)$ in expectation by progressively
+constraining the space of consistent receiving-covenant configurations until the
+residual divergence is either negligible for the transmission's purposes, or
+explicitly locatable and typeable when it is not. This is not entropy
+elimination — metaagnosticism establishes that as unachievable — but entropy
+management: bringing the receiving covenant's configuration into a neighborhood
+of the transmitting covenant's configuration that is close enough for the work
+at hand.
 
 This framing clarifies why natural language's high-entropy character is not
 merely a stylistic inconvenience. Natural language is expressive precisely

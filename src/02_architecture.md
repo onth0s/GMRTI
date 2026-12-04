@@ -581,14 +581,18 @@ Action Threshold (§3c.3), a hidden void is localized. Under **Split-Cohort /
 Fresh-Session PSP**, this transforms redundancy-masking from an unobservable
 limit into a testable boundary (`[STABLE]` for deterministic receivers; for
 **stochastic receivers** such as fresh LLM sessions, a path passes under a
-**one-sided binomial criterion** against a declared per-session success target
-$p_0$ and confidence $1-\alpha$ — e.g., default $p_0 = 0.70, \alpha = 0.05$ over
-$K = 5$ sessions requiring $\ge 4$ passes in Refinement Mode, and
-$p_0 = 0.90, \alpha = 0.01$ over $K = 7$ sessions requiring $7$ of $7$ passes in
-Audit Mode — preventing coin-flip paths from passing while calibrating
-false-rejection risk). Under **$N=1$ Single-Cue Reconstruction**, prior-path
-bleed introduces an unquantified false-negative rate and the result is advisory
-only `[OPEN]`.
+**one-sided binomial test** rejecting a coin-flip null ($H_0: p \le 0.50$) at
+significance level $\alpha$ — e.g., default $5$ of $5$ passes over $K = 5$
+sessions in Refinement Mode ($\alpha = 0.05$, exact null $p = 0.031$) and $7$ of
+$7$ passes over $K = 7$ sessions in Audit Mode ($\alpha = 0.01$, exact null
+$p = 0.0078$). Because these small-$K$ defaults carry high false-rejection risk
+for genuinely reliable paths (e.g., $\approx 41\%$ for $5/5$ and $\approx 52\%$
+for $7/7$ at true per-session reliability $p = 0.90$), domains requiring lower
+false-rejection risk must increase $K$ (e.g., $\ge 7$ of $8$ passes retains
+$\alpha = 0.05$ against $H_0: p \le 0.50$ with exact null $p = 0.035$ while
+reducing false-rejection risk at $p = 0.90$ to $\approx 19\%$)). Under **$N=1$
+Single-Cue Reconstruction**, prior-path bleed introduces an unquantified
+false-negative rate and the result is advisory only `[OPEN]`.
 
 **Polyphonic Node Detection**: PSP produces false positives on legitimately
 polysemous/disjunctive hub nodes — nodes where a single lexical label routes

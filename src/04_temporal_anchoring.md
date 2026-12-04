@@ -63,11 +63,13 @@ $A_{decl,t}$.
   $\lambda = 0.15$ as an operational default, and $\lambda = 1.0$ as the
   degenerate no-anchor limit):
   $$A_{t+1} = (1 - \lambda)A_t + \lambda A_{decl,t} = A_t + \lambda (A_{decl,t} - A_t)$$
-- **Lag-Bounded Tracking Principle**: Equipping declaration states with a
+- **Lag-Bounded Tracking Principle**: Formulating the linear update over a
+  normed/vector (or geodesic) embedding of declaration states equipped with a
   normalized operational distance metric $d(A_{decl,t+1}, A_{decl,t}) \in [0,
-  1]$
-  (measured as normalized probe-response or weighted hypergraph edit distance),
-  under an incoming sequence of gradual declarations with bounded drift rate
+  1]$ (measured as normalized probe-response or weighted hypergraph edit
+  distance; the formal tracking bound holds in the normed embedding, whereas
+  arbitrary metric spaces lack linear convex combinations), under an incoming
+  sequence of gradual declarations with bounded drift rate
   $\delta = \sup_t d(A_{decl,t+1}, A_{decl,t})$, the steady-state tracking lag
   of the smoothed anchor, measured post-update relative to the current reference
   declaration, is bounded by:

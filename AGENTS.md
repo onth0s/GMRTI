@@ -44,16 +44,14 @@
   formatted by `lake fmt`, not by `wrap.py`. Never add `math/` to the
   `collect_targets` scan in `wrap.py`.
 
-- **Polyphony Strong Proof (DEFERRED — action required when weak proof is
-  complete)**: `math/GMRTI/Polyphony.lean` currently proves only the **weak**
-  monotonicity form (adding a polyphonic path does not *increase* semantic
-  entropy). The **strong** form — that a destination-isomorphic, topologically
-  disjoint path *strictly reduces* entropy — requires a partition-structure
-  axiom pending resolution of §8b.1 (`src/08_gaps.md`, i.e., graduation of
-  §8b.1 from `[PROVISIONAL]` to `[STABLE]`). When the weak proof is sorry-free
-  and §8b.1 graduates to `[STABLE]`, begin the strong proof immediately.
-  The strong theorem stub is already present in `Polyphony.lean` as a
-  `-- TODO (strong)` comment.
+- **Polyphony Quotient Entropy Proofs**: `math/GMRTI/Polyphony.lean` proves
+  both **weak** monotonicity (`polyphony_quotient_entropy_weak_monotone`) and
+  **strict** reduction (`polyphony_quotient_entropy_strict_lt`) for the
+  quotient-level Hartley ceiling `H_max(S | Π)` whenever an added polyphonic
+  path eliminates at least one compatible equivalence class while preserving
+  satisfiability. Pointwise strict reduction does not hold unconditionally for
+  prior-weighted Shannon entropy `H_s(S | Π, P)` (only in expectation via
+  non-negative mutual information).
 
 - **Simple Everyday Language for Allegories**: All allegories (`[ALLEGORY]`)
   must be written in plain, grounded, everyday language. They must avoid

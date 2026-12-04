@@ -214,8 +214,10 @@ governing its instantiation within the operational domain of chess:
   players, an active game state, a governing ruleset, and a recognized
   recording mechanism. (Without an active game, resignation cannot instantiate
   the abstraction).
-- **State Space ($\Sigma$)**: $\Sigma = \{\text{GameActive},
-  \text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall}\}$.
+- **State Space ($\Sigma$)**: Scoped to the resignation/flag-fall sub-protocol
+  (omitting checkmate and draw states outside this abstraction's boundary),
+  $\Sigma = \{\text{GameActive}, \text{GameTerminated\_Resignation},
+  \text{GameTerminated\_FlagFall}, \text{GameTerminated\_FlagFallDraw}\}$.
 - **Actors & Inputs**: `Actors = {White, Black, Clock, Arbiter}`; `Inputs =
   {declare_resign, flag_fall_claim, record_result}`.
 - **Transition Relation ($T$)**: Under FIDE Laws of Chess, a clear resignation
@@ -223,8 +225,10 @@ governing its instantiation within the operational domain of chess:
   gate: $\text{GameActive} \xrightarrow{\text{Player}: \text{declare\_resign}}
   \text{GameTerminated\_Resignation}$, while a valid flag-fall claim yields
   $\text{GameActive} \xrightarrow{\text{Clock}: \text{flag\_fall\_claim}}
-  \text{GameTerminated\_FlagFall}$. No transition exits either terminal state
-  within the same instance.
+  \text{GameTerminated\_FlagFall}$ when the opponent can still mate by a
+  sequence of legal moves, or $\text{GameTerminated\_FlagFallDraw}$ if the
+  opponent has insufficient mating material. No transition within this
+  sub-protocol exits any terminal state in $\Omega$ within the same instance.
 - **Invariants ($I$)**: Only an active participant in the game can resign
   (spectators cannot resign on behalf of a player); resignation is attributable
   to the player; once declared, the match ends immediately and cannot be
@@ -238,7 +242,8 @@ governing its instantiation within the operational domain of chess:
   update, and prize/pairing consequences triggered by the terminal state
   (external institutional yield beyond the state transition to $\Omega$).
 - **Terminal Condition ($\Omega \subseteq \Sigma$)**: $\Omega =
-  \{\text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall}\}$. The
+  \{\text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall},
+  \text{GameTerminated\_FlagFallDraw}\}$. The
   instantiated resignation abstraction terminates immediately upon declaration,
   dissolving the specific game instance without requiring the dissolution of
   the institution of chess.

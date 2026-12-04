@@ -475,11 +475,11 @@ than the remaining risk of misunderstanding.
     DRC-declared rate threshold $\gamma_{\min}$, or when the effort budget
     (time, friction, or $k_{\max}$) is exhausted. Under stochastic
     Path-Stripping
-    Probing (§2f.5iv) with $\le 3$ polyphonic paths per claim and $K = 5$
+    Probing (§2f.5iv) with $1\text{–}3$ polyphonic paths per claim and $K = 5$
     (Refinement) or $K = 7$ (Audit) sessions per path, verification cost scales
-    at $15\text{–}21$ stateless sessions per audited claim, bounding
-    treatise-wide
-    budgeting explicitly.
+    at $5\text{–}15$ (Refinement) or $7\text{–}21$ (Audit) stateless sessions
+    per audited claim (up to $15\text{–}21$ at the 3-path cap), bounding
+    treatise-wide budgeting explicitly.
 
 **3g.2** This principle is not a retreat from rigor. It is a way of preserving
     rigor against self-consuming refinement. A framework that can never say

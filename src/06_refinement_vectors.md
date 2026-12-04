@@ -115,18 +115,19 @@ separately retained for lossy accessibility in companion guides, not as
 epistemic polyphonic paths); untagged or witness-free duplicate restatements may
 be pruned. Furthermore, polyphonic expansion is capped by default at **3
 independent polyphonic paths per claim** (recommended range 2–4; additional
-paths require an expected marginal entropy reduction $\ge 0.25\text{ bits}$ or
-an explicit High-DRC justification) to prevent cumulative bloat from degrading
-human and agentic context windows. Conversely, cutting a witnessed,
-route-independent path within budget is legitimate only when at least one of the
-following holds: (1) the removed path is demonstrated under Core Path
-Minimization (§2f.6) to be both *destination-isomorphic* and
-*non-route-independent* with a surviving path (proving true duplicate
-redundancy); (2) the content is demonstrated false, contradictory, or orphaned
-(referenced by nothing) and deleted outright; or (3) the output is explicitly
-scoped as a declared lossy derivative (e.g., a plain-language guide or low-DRC
-summary). Any editorial pruning of a protected path that cannot make this
-explicit showing is classified as presumptive covenant intrusion and rejected.
+paths require an expected marginal entropy reduction — or Hartley ceiling
+contraction — $\ge 0.25\text{ bits}$, or an explicit High-DRC justification) to
+prevent cumulative bloat from degrading human and agentic context windows.
+Conversely, cutting a witnessed, route-independent path within budget is
+legitimate only when at least one of the following holds: (1) the removed path
+is demonstrated under Core Path Minimization (§2f.6) to be both
+*destination-isomorphic* and *non-route-independent* with a surviving path
+(proving true duplicate redundancy); (2) the content is demonstrated false,
+contradictory, or orphaned (referenced by nothing) and deleted outright; or (3)
+the output is explicitly scoped as a declared lossy derivative (e.g., a
+plain-language guide or low-DRC summary). Any editorial pruning of a protected
+path that cannot make this explicit showing is classified as presumptive
+covenant intrusion and rejected.
 
 - **6b.4i — The Art Tutorials Allegory** `[ALLEGORY: COMPRESSION-ASYMMETRY]`
   `Route: railroad tracks vs. cardboard boxes vs. camera lenses -> distinct
