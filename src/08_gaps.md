@@ -31,7 +31,7 @@ we haven't solved yet is how we make progress.
     defense is Polyphonic Encoding and Path-Stripping Probing, but these reduce
     risk asymptotically rather than eliminating it. `[STABLE]`
 
-### 8b — Active Theoretical Contentions `[PROVISIONAL]`
+### 8b — Active Theoretical Contentions `[PROVISIONAL][OPEN]`
 `[PLAIN]` Three hard puzzles are still being refined: how to group equivalent
 mental maps without peeking inside people's heads
 ([[Graph-Space Partitioning Axiom|Graph-Space Partitioning]]), how to keep an AI
@@ -41,10 +41,11 @@ quietly leaking into neighboring ideas.
 **8b.1 — Contention 1: Graph-Space Partitioning and Individuation in Semantic
 Entropy** `[PROVISIONAL]`
 
-A naive formulation of Semantic Entropy in Section 1a ($H_s(S) = \log_2 |\{G_R :
-G_R \text{ compatible with } S\}|$) would count raw compatible reconstructed
-graph topologies, presupposing an individuation criterion for distinct,
-non-isomorphic edge-configurations without engaging the metaagnostic boundary.
+A naive formulation of Semantic Entropy in Section 1a
+($H_s(S) = \log_2 |\{G_R : G_R \text{ compatible with } S\}|$) would count raw
+compatible reconstructed graph topologies, presupposing an individuation
+criterion for distinct, non-isomorphic edge-configurations without engaging the
+metaagnostic boundary.
 - *Resolution (The Partition-Structure Axiom)*: Under Audit-Mode exact
   equivalence ($\varepsilon = 0$ on a mutually ratified, frozen, add-only
   operational probe suite $\Pi$, where the receiver or auditor may inject

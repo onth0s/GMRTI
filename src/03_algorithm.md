@@ -104,7 +104,7 @@ TITLE: Domain Risk Coefficient (DRC) Operational Modes
 ```mirror probe
 TITLE: Meta-DRC Defaulting & Stake Guard
 TARGET: [[3a — Overview and Termination Conditions]]
-PROBE: When two parties disagree on the Domain Risk Coefficient (DRC), what prevents a Bad Actor from stalling low-risk work by demanding DRC = 1.0?
+PROBE: When two parties disagree on the Domain Risk Coefficient (DRC), what prevents a participant from stalling low-risk work by demanding DRC = 1.0?
 [ ] GMRTI hardcodes numerical DRC values for every domain. --> GMRTI deliberately leaves domain risk ranking to participating covenants (§3a.4).
 [x] Defaulting to the highest DRC requires declaring a commensurate failure-cost or boundary stake, else Cost-Bounded Termination or TCA applies. --> Correct: asymmetric risk is protected without enabling unbounded DoS stalling (§3e.1v).
 [ ] The lower DRC always wins to keep friction minimal. --> That would expose high-risk parties to catastrophic failure.
@@ -196,7 +196,8 @@ of the Meta-DRC. Until a consensus DRC is negotiated, the protocol default is to
 enforce the highest demanded DRC of any participating party to prevent
 catastrophic coordination failures under asymmetric risk, provided the demanding
 party declares a commensurate failure-cost or boundary-condition stake
-(preventing unbounded `DRC = 1.0` stalling; see §3e.1v).
+(preventing unbounded `DRC = 1.0` stalling; see §3e.1v). `[STABLE]` [provisional
+dependency boundary: §3e.1v]
 
 
 **3c.3 — The Operational Action Threshold** `[PROVISIONAL]`
@@ -307,12 +308,14 @@ connects two ideas.
     `[PROVISIONAL]`: The parties pause the primary transmission and explicitly
     negotiate the DRC for the domain (multi-party protocol, deferred beyond the
     Self-Annotation baseline). If consensus cannot be reached, the protocol
-    mandates defaulting to the highest demanded DRC of any participating
-    covenant, provided the demanding party declares a commensurate failure-cost
-    or boundary-condition stake. This prevents asymmetric risk failure (where
-    one party treats an operation as low-risk while it carries catastrophic
-    failure risk for another); if a party demands `DRC = 1.0` without declaring
-    a commensurate stake, the counterparty may invoke Cost-Bounded Termination
+    defaults to the highest demanded DRC of any participating covenant,
+    provided the demanding party declares a commensurate failure-cost or
+    boundary-condition stake — adjudicated by the domain's governance authority
+    or neutral arbiter (falling back to Cost-Bounded Termination §3a.1iii if no
+    adjudicator exists). This prevents asymmetric risk failure (where one party
+    treats an operation as low-risk while it carries catastrophic failure risk
+    for another); if a party demands `DRC = 1.0` without declaring a
+    commensurate stake, the counterparty may invoke Cost-Bounded Termination
     (§3a.1iii) or TCA (§3g.4). Once the DRC is established, the transmission
     resumes from Stage 2 under the new joint coefficient.
 - **3e.1vi** *Relational Operator Regress Terminus*: To prevent the infinite
@@ -321,12 +324,12 @@ connects two ideas.
   tags). Divergence over any of the three core CZP-bootstrapped primitives
   (`[->causal]`, `[->inferential]`, `[->identity]`) triggers re-execution of the
   Covenant Zero Protocol (§2e.5iii) to re-establish operator grounding from the
-  Minimal Substrate; divergence over the five derived operators is resolved by
+  Minimal Substrate; divergence over the seven Tier 2 operators is resolved by
   compositional decomposition into those primitives or local JIT-OM negotiation.
   Cost-Bounded Termination (§3a.1iii) is invoked only if CZP itself fails to
   converge.
 
-**Content–Protocol Stratification**: The eight operators govern *content-level*
+**Content–Protocol Stratification**: The ten operators govern *content-level*
 semantic relations within concept-graphs. To coordinate transmission repair
 without triggering an infinite metalanguage regress, the GMRTI algorithm
 stratifies protocol actions into a closed set of *performative protocol acts*
@@ -348,8 +351,16 @@ Terminated, Irreducible}` with a domain-declared retry budget $k_{\max} \ge 1$:
   repair ratification).
 - `default(drc_level)`: `Under-Review | Paused -> Active` (enforces highest
   staked DRC upon unresolved meta-dispute).
-- `reopen()`: `Irreducible | Terminated -> Active` (re-enters repair when new
-  bridge-concepts or revised domain conditions arise per §3f.3).
+- `park()`: `Active -> Operational-Park` (exits cleanly when reconstructed
+  comosí meets the Operational Action Threshold per §3a.1i).
+- `declare_irreducible()`: `Active | Under-Review -> Irreducible` (exits to
+  Stage 5 upon mutually confirmed axiomatic incompatibility and evidence
+  package per §3f.1).
+- `terminate_budget()`: `Active | Under-Review | Paused -> Terminated` (exits
+  under empirical marginal-yield / effort-budget stopping rule per §3a.1iii).
+- `reopen()`: `Operational-Park | Irreducible | Terminated -> Active`
+  (re-enters repair when domain conditions expand, new bridge-concepts emerge,
+  or prior budgets are reset per §3f.3).
 
 Because protocol commands perform state-transitions rather than asserting
 truth-claims about semantic edges, they reduce meta-level ambiguity to
@@ -365,7 +376,10 @@ TITLE: Content–Protocol Stratification State Machine
 | `pause(scope)` | Active -> Paused | Halts primary traversal for localized probe |
 | `resume()` | Paused -> Active | Restores traversal after repair ratification |
 | `default(drc_level)` | Under-Review / Paused -> Active | Enforces highest staked DRC on meta-dispute |
-| `reopen()` | Irreducible / Terminated -> Active | New bridge-concepts or revised domain conditions (§3f.3) |
+| `park()` | Active -> Operational-Park | Operational Action Threshold met (§3a.1i) |
+| `declare_irreducible()` | Active / Under-Review -> Irreducible | Mutual axiomatic confirmation + Stage 5 evidence package (§3f.1) |
+| `terminate_budget()` | Active / Under-Review / Paused -> Terminated | Marginal-yield / effort budget reached (§3a.1iii) |
+| `reopen()` | Operational-Park / Irreducible / Terminated -> Active | Expanded domain conditions or new bridge-concepts (§3f.3) |
 ```
 
 
@@ -428,11 +442,12 @@ DIVERGENCE: Treating irreducibility as permanent dogma or issuing it prematurely
 than the remaining risk of misunderstanding.
 
 **3g.1** Recursive refinement is not meant to continue indefinitely. Because
-    undetected divergence is uncomputable under metaagnosticism, a GMRTI process
-    uses an **empirical marginal-yield stopping rule**: stop when observed
-    divergence reduction over the last $m$ probes or repair cycles falls below a
-    domain-declared operational effort budget (time, friction, or $k_{\max}$),
-    rather than attempting to convert epistemic bits into human attention units.
+    undetected divergence is unavailable ex-ante under the metaagnostic
+    posture, a GMRTI process uses an **empirical marginal-yield stopping rule**:
+    stop when observed divergence reduction over the last $m$ probes or repair
+    cycles falls below a domain-declared operational effort budget (time,
+    friction, or $k_{\max}$), rather than attempting to convert epistemic bits
+    into human attention units.
 
 **3g.2** This principle is not a retreat from rigor. It is a way of preserving
     rigor against self-consuming refinement. A framework that can never say
@@ -444,28 +459,29 @@ than the remaining risk of misunderstanding.
     In those domains, the goal is not maximal reconstruction depth; it is
     sufficient reconstruction with minimal friction. `[PROVISIONAL]`
 
-**3g.4 — Adversarial Threat Model: Bad Actors and Topological Consistency
-Audit** `[PROVISIONAL]` [provisional dependency boundary: §8b.1]
+**3g.4 — Adversarial Threat Model: Adversarial Non-Compliance and Topological
+Consistency Audit** `[PROVISIONAL]` [provisional dependency boundary: §8b.1]
 
 The stopping principle assumes cooperative participants. In adversarial or
 asymmetric multi-party settings (deferred beyond the Self-Annotation baseline),
-the protocol encounters **Bad Actors**: participants who exploit interpretive
-charity by declaring internally contradictory edge subgraphs, manufacturing
-spurious irreducibility to block coordination, or persistently rejecting valid
-isomorphic repairs. To bound adversarial exploitation, the GMRTI deploys the
-**Topological Consistency Audit (TCA)**, executed by either participating party
-or a designated neutral auditor:
-- **TCA Verification**: A structural graph-consistency check (respecting §3a.3:
-  GMRTI is not a compiler for natural language) that tests declared subgraphs
-  for conflicting edge-types on the same directed pair under declared mutual
-  exclusion, Boundary-Tracing Encapsulation (2h) interface invariant
-  violations, and documented refusal of candidate repairs that pass the actor's
-  own declared operational probes when the actor also refuses to declare a new
+the protocol encounters **Adversarial Non-Compliance**: participants who exploit
+interpretive charity by declaring mutually exclusive edge-pairs (`[->excludes]`)
+in formalized declarations, manufacturing spurious irreducibility to block
+coordination, or persistently rejecting valid isomorphic repairs. To bound
+adversarial exploitation without treating ordinary natural-language ambiguity as
+a compiler error (§3a.3), the GMRTI deploys the **Topological Consistency Audit
+(TCA)**, executed by either participating party or a designated neutral auditor:
+- **TCA Verification**: A structural check over *explicitly formalized*
+  subgraphs (respecting §3a.3: GMRTI is not a compiler for natural language)
+  that flags conflicting `[->excludes]` pairs via paraconsistent MUC isolation
+  (§1a.6), Boundary-Tracing Encapsulation (2h) interface invariant violations,
+  and documented refusal of candidate repairs that pass the party's own
+  declared operational probes when the party also refuses to declare a new
   distinguishing probe or boundary condition where the repair fails.
-- **Enforcement & Appeal**: If a participant maintains contradictory edge
-  declarations or repeatedly rejects isomorphic repairs verified by TCA
-  without supplying a distinguishing boundary condition, they receive one
-  appeal opportunity to supply a distinguishing probe; if none is supplied,
-  they are classified as a Bad Actor and the protocol terminates cooperative
-  exchange under Cost-Bounded Termination (§3a.1iii), preventing bad-faith
-  epistemic exhaustion.
+- **Enforcement & Appeal**: If a participant maintains contradictory formalized
+  `[->excludes]` declarations after MUC isolation or repeatedly rejects
+  isomorphic repairs verified by TCA without supplying a distinguishing boundary
+  condition, they receive one appeal opportunity to supply a distinguishing
+  probe; if none is supplied, the protocol records Adversarial Non-Compliance
+  and terminates cooperative exchange under Cost-Bounded Termination
+  (§3a.1iii), preventing bad-faith epistemic exhaustion.

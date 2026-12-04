@@ -9,9 +9,9 @@ quite the same as yours.
 **1a.1** Every idea `[->identity]` is a working configuration of relational
     edges `[->mereological]` within a semantic covenant. `[STABLE]`
 
-**1a.2** Distinct experiential histories `[->causal]` produce non-identical
-    semantic covenants; no two semantic covenants are identical, because each is
-    the product of a unique sequence of experience, reflection, and linguistic
+**1a.2** As an empirical working premise, distinct experiential histories
+    `[->causal]` produce non-identical semantic covenants, because each covenant
+    is shaped by a distinct sequence of experience, reflection, and linguistic
     inheritance accumulated over time. `[STABLE]`
 
 **1a.3** Transmission of an idea from one covenant to another `[->inferential]`
@@ -98,8 +98,8 @@ $[G_R]$ is compatible with $S$ iff at least one representative $G \in [G_R]$
 satisfies $S$):
 $$H_s(S \mid \Pi, P) = -\sum_{[G_R] \text{ compatible with } S} P([G_R] \mid S) \log_2 P([G_R] \mid S)$$
 Where a domain-plausible prior $P$ is unavailable, unweighted Hartley entropy
-$H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with }
-S\}|$ serves as the uniform-prior upper bound (worst-case diagnostic floor). To
+$H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with } S\}|$
+serves as the uniform-prior upper bound (worst-case diagnostic floor). To
 prevent **probe-suite trivialization** (where a coarse $\Pi$ artificially
 collapses distinct topologies into one class so $H_s \to 0$), probe-suite
 adequacy is separated from signal clarity: the receiver or auditor retains the
@@ -131,7 +131,22 @@ Subgraphs inflate the count while lucky comosí deflates it, the metric is a
 a reliable estimator only when evaluated under minimal interpretive charity
 (Audit Mode, DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against
 the ratified probe suite $\Pi$. Thus, a high path count under those conditions
-indicates high initial semantic entropy.
+indicates high initial semantic entropy. `[PROVISIONAL]`
+
+- **Worked Toy Calculation ($H_s(S \mid \Pi, P)$):** Suppose four candidate
+  topologies $\{[G_1], [G_2], [G_3], [G_4]\}$ are distinguishable by a 2-probe
+  suite $\Pi = \{\pi_1, \pi_2\}$:
+- Under a **uniform prior** $P = (0.25, 0.25, 0.25, 0.25)$, a signal $S_0$
+    compatible with all four yields
+    $H_s = -\sum 0.25 \log_2 0.25 = 2.0\text{ bits}$;
+    adding a polyphonic constraint $S_1$ that eliminates $[G_3], [G_4]$ leaves
+    $\{[G_1], [G_2]\}$ with $H_s = 1.0\text{ bit}$.
+- Under a **skewed plausibility prior** $P = (0.70, 0.20, 0.05, 0.05)$ where
+    $[G_3], [G_4]$ are contrived "grue"-like readings,
+    $H_s(S_0 \mid \Pi, P) \approx 1.30\text{ bits}$ (bounded above by Hartley
+    $H_{\max} = 2.0$), and eliminating $[G_3], [G_4]$ contracts
+    $H_s(S_1 \mid \Pi, P)$ to
+    $-\frac{7}{9}\log_2\frac{7}{9} - \frac{2}{9}\log_2\frac{2}{9} \approx 0.76\text{ bits}$.
 
 The GMRTI's central purpose is the controlled reduction of semantic entropy:
 progressively constraining the space of consistent receiving-covenant
@@ -244,7 +259,14 @@ Dialogue). The framework's operational complexity is scoped accordingly: v0.9
 targets Self-Annotation only, where the cognitive overhead is borne by a single
 practitioner with full access to their own covenant. Scaling to real-time
 dialogue requires a simplified subset whose specification is deferred until the
-Self-Annotation validation is complete.
+Self-Annotation validation is complete. **N=1 to N≥2 Transfer Boundary:** The
+single-practitioner sandbox is conjectured to transfer core structural
+primitives (edge-typing, local divergence taxonomy, and temporal anchoring) to
+multi-party settings because both modes decode textual artifacts under temporal
+or interpersonal covenant drift; however, multi-party negotiation protocols
+(`§2d`, `§3e.1v`, `§3g.4`, `§7d`) introduce strategic incentives and
+unobservable priors not present at $N=1$, and remain `[PROVISIONAL]`/`[OPEN]`
+until validated beyond Self-Annotation. `[OPEN]`
 
 ```table
 TITLE: Three Transmission Modes & Developmental Ordering

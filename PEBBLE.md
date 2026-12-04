@@ -308,13 +308,14 @@ posture, operating one level above ordinary fallibilism. `[STABLE][RECURSIVE]`
 #### * Semantic Entropy
 The log-measure of structural ambiguity in a transmitted signal relative to a
 mutually ratified, frozen, add-only probe suite $\Pi$ and domain-plausible prior
-$P([G_R])$, denoted $H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R]
-\mid S)$ (with unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the
-uniform-prior upper bound when $P$ is unavailable; under the §8b.1 quotient, a
-class $[G_R]$ is compatible with $S$ iff at least one representative $G \in
-[G_R]$ satisfies $S$). Operationally estimated — with two-sided confounding
-caveats — via the [[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]`
-[provisional dependency boundary: §3c.3, §8b.1]
+$P([G_R])$, denoted
+$H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R] \mid S)$ (with
+unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the uniform-prior upper bound
+when $P$ is unavailable; under the §8b.1 quotient, a class $[G_R]$ is compatible
+with $S$ iff at least one representative $G \in [G_R]$ satisfies $S$).
+Operationally estimated — with two-sided confounding caveats — via the
+[[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]` [provisional dependency
+boundary: §3c.3, §8b.1]
 
 #### * Behavioral Convergence Proxy
 The operational path-count estimator for [[Semantic Entropy]]: the number of
@@ -379,13 +380,14 @@ standardized protocol) that forces constituent individual
 
 #### * Domain Risk Coefficient (DRC)
 A context-sensitive parameter defined on the bounded interval $[0.0, 1.0]$
-governing the required precision of reconstruction; inversely proportional to
-interpretive charity. Calibrating DRC toward $0.0$ maximizes interpretive
-charity (Generative Mode); calibrating DRC toward $1.0$ drives charity toward
-zero and enforces strict verification (Audit Mode via [[The Mirror]]). The
-assignment of numerical DRC values to specific domains is deliberately
-un-prescribed by [[GMRTI]], as risk ranking requires normative value judgments
-that belong exclusively to the participating covenants. `[STABLE]`
+governing the required precision of reconstruction; monotonically decreasing
+with respect to interpretive charity. Calibrating DRC toward $0.0$ maximizes
+interpretive charity (Generative Mode); calibrating DRC toward $1.0$ drives
+charity toward zero and enforces strict verification (Audit Mode via
+[[The Mirror]]). The assignment of numerical DRC values to specific domains is
+deliberately un-prescribed by [[GMRTI]], as risk ranking requires normative
+value judgments that belong exclusively to the participating covenants.
+`[STABLE]`
 
 #### * Rational Agnosticism
 The operational posture of deliberate suspension in which a receiver treats
@@ -423,7 +425,7 @@ v0.9 prototype, this is implemented by mandating canonical relational operators
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered
 system: Tier 1 (Causal/Inferential/Other) for initial [[Covenant Declaration]],
-and Tier 2 (8-type taxonomy) deployed locally via
+and Tier 2 (10-type taxonomy) deployed locally via
 [[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]] for
 [[Edge-Type Misattribution]] repair. `[STABLE]`
 
@@ -479,6 +481,7 @@ topological regions, edges, and Tier 1 coarse cuts so divergence can be detected
 #### * Operational Parking
 Algorithmic termination when reconstructed [[Comosí|comosí]] meets the
 [[Operational Action Threshold]] for the bounded domain (§3a.1i). `[STABLE]`
+[provisional dependency boundary: §3c.3]
 
 ---
 

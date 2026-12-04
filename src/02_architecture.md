@@ -6,13 +6,14 @@ connects to other words and ideas. Change the connections, and you change what
 the word means, even if the word itself stays the same.
 
 **2a.1** A semantic covenant is modeled as a **typed, weighted directed
-    hypergraph** in which directed hyperedges $e = (\text{src}, \text{dst},
-    \tau, w)$ represent meaning-carrying relations of type $\tau$ and optional
-    salience/confidence weight $w \in [0, 1]$ between conceptual regions.
-    Hyperedges natively express $n$-ary relations (such as *between* in
-    §5a.1v), context-conditioned edges ("A causes B given C"), and higher-order
-    edges over edge-sets, with binary directed edges as the common 2-ary
-    special case.
+    hypergraph** in which directed hyperedges — written in convenience incidence
+    notation as $e = (\text{src}, \text{dst}, \tau, w)$ over co-occurring
+    morphism-bundles (§2a.4ii) — represent meaning-carrying relations of type
+    $\tau$ and optional salience/confidence weight $w \in [0, 1]$ between
+    conceptual regions. Hyperedges natively express $n$-ary relations (such as
+    *between* in §5a.1v), context-conditioned edges ("A causes B given C"), and
+    higher-order edges over edge-sets, with binary directed edges as the common
+    2-ary special case.
 
 **2a.2** **Meaning `[->structural]` resides in relational edges, where an
     edge-cluster of sufficient density `[->identity]` constitutes the concept
@@ -122,8 +123,8 @@ Stage 3:
   conditioning, quantifier scoping, and cross-cluster routing) that organize a
   covenant's topology without collapsing into any of the categories above.
 
-All Tier 2 hyperedges optionally carry a salience/confidence weight $w \in [0,
-1]$.
+All Tier 2 hyperedges optionally carry a salience/confidence weight
+$w \in [0, 1]$.
 
 **Taxonomy Switching Rule**: The GMRTI operates under the Tier 1 coarse cut by
 default during initial Covenant Declaration (note: `[->identity]` is a core
@@ -429,7 +430,7 @@ TITLE: Stratified Minimal Intelligibility Bootstrap (MIB)
 SUB["Minimal Substrate — Signal detection & individuation"]
 CZP("Covenant Zero Protocol — Ostensive association games")
 PRIM["Primitive Covenant — causal, inferential, identity"]
-JIT("Tier 2 JIT-OM — procedural, normative, affective, referential, structural")
+JIT("Tier 2 JIT-OM — procedural, normative, affective, referential, excludes, mereological, structural")
 SUB -->|bootstraps| CZP
 CZP -->|establishes| PRIM
 PRIM -->|composes or negotiates| JIT
@@ -536,32 +537,39 @@ backup path, PSP is stratified into two operational regimes:
 
 If reconstruction under the isolated path fails or drops below the Operational
 Action Threshold [provisional dependency boundary: §3c.3], a hidden void is
-localized. This bounds the risk of redundancy-masking, transforming it from a
-structural limit into a testable boundary.
+localized. Under **Split-Cohort / Fresh-Session PSP**, this transforms
+redundancy-masking from an unobservable limit into a testable boundary; under
+$N=1$ Single-Cue Reconstruction, prior-path bleed introduces an unquantified
+false-negative rate and the result is advisory only.
 
 **Polyphonic Node Detection**: PSP produces false positives on legitimately
 polysemous/disjunctive hub nodes — nodes where a single lexical label routes
 structurally independent, context-conditional meanings. To break the diagnostic
 circularity without prematurely requiring Tier 2 edge-typing, the GMRTI defines
-a two-tiered disambiguation pre-check (never automatic relaxation, since
-standard polyphonic nodes also exhibit high in- and out-degree):
-- **Tier 1 Structural Pre-screen**: In the default state, any node with
+a two-tiered disambiguation pre-check restricted to **content-bearing domain
+edges** (excluding generic lexical/syntactic links, and sampled according to
+DRC):
+- **Tier 1 Structural Pre-screen**: In the default state, any node with domain
   in-degree ≥ 2 and out-degree ≥ 2 (regardless of edge-types) is flagged for a
   **Disambiguation Pre-Check**: test whether the incoming paths license the
   *same* downstream inferences across declared probes (convergent polyphonic
   node) or *context-disjoint* inferences (candidate disjunctive/polysemous hub).
 - **Tier 2 Refined Pre-screen**: Where Tier 2 JIT-OM is already active,
-  flagging requires two or more incoming edges of distinct types and two or more
-  outgoing edges of distinct types, followed by the same inference-disjointness
-  check.
+  flagging requires two or more incoming domain edges of distinct types and two
+  or more outgoing domain edges of distinct types, followed by the same
+  inference-disjointness check.
 
-PSP applied to confirmed disjunctive/polysemous hub nodes uses a strengthened
-threshold: *all* paths must fail before a void is declared, rather than any
-single path. On convergent polyphonically encoded nodes (destination-isomorphic
-paths to a single meaning per §2f.6), PSP tests each path $p_i$ in isolation
-with paths $p_{\neq i}$ stripped: if any single path $p_i$ drops below the
-Operational Action Threshold [provisional dependency boundary: §3c.3] when the
-others are stripped, a local topological void on $p_i$ is confirmed.
+Classifying a node as a disjunctive/polysemous hub is auditable and requires
+supplying **explicit context-disjointness witness probes** demonstrating
+distinct downstream behaviors across contexts (preventing arbitrary hub
+reclassification to evade single-path testing). PSP applied to confirmed
+disjunctive/polysemous hub nodes uses a strengthened threshold: *all* paths must
+fail before a void is declared, rather than any single path. On convergent
+polyphonically encoded nodes (destination-isomorphic paths to a single meaning
+per §2f.6), PSP tests each path $p_i$ in isolation with paths $p_{\neq i}$
+stripped: if any single path $p_i$ drops below the Operational Action Threshold
+[provisional dependency boundary: §3c.3] when the others are stripped, a local
+topological void on $p_i$ is confirmed.
 
 ```diagram
 TITLE: Path-Stripping Probing & Disjunctive Hub Pre-Screen
@@ -782,6 +790,17 @@ boundary around your fix so the ripples don't spread.
     [[Boundary-Tracing Encapsulation]]
     wrapper). They repair the broken valve inside the sealed room, ensuring only
     safe, controlled cables pass through the bulkhead to the rest of the ship.
+
+```table
+TITLE: Functorial Mapping F: Submarine Bulkhead -> BTE (§2h.2i)
+| Allegorical Object / Relation | Target BTE Object / Relation |
+|---|---|
+| Burst pipe in Compartment K | Localized Edge Divergence in subgraph S_K |
+| Locking watertight bulkhead doors | Boundary-Tracing Encapsulation wrapper around S_K |
+| Sealed room boundary | No un-declared edges cross S_K boundary |
+| Controlled cables passing bulkhead | Strictly typed interface edges (input/output) |
+| Preventing ship-wide flooding | Attenuating holistic meaning-shift propagation |
+```
 
 
 **2h.3** BTE provides *practical* isolation, not *theoretical* isolation. Under

@@ -67,13 +67,14 @@ posture, operating one level above ordinary fallibilism. `[STABLE][RECURSIVE]`
 #### * Semantic Entropy
 The log-measure of structural ambiguity in a transmitted signal relative to a
 mutually ratified, frozen, add-only probe suite $\Pi$ and domain-plausible prior
-$P([G_R])$, denoted $H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R]
-\mid S)$ (with unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the
-uniform-prior upper bound when $P$ is unavailable; under the §8b.1 quotient, a
-class $[G_R]$ is compatible with $S$ iff at least one representative $G \in
-[G_R]$ satisfies $S$). Operationally estimated — with two-sided confounding
-caveats — via the [[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]`
-[provisional dependency boundary: §3c.3, §8b.1]
+$P([G_R])$, denoted
+$H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R] \mid S)$ (with
+unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the uniform-prior upper bound
+when $P$ is unavailable; under the §8b.1 quotient, a class $[G_R]$ is compatible
+with $S$ iff at least one representative $G \in [G_R]$ satisfies $S$).
+Operationally estimated — with two-sided confounding caveats — via the
+[[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]` [provisional dependency
+boundary: §3c.3, §8b.1]
 
 #### * Behavioral Convergence Proxy
 The operational path-count estimator for [[Semantic Entropy]]: the number of
@@ -154,20 +155,21 @@ standardized protocol) that forces constituent individual
 
 #### * Domain Risk Coefficient (DRC)
 A context-sensitive parameter defined on the bounded interval $[0.0, 1.0]$
-governing the required precision of reconstruction; inversely proportional to
-interpretive charity. Calibrating DRC toward $0.0$ maximizes interpretive
-charity (Generative Mode); calibrating DRC toward $1.0$ drives charity toward
-zero and enforces strict verification (Audit Mode via [[The Mirror]]). The
-assignment of numerical DRC values to specific domains is deliberately
-un-prescribed by [[GMRTI]], as risk ranking requires normative value judgments
-that belong exclusively to the participating covenants. `[STABLE]`
+governing the required precision of reconstruction; monotonically decreasing
+with respect to interpretive charity. Calibrating DRC toward $0.0$ maximizes
+interpretive charity (Generative Mode); calibrating DRC toward $1.0$ drives
+charity toward zero and enforces strict verification (Audit Mode via
+[[The Mirror]]). The assignment of numerical DRC values to specific domains is
+deliberately un-prescribed by [[GMRTI]], as risk ranking requires normative
+value judgments that belong exclusively to the participating covenants.
+`[STABLE]`
 
 #### * Meta-DRC Divergence
 A disagreement between communicating covenants regarding the
 [[Domain Risk Coefficient (DRC)]] classification of a domain, which pauses
 primary [[Transmission|transmission]] and defaults to the highest demanded DRC
-of any participating party (given a declared commensurate stake) until resolved.
-`[STABLE]`
+of any participating party (given a declared commensurate stake) until resolved
+(§3e.1v). `[STABLE]` [provisional dependency boundary: §3e.1v]
 
 #### * Rational Agnosticism
 The operational posture of deliberate suspension in which a receiver treats
@@ -188,10 +190,11 @@ primary proactive transmission fidelity strategy. `[STABLE]`
 A concrete, domain-bounded [[Polyphonic Encoding|polyphonic-encoding]] path
 whose intermediate nodes and edges reside in an accessible operational domain
 $\mathcal{D}_{\text{allegory}}$, preserving relational structure via a
-structure-preserving morphism (functor) $F : \mathcal{D}_{\text{allegory}} \to
-\mathcal{D}_{\text{target}}$ that maps allegorical operational relations to
-target-domain inferences under [[Core Path Minimization]] (§2f.6) to reduce
-[[Semantic Entropy]]. `[STABLE]` [provisional dependency boundary: §7d.1]
+structure-preserving morphism (functor)
+$F : \mathcal{D}_{\text{allegory}} \to \mathcal{D}_{\text{target}}$ that maps
+allegorical operational relations to target-domain inferences under
+[[Core Path Minimization]] (§2f.6) to reduce [[Semantic Entropy]]. `[STABLE]`
+[provisional dependency boundary: §7d.1]
 
 #### * Redundancy-Masking
 The failure mode in which successful [[Polyphonic Encoding]] conceals a local
@@ -220,7 +223,7 @@ v0.9 prototype, this is implemented by mandating canonical relational operators
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered
 system: Tier 1 (Causal/Inferential/Other) for initial [[Covenant Declaration]],
-and Tier 2 (8-type taxonomy) deployed locally via
+and Tier 2 (10-type taxonomy) deployed locally via
 [[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]] for
 [[Edge-Type Misattribution]] repair. `[STABLE]`
 
@@ -231,17 +234,17 @@ one treating it as inferential, the other as causal; one as normative, the other
 as affective. Distinct from topological divergence within a shared edge-type,
 and requiring a different repair strategy. `[STABLE]`
 
-#### * Bad Actor
-An adversarial participant who exploits interpretive charity by declaring
-internally contradictory edge subgraphs, manufacturing spurious irreducibility,
-demanding unbacked `DRC = 1.0`, or rejecting repairs verified by the
+#### * Adversarial Non-Compliance
+A protocol-level failure mode in which a participant declares mutually exclusive
+formalized `[->excludes]` edge-pairs, manufactures spurious irreducibility,
+demands unbacked `DRC = 1.0`, or rejects repairs verified by the
 [[Topological Consistency Audit]] without supplying a distinguishing boundary
-condition (§3g.4). `[STABLE]`
+condition (§3g.4). `[PROVISIONAL]`
 
 #### * Topological Consistency Audit
-A diagnostic protocol to detect [[Bad Actor|Bad Actors]] by auditing the logical
-consistency of their declared edge subgraphs and flagging contradictions or
-bad-faith rejection of isomorphic repairs. `[STABLE]`
+A diagnostic protocol to detect [[Adversarial Non-Compliance]] by auditing
+explicitly formalized edge subgraphs for `[->excludes]` conflicts (via MUC
+isolation) or bad-faith rejection of isomorphic repairs (§3g.4). `[PROVISIONAL]`
 
 #### * Periodic Re-Mirroring Protocol
 A methodological check to combat [[Artifact Anchor]] decay by periodically
@@ -271,8 +274,8 @@ The ostensive association procedure that bootstraps the [[Primitive Covenant]]
 The GMRTI-specific shared substrate consisting of the three core primitive
 relational operators (`[->causal]`, `[->inferential]`, `[->identity]`)
 bootstrapped via [[Covenant Zero Protocol (CZP)|CZP]], with `[->procedural]`,
-`[->referential]`, and `[->structural]` derived compositionally and
-`[->normative]` and `[->affective]` negotiated via
+`[->referential]`, `[->excludes]`, `[->mereological]`, and `[->structural]`
+introduced operationally and `[->normative]` and `[->affective]` negotiated via
 [[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]] (see §2e.5ii), together
 with the edge-primacy structural commitment and the Tier 1 coarse taxonomy.
 Required for GMRTI-mediated communication specifically; sits above the
@@ -281,9 +284,9 @@ agents is itself a transmission problem. `[STABLE]`
 
 #### * Minimal Substrate
 The weakest framework-independent assumption for structured communication:
-agents can distinguish signals from non-signals, detect structural similarity,
-and individuate their own conceptual regions. Carries no GMRTI-specific content.
-`[STABLE]`
+agents can distinguish signals from non-signals, detect repetition and contrast
+across sequential signals, and individuate their own internal states. Carries no
+GMRTI-specific content. `[STABLE]`
 
 #### * Minimal Intelligibility Bootstrap
 The stratified decoding substrate: the [[Minimal Substrate]]
@@ -347,6 +350,7 @@ Archival Reconstruction (§3e). `[STABLE]`
 #### * Operational Parking
 Algorithmic termination when reconstructed [[Comosí|comosí]] meets the
 [[Operational Action Threshold]] for the bounded domain (§3a.1i). `[STABLE]`
+[provisional dependency boundary: §3c.3]
 
 #### * Cost-Bounded Termination
 Algorithmic termination when the expected epistemic gain of further refinement

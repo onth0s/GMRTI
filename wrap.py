@@ -162,8 +162,8 @@ def wrap_yaml(text: str, width: int = 80) -> str:
 
 # ── Markdown block flusher ──────────────────────────────────────────────────
 
-_WIKILINK_SPAN_RE = re.compile(r"\[\[[^\]]+\]\]")
-_WIKILINK_SPACE_SENTINEL = "\x00"
+_ATOMIC_SPAN_RE = re.compile(r"\[\[[^\]]+\]\]|(?<!\$)\$[^$\n]+\$(?!\$)")
+_ATOMIC_SPACE_SENTINEL = "\x00"
 
 
 def _wrap_prose(
@@ -172,9 +172,9 @@ def _wrap_prose(
     initial_indent: str = "",
     subsequent_indent: str = "",
 ) -> list[str]:
-    """Wrap *content* to *width* without splitting ``[[wikilinks]]`` across lines."""
-    protected = _WIKILINK_SPAN_RE.sub(
-        lambda m: m.group(0).replace(" ", _WIKILINK_SPACE_SENTINEL),
+    """Wrap *content* to *width* without splitting ``[[wikilinks]]`` or ``$math$`` across lines."""
+    protected = _ATOMIC_SPAN_RE.sub(
+        lambda m: m.group(0).replace(" ", _ATOMIC_SPACE_SENTINEL),
         content,
     )
     wrapped = textwrap.wrap(
@@ -185,7 +185,7 @@ def _wrap_prose(
         break_long_words=False,
         break_on_hyphens=False,
     )
-    return [ln.replace(_WIKILINK_SPACE_SENTINEL, " ") for ln in wrapped]
+    return [ln.replace(_ATOMIC_SPACE_SENTINEL, " ") for ln in wrapped]
 
 
 def _flush_quote(para: list[str], prefix: str, width: int) -> list[str]:

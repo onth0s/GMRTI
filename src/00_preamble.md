@@ -34,18 +34,20 @@ Its core structural commitments are:
    an explicit artifact template to make the transition operational.
 3. **Syntactic Edge-Forcing (§2g):** Requiring explicit primary relational
    operators in formalized declarations.
-4. **Empirical Validation of Semantic Entropy (§1a, §2f):** Establishing an
-   empirical protocol for the Semantic Entropy Metric by counting Polyphonic
-   Encoding paths to reach Operational Parking.
+4. **Empirical Validation Protocol for Semantic Entropy (§1a, §2f):** Specifying
+   an empirical protocol for the Semantic Entropy Metric by counting Polyphonic
+   Encoding paths to reach Operational Parking (trial data pending validation).
 5. **Meta-DRC Alignment (§3c.2, §3e.1v):** Codifying the protocol to handle
    divergence over Domain Risk Coefficient classification itself.
-6. **Cognitive Load Distribution System (CLDS):** Governing GMRTI's authoring
-   through strict YAML concept specifications (`specs/`), formal Status Markers
+6. **Local Authoring Instantiation (Non-Normative):** As a local repository
+   practice (external to the GMRTI method itself), this treatise is authored
+   under concept specifications (`specs/`), formal Status Markers
    (`METHODOLOGY.md`), and the Ratified Execution Protocol (`REFINEMENT.md`) to
-   manage and prevent structural debt.
+   manage structural debt.
 
-A standalone Lean 4 formal verification package for the mathematical claims
-latent in this framework is maintained in `math/` and is explicitly outside the
+A standalone Lean 4 formal verification package — proving quotient entropy
+monotonicity, refinement contraction, and EMA tracking lag bounds — is
+maintained in `math/` as a satellite artifact and is explicitly outside the
 scope of this treatise.
 
 ### 0.2 Alphanumerical Convention

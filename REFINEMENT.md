@@ -29,15 +29,14 @@ maintained. It must be strictly followed for all changes dictated by
   how to address a bullet point in `DECISIONS.md` (e.g., how to restructure a
   section). It lists new concepts and their architectural placement. No actual
   content is written.
-- **Rb.2 Phase 2 (Ratification)**: You review the skeleton, apply architectural
-  annotations, and reject or approve the approach.
-- **Rb.3 Phase 3 (Full Plan Elaboration)**: The AI drafts `PLAN.md`, dividing
-  the
-  work into logical sequences with distinct boundaries.
-- **Rb.4 Phase 4 (Sequential Execution)**: The AI updates the YAML specs and the
-  Markdown source files sequentially. **Crucially**, this is an imperatively
-  procedural execution: if something breaks on Sequence Phase 3, DO NOT PROCEED
-  with Sequence Phase 4.
+- **Rb.2 Phase 2 (Ratification)**: The Author reviews the skeleton, applies
+  architectural annotations, and rejects or approves the approach.
+- **Rb.3 Phase 3 (Full Plan Elaboration)**: The Reviewer/Assistant drafts
+  `PLAN.md`, dividing the work into logical sequences with distinct
+  boundaries.
+- **Rb.4 Phase 4 (Sequential Execution)**: Specifications and Markdown sources
+  are updated sequentially. Execution is strictly gated: if a verification gate
+  fails on Phase $k$, halt progression before starting Phase $k + 1$.
 - **Rb.5 Phase 5 (Alignment Audit)**: A session-stateless adversarial review
   ensures the new content aligns with the ratified plan, verifies that no
   invariant was broken, and strictly validates Transitive Invariant Dependency

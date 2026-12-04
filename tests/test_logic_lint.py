@@ -93,3 +93,93 @@ def test_key_terms_have_glossary_entries(base_dir):
     ]
     missing = [r for r in required if not any(r.lower() in t for t in terms)]
     assert not missing, f"Missing glossary entries: {missing}"
+
+
+def test_no_tail_duplication(base_dir):
+    """D-01: No line may end with a fragment repeating the suffix of the preceding word."""
+    pat = re.compile(r"([a-zA-Z]{4,}\.)([a-zA-Z]{3,}\.)$")
+    targets = sorted(glob.glob(os.path.join(base_dir, "src", "*.md"))) + [
+        os.path.join(base_dir, p)
+        for p in ("GLOSSARY.md", "METHODOLOGY.md", "ARCHITECTURE.md", "REFINEMENT.md", "README.md")
+    ]
+    hits = []
+    for path in targets:
+        for lineno, line in enumerate(open(path, encoding="utf-8"), 1):
+            s = line.strip()
+            m = pat.search(s)
+            if m and m.group(1).lower().endswith(m.group(2).lower()):
+                hits.append((os.path.relpath(path, base_dir), lineno, s[-40:]))
+    assert not hits, f"Tail-duplication corruption detected: {hits}"
+
+
+def test_latex_balance_and_integrity(base_dir):
+    """D-02: Display ($$) and inline ($) math delimiters must be balanced."""
+    from _gmrti_common import CodeFenceTracker
+
+    targets = sorted(glob.glob(os.path.join(base_dir, "src", "*.md"))) + [
+        os.path.join(base_dir, "GLOSSARY.md")
+    ]
+    errors = []
+    for path in targets:
+        tracker = CodeFenceTracker()
+        non_code_lines = []
+        for ln in open(path, encoding="utf-8").read().splitlines():
+            is_f, in_f = tracker.step(ln)
+            if not is_f and not in_f:
+                non_code_lines.append(ln)
+        text = "\n".join(non_code_lines)
+        # Strip inline code and escaped \$
+        text = re.sub(r"`[^`]+`", "", text)
+        text = text.replace(r"\$", "")
+        display_count = text.count("$$")
+        if display_count % 2 != 0:
+            errors.append((os.path.relpath(path, base_dir), f"Unbalanced $$ ({display_count})"))
+        no_display = text.replace("$$", "")
+        inline_count = no_display.count("$")
+        if inline_count % 2 != 0:
+            errors.append((os.path.relpath(path, base_dir), f"Unbalanced $ ({inline_count})"))
+    assert not errors, f"LaTeX delimiter errors: {errors}"
+
+
+def test_no_doubled_status_markers(base_dir):
+    """D-03: Status markers must not be duplicated on the same claim."""
+    pat = re.compile(
+        r"\[(?P<tag>STABLE|PROVISIONAL|OPEN|RECURSIVE)\](?:\]\s*|\s*\.\s*|`\s*`?)\[(?P=tag)\]"
+    )
+    targets = sorted(glob.glob(os.path.join(base_dir, "src", "*.md"))) + [
+        os.path.join(base_dir, p)
+        for p in ("GLOSSARY.md", "METHODOLOGY.md", "ARCHITECTURE.md", "REFINEMENT.md")
+    ]
+    hits = []
+    for path in targets:
+        for lineno, line in enumerate(open(path, encoding="utf-8"), 1):
+            if pat.search(line):
+                hits.append((os.path.relpath(path, base_dir), lineno, line.strip()))
+    assert not hits, f"Doubled status markers found: {hits}"
+
+
+def test_glossary_ma3_dependency_invariant(base_dir):
+    """D-06: STABLE glossary entries referencing PROVISIONAL/OPEN entries must declare a boundary."""
+    text = open(os.path.join(base_dir, "GLOSSARY.md"), encoding="utf-8").read()
+    parts = re.split(r"(?=^#### \* )", text, flags=re.M)
+    status_by_term = {}
+    blocks = {}
+    for b in parts[1:]:
+        term = b.splitlines()[0][len("#### * "):].strip()
+        blocks[term] = b
+        m = re.search(r"`\[(STABLE|PROVISIONAL|OPEN)", b)
+        if m:
+            status_by_term[term] = m.group(1)
+
+    violations = []
+    for term, b in blocks.items():
+        if status_by_term.get(term) != "STABLE":
+            continue
+        has_boundary = "provisional dependency boundary" in re.sub(r"\s+", " ", b)
+        if has_boundary:
+            continue
+        for ref in re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", b):
+            ref_clean = re.sub(r"\s+", " ", ref).strip()
+            if status_by_term.get(ref_clean) in ("PROVISIONAL", "OPEN"):
+                violations.append((term, ref_clean, status_by_term[ref_clean]))
+    assert not violations, f"Ma.3 glossary violations: {violations}"

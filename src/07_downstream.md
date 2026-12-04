@@ -44,11 +44,10 @@ coordination tools needed to solve big problems together and survive.
     miscommunication from genuine axiomatic, empirical, and material conflicts
     amplifies every other coordination failure at scale.
 
-**7b.2** Under this hypothesis, the Fermi Paradox's silence is at least
-    partially explained by the near-universal failure of civilizations to
-    develop the epistemic infrastructure — a GMRTI-equivalent — necessary to
-    coordinate across the internal semantic diversity that complex societies
-    inevitably generate.
+**7b.2** *(Speculative Macro-Historical Conjecture, Non-Load-Bearing)* Under
+    this hypothesis, the Fermi Paradox's silence could partially reflect the
+    failure of complex civilizations to develop the epistemic infrastructure — a
+    GMRTI-equivalent — needed to coordinate across internal semantic diversity.
 
 **7b.3** The GMRTI is framed not as an academic contribution but as a
     prerequisite technology for civilizational survival: a factory that produces
@@ -81,12 +80,13 @@ just talking past each other.
     the achievement of universal understanding. The GMRTI explicitly rejects
     this as its target.
 
-**7c.2** Complete semantic convergence — all covenants perfectly aligned — would
-    not be epistemically desirable even if achievable. The generative friction
-    produced by edge-divergence is the primary driver of new thought. A world of
-    perfectly aligned covenants is a world where no new ideas can enter, because
-    new ideas are precisely the nodes and edges that do not yet exist in the
-    shared covenant. Maximum entropy reduction is not the GMRTI's goal.
+**7c.2** Complete semantic homogenization — enforcing identical axiomatic
+    covenants across all agents — would not be epistemically desirable even if
+    achievable. Productive divergence from distinct experiential histories and
+    new empirical or conceptual edges entering a covenant drives new thought,
+    whereas snapshot alignment on a shared bounded problem does not preclude
+    novelty. Maximum entropy reduction across all topics is not the GMRTI's
+    goal.
 
 **7c.3** The GMRTI's actual and achievable ambition is **accurate
     disagreement**: the capacity to determine, efficiently and reliably, whether
@@ -145,9 +145,9 @@ participating covenants. `[PROVISIONAL]`
 
 **7d.2 — The 7-Tuple Specification Architecture** A complete CPD operationalizes
 an abstraction through **seven canonical specification facets** (chosen for
-operational clarity rather than formal algebraic minimality, as $\Omega
-\subseteq \Sigma$ and $I$ acts as safety predicates over $\langle P, \Sigma, T
-\rangle$):
+operational clarity rather than formal algebraic minimality, as
+$\Omega \subseteq \Sigma$ and $I$ acts as safety predicates over
+$\langle P, \Sigma, T \rangle$):
     $$\operatorname{CPD} = \langle P, \Sigma, T, I, E, Y, \Omega \rangle$$
 - **Preconditions ($P$)**: The environmental, institutional, and semantic
   substrate required before instantiation can occur.
@@ -272,10 +272,11 @@ object and coordinate around it.
 **7d.5 — The Operational Replacement Protocol** Disagreements over a CPD are
 governed by a strict replacement rule: an objection to an operational definition
 is valid, but to displace an existing CPD, a challenger must supply a complete
-alternative state-transition architecture $\langle P, \Sigma, T, I, E, Y, \Omega
-\rangle$, demonstrate non-exemption, provide anti-perpetuation constraints, and
-demonstrate empirically or structurally greater operational convergence within
-the declared domain. `[PROVISIONAL]`
+alternative state-transition architecture
+$\langle P, \Sigma, T, I, E, Y, \Omega \rangle$, demonstrate non-exemption,
+provide anti-perpetuation constraints, and demonstrate empirically or
+structurally greater operational convergence within the declared domain.
+`[PROVISIONAL]`
 
 ```mirror qa
 TITLE: CPD Anti-Perpetuation Boundaries

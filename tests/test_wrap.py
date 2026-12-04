@@ -363,3 +363,10 @@ def test_wrap_markdown_preserves_tokens_on_src(base_dir):
         wrapped = wrap_markdown(orig, width=80)
         assert orig.split() == wrapped.split(), f"Token drift after wrapping {path}"
 
+
+def test_wrap_markdown_preserves_inline_math():
+    """Inline $...$ expressions are not split across lines during wrapping."""
+    sample = "A normalized metric $d(A_{decl,t+1}, A_{decl,t}) \\in [0, 1]$ bounds drift."
+    wrapped = wrap_markdown(sample, width=40)
+    assert "$d(A_{decl,t+1}, A_{decl,t}) \\in [0, 1]$" in wrapped
+

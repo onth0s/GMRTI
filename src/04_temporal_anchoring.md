@@ -72,6 +72,9 @@ $A_{decl,t}$.
   of the smoothed anchor, measured post-update relative to the current reference
   declaration, is bounded by:
   $$\limsup_{t \to \infty} d(A_{t+1}, A_{decl,t}) \le \delta \frac{1 - \lambda}{\lambda}$$
+Because $d \in [0, 1]$, this bound is non-trivial only within the gradual drift
+regime $\delta \le \frac{\lambda}{1 - \lambda}$ (e.g., $\delta \le 0.176$ at the
+default $\lambda = 0.15$).
 - **Discontinuous Paradigm-Shift Reset Gate**: Exponential smoothing assumes
   gradual drift ($\delta$ small). When a ratified Axiomatic replacement (§2b,
   §6c.3) produces a discontinuous jump exceeding a declared threshold

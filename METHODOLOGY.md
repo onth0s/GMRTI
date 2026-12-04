@@ -65,11 +65,13 @@ claim along the chain must declare the bounded heuristic scope.
 
 **Ma.4 — Graduation Criteria** `[STABLE]`
 
-A claim graduates from `[PROVISIONAL]` to `[STABLE]` (authorial closure) when it
-satisfies both: (1) explicit authorial review and closure against active
-dissonances, and (2) **Transitive Invariant Dependency (Ma.3)** — all direct and
-transitive dependencies must be `[STABLE]`, or every `[PROVISIONAL]`/`[OPEN]`
-ancestor must be explicitly declared in a provisional dependency boundary.
+A claim graduates from `[PROVISIONAL]` to `[STABLE]` (**authorial attestation of
+closure**, not an automated proof) when it satisfies both: (1) explicit
+authorial review and closure against active dissonances, and (2) **Transitive
+Invariant Dependency (Ma.3)** — all direct and transitive dependencies must be
+`[STABLE]`, or every `[PROVISIONAL]`/`[OPEN]` ancestor must be explicitly
+declared in a provisional dependency boundary. If either condition fails, the
+claim remains `[PROVISIONAL]`.
 
 > [!NOTE]
 > **Agentic Context vs. Provenance Tradeoff:** Extended audit logs and
@@ -84,8 +86,10 @@ ancestor must be explicitly declared in a provisional dependency boundary.
 ```diagram LR
 TITLE: Authorial Closure Gate (Ma.3 + Ma.4)
 PROV["PROVISIONAL Claim — Held with operational confidence"]
-DEP{"Invariant Dependency (Ma.3) — All dependencies STABLE or bounded?"}
+DEP{"Authorial Review + Transitive Ma.3 — Dependencies STABLE or bounded?"}
 STAB("STABLE — Authorial closure (§3g.2)")
+HOLD("Remains PROVISIONAL — Unresolved or undeclared dependency")
 PROV --> DEP
 DEP -->|Yes| STAB
+DEP -->|No| HOLD
 ```
