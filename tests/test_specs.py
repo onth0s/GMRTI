@@ -145,3 +145,28 @@ def test_spec_last_modified_date_format(specs):
         assert re.match(r"^\d{4}-\d{2}-\d{2}$", last_modified), (
             f"{filename}: invalid last_modified date format '{last_modified}', expected YYYY-MM-DD"
         )
+
+
+def test_effective_transitive_status_matches_ma3(specs):
+    """D-04/D-09: Effective status across spec dependencies respects Ma.3."""
+    order = {"OPEN": 0, "PROVISIONAL": 1, "STABLE": 2}
+    by_id = {s["concept_id"]: s for s in specs.values() if "concept_id" in s}
+
+    def effective(cid, seen=None):
+        seen = seen or set()
+        if cid in seen or cid not in by_id:
+            return 2
+        seen = seen | {cid}
+        node = by_id[cid]
+        own = order.get(node.get("status", "PROVISIONAL"), 1)
+        bounded = set(node.get("provisional_dependencies", []))
+        for dep in node.get("dependencies", []):
+            if dep not in bounded:
+                own = min(own, effective(dep, seen))
+        return own
+
+    mismatches = []
+    for cid, spec in by_id.items():
+        if spec.get("status") == "STABLE" and effective(cid) < 2:
+            mismatches.append(cid)
+    assert not mismatches, f"STABLE specs with unbounded non-STABLE ancestors: {mismatches}"

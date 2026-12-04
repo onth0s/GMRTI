@@ -81,4 +81,11 @@ theorem ema_transient_decay_nonincreasing (lambda : ℝ)
     _ ≤ (1 - lambda) ^ t * 1 := mul_le_mul_of_nonneg_left h1_le (pow_nonneg h1_nonneg t)
     _ = (1 - lambda) ^ t := mul_one ((1 - lambda) ^ t)
 
+/-- Gradual-drift reset immunity (§4b.3): when per-step innovation is bounded by `δ ≤ Δ_step`,
+the innovation reset gate `|D_t - D_{t-1}| > Δ_step` never triggers. -/
+theorem gradual_drift_never_triggers_reset (δ Δ_step D_prev D_curr : ℝ)
+    (h_drift : |D_curr - D_prev| ≤ δ) (h_regime : δ ≤ Δ_step) :
+    ¬ (|D_curr - D_prev| > Δ_step) := by
+  linarith
+
 end GMRTI

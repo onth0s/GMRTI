@@ -6,21 +6,23 @@ non-negotiable behavioral contracts for authoring and refactoring the treatise.
 
 ### Ma — Status Markers and Invariant Graduation
 **Ma.1** Theoretical claims within GMRTI are tagged with Status Markers. These
-    markers dictate the claim's load-bearing authority and serve as invariants
-    in the CLDS workflow:
+    markers record epistemic status, reflexivity, and structural presentation
+    role across the treatise and `specs/`:
 
 - `[OPEN]`: A known unresolved design challenge. High semantic entropy is
   expected.
 - `[PROVISIONAL]`: A claim held with operational confidence but still open to
   fundamental revision or awaiting authorial closure and transitive Ma.3
   dependency alignment.
-- `[STABLE]`: Authorial closure — a formal structural commitment not currently
-  undergoing revision in order to prevent infinite regress and self-consuming
-  refinement (see §3g.2). Changes here propagate broadly, so any refactor that
-  alters a `[STABLE]` claim must deliberately invoke the Refinement Cycle.
-  *Epistemic boundary*: `[STABLE]` marks authorial closure after review and
-  transitive dependency-clean integration (Ma.3), not an assertion of
-  metaphysical truth, final proof, or permanent immunity from revision.
+- `[STABLE]`: Authorial closure — an epistemic status marking a claim not
+  currently undergoing revision in order to prevent infinite regress and
+  self-consuming refinement (see §3g.2). Structural centrality (how broadly
+  changes propagate) is an orthogonal property tracked by the `specs/`
+  dependency graph; any refactor that alters a `[STABLE]` claim must still
+  deliberately invoke the Refinement Cycle. *Epistemic boundary*: `[STABLE]`
+  marks authorial closure after review and transitive dependency-clean
+  integration (Ma.3), not an assertion of metaphysical truth, final proof, or
+  permanent immunity from revision.
 - `[RECURSIVE]`: A claim that applies to the framework itself and must be
   checked for self-consistency (e.g., the claim that all language is
   high-entropy applies to the language of GMRTI).

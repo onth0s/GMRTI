@@ -1,18 +1,18 @@
 ## SECTION 0 — Preamble and Document Conventions
 
 ### 0.0 — Why This Exists
-`[PLAIN]` Man is a creature of Science. Homo Sapiens, right? Epistemology didn't
-begin with Newton describing the motion of rolling balls down slopes nor the
-orbital trajectories of celestial objects that have been shaping human myth for
-as long as we were capable of looking at the sky. No. Science began with burning
-meat and learning it tasted better that way. Crushing rock and dirt and learning
-that it could be heated and combined into better things. Planting seeds on the
-ground and learning that that place now belonged to you and your peers.
+`[PLAIN]` Humans are creatures of Science. Epistemology didn't begin with Newton
+describing the motion of rolling balls down slopes nor the orbital trajectories
+of celestial objects that have been shaping human myth for as long as we were
+capable of looking at the sky. No. Science began with burning meat and learning
+it tasted better that way. Crushing rock and dirt and learning that it could be
+heated and combined into better things. Planting seeds on the ground and
+learning that that place now belonged to you and your peers.
 
 And passing it along. And teaching it to your kids.
 
-Man is a creature of Science. And there must be a Science of Understanding. It
-has been long enough. It's time to pass it on to future generations.
+Humans are creatures of Science. And there must be a Science of Understanding.
+It has been long enough. It's time to pass it on to future generations.
 
 ### 0.1 Purpose of This Document
 `[PLAIN]` When you try to explain an idea to someone, you can never be
@@ -51,12 +51,28 @@ monotonicity, refinement contraction, and EMA tracking lag bounds — is
 maintained in `math/` as a satellite artifact and is explicitly outside the
 scope of this treatise.
 
+```table
+TITLE: Companion Repository Artifacts (Non-Normative)
+| Artifact | Role |
+|---|---|
+| `specs/` | Machine-readable YAML concept specifications and dependency graph |
+| `METHODOLOGY.md` | Appendix M: Status Markers (`Ma.1`–`Ma.4`) and graduation criteria |
+| `REFINEMENT.md` | Appendix R: Ratified Execution Protocol (REP) and verification boundaries |
+| `ARCHITECTURE.md` | Appendix A: Irreducible domain entities (`Aa.1`–`Aa.19`) |
+| `GLOSSARY.md` | Canonical term definitions resolved via `[[wikilinks]]` |
+| `DISSONANCE.md` / `DECISIONS.md` | Active audit findings and resolved architectural decisions |
+| `PLAN.md` | Roadmap for upcoming iterations |
+| `README.md` / `AGENTS.md` | Repository entry point and authoring invariants |
+| `build.ps1` | Local formatting, compilation, `mdd` HTML build, and test runner |
+```
+
 ### 0.2 Alphanumerical Convention
 `[PLAIN]` The sections in this document are numbered so that any specific claim
 can be pointed to precisely — like a street address for ideas. If you want to
 challenge, quote, or repair something, you cite its address.
 
-Sections follow the pattern `N`, `Na`, `Na.1`, `Na.1i` for four levels of depth:
+Preamble subsections `0.0`–`0.3` precede the body numbering; all treatise body
+sections follow the pattern `N`, `Na`, `Na.1`, `Na.1i` for four levels of depth:
 
 - `N` — Major division (e.g. `3`, or Appendices `A`, `M`, `R`)
 - `Na` — Named subsection (e.g. `3a`, `Ma`)
@@ -75,9 +91,11 @@ it is — whether it is load-bearing, still being tested, an open puzzle, or a
 plain-language example. That way you always know which parts are bedrock and
 which parts are still under construction.
 
-- `[STABLE]` — Considered load-bearing; changes here propagate broadly. Marks
-  authorial closure (claims not currently being revised to avoid infinite
-  regress per §3g.2), not an assertion of metaphysical truth or final proof
+- `[STABLE]` — Epistemic closure: settled through authorial review and
+  transitive `Ma.3` dependency cleanliness (not currently being revised to
+  avoid infinite regress per §3g.2). Does not conflate structural centrality
+  (tracked in `specs/`) with epistemic settlement, and is not an assertion of
+  metaphysical truth or final proof
 - `[PROVISIONAL]` — Held with confidence but open to revision
 - `[OPEN]` — Known gap; active work needed
 - `[RECURSIVE]` — Applies to the framework itself; check for reflexivity
@@ -91,7 +109,7 @@ which parts are still under construction.
 TITLE: Treatise Status Marker Reference
 | Marker | Dimension | Meaning |
 |---|---|---|
-| `[STABLE]` | Epistemic | Authorial closure — load-bearing invariant not currently under revision (§3g.2) |
+| `[STABLE]` | Epistemic | Authorial closure + Ma.3 dependency-clean (§3g.2); orthogonal to structural centrality |
 | `[PROVISIONAL]` | Epistemic | Held with operational confidence; open to revision pending audit |
 | `[OPEN]` | Epistemic | Known unresolved gap; active work needed |
 | `[RECURSIVE]` | Reflexive | Applies to the GMRTI framework itself; check for self-consistency |

@@ -9,11 +9,11 @@
 
 ### 0.0 — Why This Exists
 
-Man is a creature of Science. Homo Sapiens, right? Epistemology didn't begin with Newton describing the motion of rolling balls down slopes nor the orbital trajectories of celestial objects that have been shaping human myth for as long as we were capable of looking at the sky. No. Science began with burning meat and learning it tasted better that way. Crushing rock and dirt and learning that it could be heated and combined into better things. Planting seeds on the ground and learning that that place now belonged to you and your peers.
+Humans are creatures of Science. Epistemology didn't begin with Newton describing the motion of rolling balls down slopes nor the orbital trajectories of celestial objects that have been shaping human myth for as long as we were capable of looking at the sky. No. Science began with burning meat and learning it tasted better that way. Crushing rock and dirt and learning that it could be heated and combined into better things. Planting seeds on the ground and learning that that place now belonged to you and your peers.
 
 And passing it along. And teaching it to your kids.
 
-Man is a creature of Science. And there must be a Science of Understanding. It has been long enough. It's time to pass it on to future generations.
+Humans are creatures of Science. And there must be a Science of Understanding. It has been long enough. It's time to pass it on to future generations.
 
 ### 0.1 Purpose of This Document
 
@@ -35,8 +35,6 @@ Every claim in this document carries a small tag showing how settled it is — w
 
 Every idea lives inside the person who had it. Moving it to someone else is not copying — it is reconstruction. The receiver has to rebuild your idea from the signals you send, using their own inner dictionary, which is never quite the same as yours.
 
-### 1a.6 — Semantic Entropy as the Adversarial Target
-
 The more ways a message can be misread, the higher its "confusion score." The GMRTI's main job is to lower that score — not to zero, which is impossible, but low enough for the task at hand.
 
 ### 1b — Why This Problem Is Not Merely Academic
@@ -49,11 +47,11 @@ Misunderstanding happens across three scales: talking to your own future self th
 
 > **Allegory: The Commercial Purchase**
 >
-> A customer walks into a corner shop and buys a loaf of bread. She hands over the asked-for bills and walks out with the bread. Everything goes smoothly, even if the two people have completely different ideas about what "money" or "fairness" really means. Because their words and actions fit together well enough for buying bread, it works *as if* ([[Comosí|comosí]]) they shared the exact same [[Semantic Covenant|inner dictionary]].
+> `Route: customer bills <-> shopkeeper bread -> bounded exchange despite diverging concepts of money/fairness.` A customer walks into a corner shop and buys a loaf of bread. She hands over the asked-for bills and walks out with the bread. Everything goes smoothly, even if the two people have completely different ideas about what "money" or "fairness" really means. Because their words and actions fit together well enough for buying bread, it works *as if* ([[Comosí|comosí]]) they shared the exact same [[Semantic Covenant|inner dictionary]].
 
 > **Allegory: The Living Room vs. Art Gallery**
 >
-> Two friends in a living room easily agree on what is a "painting" (hung on the wall) and what is a "sculpture" (placed on a shelf). At home, their meanings match well enough for everyday conversation ([[Comosí|comosí]]). Later that afternoon, they visit a modern art museum where paintings sit on the floor and sculptures hang from the ceiling. Suddenly they argue over which is which — showing that their definitions only seemed identical inside the living room, until conditions changed and exposed the hidden [[Divergence|divergence]].
+> `Route: living room wall/shelf heuristics -> museum floor/ceiling counterexamples -> hidden divergence exposed.` Two friends in a living room easily agree on what is a "painting" (hung on the wall) and what is a "sculpture" (placed on a shelf). At home, their meanings match well enough for everyday conversation ([[Comosí|comosí]]). Later that afternoon, they visit a modern art museum where paintings sit on the floor and sculptures hang from the ceiling. Suddenly they argue over which is which — showing that their definitions only seemed identical inside the living room, until conditions changed and exposed the hidden [[Divergence|divergence]].
 
 ---
 
@@ -93,31 +91,31 @@ In an interconnected web of ideas, fixing one broken piece can accidentally shak
 
 > **Allegory: The Whirlpool in the River**
 >
-> A whirlpool in a river is not an object that someone dropped into the water which then causes the water to rotate. It is simply what happens when rushing water forces meet, push against each other, and spin. The swirl (the noun, or node) is created entirely by the moving currents (the relations, or [[Edge Taxonomy|edges]] inside a [[Semantic Covenant|semantic covenant]]). Naming the whirlpool gives us a convenient word to point at, but treating it as a solid object independent of the river's moving forces is a mistake.
+> `Route: moving water currents (relational edges) -> emergent whirlpool swirl (node label).` A whirlpool in a river is not an object that someone dropped into the water which then causes the water to rotate. It is simply what happens when rushing water forces meet, push against each other, and spin. The swirl (the noun, or node) is created entirely by the moving currents (the relations, or [[Edge Taxonomy|edges]] inside a [[Semantic Covenant|semantic covenant]]). Naming the whirlpool gives us a convenient word to point at, but treating it as a solid object independent of the river's moving forces is a mistake.
 
 > **Allegory: The Empty Wrapper vs. Mismatched Currencies**
 >
-> An *Anchor-Only Subgraph* is like an empty golden chocolate wrapper with no chocolate inside: a person can repeat the word "sovereignty", but has zero working operational connections attached to it. An *[[Divergence|Edge Divergence]]* is like two people both using the word "dollar", where one person means US Dollars and the other means Australian Dollars: both hold real value and real rules, but their expectations clash the instant they try to make a trade.
+> `Route: empty chocolate wrapper (Anchor-Only Subgraph) vs. USD vs. AUD ("dollar" Edge Divergence).` An *Anchor-Only Subgraph* is like an empty golden chocolate wrapper with no chocolate inside: a person can repeat the word "sovereignty", but has zero working operational connections attached to it. An *[[Divergence|Edge Divergence]]* is like two people both using the word "dollar", where one person means US Dollars and the other means Australian Dollars: both hold real value and real rules, but their expectations clash the instant they try to make a trade.
 
 > **Allegory: The Vault Kilogram and Measurement Scientists**
 >
-> A country agrees on what a "kilogram" means by keeping a polished cylinder of platinum in a sealed vault (the [[Artifact Anchor]]). But over the decades, dust gathers and tiny flecks of metal wear away. Without a dedicated team of scientists regularly cleaning, checking, and re-calibrating it (the Maintenance Covenant running [[Periodic Re-Mirroring Protocol|Periodic Re-Mirroring]]), every scale across the nation will slowly drift apart without anyone realizing it.
+> `Route: platinum cylinder (Artifact Anchor) + calibration team (Maintenance Covenant) -> 2019 Planck-constant protocol upgrade.` Historically, international metrology anchored what a "kilogram" meant by keeping a polished cylinder of platinum-iridium in a sealed vault near Paris (the [[Artifact Anchor]]). Over decades, microscopic contamination and wear caused tiny mass drifts. Without a dedicated team of scientists regularly cleaning, checking, and re-calibrating secondary standards against it (the Maintenance Covenant running [[Periodic Re-Mirroring Protocol|Periodic Re-Mirroring]]), scales would slowly drift apart without anyone realizing it — until 2019, when metrology replaced the physical cylinder with a procedure-defined Planck-constant standard, illustrating how a Maintenance Covenant can upgrade a decaying physical anchor into an operational protocol.
 
 > **Allegory: The Literal Robot Stress-Test**
 >
-> When a friend says *"Hand me that thing by the door"*, you guess correctly because you know your friend and notice their eyes glance at the umbrella. That is natural human charity. Rational Agnosticism (acting as [[The Mirror]]) is testing your sentence with a literal-minded robot that knows only the words actually spoken: the robot halts and asks *"Which object? What door?"* Deliberately refusing to fill in the blanks with instructions before sending them to a stranger.
+> `Route: friend's eye-glance charity vs. literal robot halting on missing referents (The Mirror).` When a friend says *"Hand me that thing by the door"*, you guess correctly because you know your friend and notice their eyes glance at the umbrella. That is natural human charity. Rational Agnosticism (acting as [[The Mirror]]) is testing your sentence with a literal-minded robot that knows only the words actually spoken: the robot halts and asks *"Which object? What door?"* Deliberately refusing to fill in the blanks with instructions before sending them to a stranger.
 
 > **Allegory: The Four-Engine Airplane Ground Test**
 >
-> A four-engine airplane can fly smoothly even if Engine #3 has a broken fuel pipe, because the other three engines supply enough lift to hide the problem during cruising flight ([[Redundancy-Masking]]). [[Path-Stripping Probing]] is the ground stress test where mechanics shut off all other engines so each engine is tested by itself. When Engine #3 is tested all by itself, it immediately sputters and stalls, revealing the broken pipe before the plane takes off into a storm.
+> `Route: 4-engine flight masking broken fuel pipe (Redundancy-Masking) -> solo engine ground test (Path-Stripping Probing).` A four-engine airplane can fly smoothly even if Engine #3 has a broken fuel pipe, because the other three engines supply enough thrust to hide the problem during cruising flight ([[Redundancy-Masking]]). [[Path-Stripping Probing]] is the ground stress test where mechanics shut off all other engines so each engine is tested by itself. When Engine #3 is tested all by itself, it immediately sputters and stalls, revealing the broken pipe before the plane takes off into a storm.
 
 > **Allegory: The Jigsaw Puzzle Joint**
 >
-> If you lay two flat, square wooden blocks side-by-side, someone could stack them, push them apart, or glue them backwards. [[Syntactic Edge-Forcing]] is cutting a specific tongue-and-groove puzzle joint into the wood: the blocks can only slide together in one exact alignment. The shape of the joint itself forces the connection, preventing [[Edge-Type Misattribution]].
+> `Route: flat square blocks (untyped link) vs. tongue-and-groove joint (Edge-Forcing) -> single alignment.` If you lay two flat, square wooden blocks side-by-side, someone could stack them, push them apart, or glue them backwards. [[Syntactic Edge-Forcing]] is cutting a specific tongue-and-groove puzzle joint into the wood: the blocks can only slide together in one exact alignment. The shape of the joint itself forces the connection, preventing [[Edge-Type Misattribution]].
 
 > **Allegory: The Submarine Watertight Bulkhead**
 >
-> If a pipe bursts in one compartment of a submarine, the crew does not let seawater flood the entire vessel. They immediately lock shut the heavy watertight doors on that specific room (the [[Boundary-Tracing Encapsulation]] wrapper). They repair the broken valve inside the sealed room, ensuring only safe, controlled cables pass through the bulkhead to the rest of the ship.
+> `Route: burst compartment pipe -> locked bulkhead doors (BTE wrapper) + controlled cables (typed interfaces).` If a pipe bursts in one compartment of a submarine, the crew does not let seawater flood the entire vessel. They immediately lock shut the heavy watertight doors on that specific room (the [[Boundary-Tracing Encapsulation]] wrapper). They repair the broken valve inside the sealed room, ensuring only safe, controlled cables pass through the bulkhead to the rest of the ship.
 
 ---
 
@@ -165,7 +163,7 @@ To stop your guides and notes from drifting away, update them with small, carefu
 
 > **Allegory: The Floating Sea-Anchor**
 >
-> In deep, stormy waters, a ship cannot drop a heavy iron anchor down to the ocean floor: the seabed is too deep and rigid, and the chain will snap. But if the captain drops no anchor at all (full tracking, gain equal to 1), every passing wave spins the ship out of control. Instead, the crew deploys a submerged cloth sea-anchor ([[Dynamic Re-Anchoring]] with a small gain, such as 0.15, giving 0.85 drag): it allows the vessel to glide smoothly with the deep ocean current while dampening out the violent surface chop, keeping the bow pointed in a steady, safe direction.
+> `Route: iron anchor (rigid) vs. no anchor (lambda=1) vs. sea-anchor (damped lambda in (0,1]) -> stability with bounded lag.` In deep, stormy waters, a ship cannot drop a heavy iron anchor down to the ocean floor: the seabed is too deep and rigid, and the chain will snap. But if the captain drops no anchor at all (full tracking, gain equal to 1), every passing wave spins the ship out of control. Instead, the crew deploys a submerged cloth sea-anchor ([[Dynamic Re-Anchoring]] with a small gain, such as 0.15, giving 0.85 drag): it allows the vessel to glide smoothly with the deep ocean current while dampening out the violent surface chop, keeping the bow pointed in a steady, safe direction.
 
 ---
 
@@ -181,7 +179,7 @@ Don't try to define and label every single concept ahead of time. Only pull out 
 
 > **Allegory: The Emergency Wall Extinguisher**
 >
-> You do not walk around your house all day wearing a heavy fire suit and carrying a pressurized hose just in case a spark appears (the heavy burden of an upfront metalanguage). Instead, you go about your everyday life in normal clothes, and only reach for the fire extinguisher ([[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]]) mounted on the wall at the exact moment and location where smoke actually breaks out.
+> `Route: full fire suit (upfront metalanguage) vs. wall extinguisher at smoke site (JIT-OM) -> localized repair without global overhead.` You do not walk around your house all day wearing a heavy fire suit and carrying a pressurized hose just in case a spark appears (the heavy burden of an upfront metalanguage). Instead, you go about your everyday life in normal clothes, and only reach for the fire extinguisher ([[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]]) mounted on the wall at the exact moment and location where smoke actually breaks out.
 
 ---
 
@@ -201,7 +199,7 @@ When you re-read your own old notes, pretend a stranger wrote them ([[Temporal S
 
 > **Allegory: The Art Tutorials**
 >
-> Consider online art tutorials for drawing hands or perspective. Nobody looks at the thousands of drawing tutorials and says "we already have one good explanation, delete the rest." One instructor explains perspective using railroad tracks, another using cardboard boxes, and another using horizon lines and camera lenses ([[Polyphonic Encoding]]). Because every beginner starts with a different background, no single tutorial works for everyone. Trimming away alternative explanations to save space just ensures that learners whose minds worked like the deleted tutorial will fail to learn. The symptom is: successive iterations become shorter while appearing more coherent. The diagnosis: Redundancy-Masking at the meta-level — the document's transmission fidelity appears to improve (tighter, cleaner) while its actual structural content degrades (fewer independent routes, invisible voids). The mitigation: the Irreducibility Check must explicitly include a length-and-redundancy audit, verifying that compression has not stripped Polyphonic Encoding rather than eliminated genuine repetition. Compression strips independent routes while making a document read more cleanly, reducing its precision and depth. Any reduction in Refinery entry length should be treated as a flag requiring explicit justification.
+> `Route: railroad tracks vs. cardboard boxes vs. camera lenses -> distinct learners fail if alternative routes are pruned.` Consider online art tutorials for drawing hands or perspective. Nobody looks at the thousands of drawing tutorials and says "we already have one good explanation, delete the rest." One instructor explains perspective using railroad tracks, another using cardboard boxes, and another using horizon lines and camera lenses ([[Polyphonic Encoding]]). Because every beginner starts with a different background, no single tutorial works for everyone. Trimming away alternative explanations to save space just ensures that learners whose minds worked like the deleted tutorial will fail to learn. The symptom is: successive iterations become shorter while appearing more coherent. The diagnosis: Redundancy-Masking at the meta-level — the document's transmission fidelity appears to improve (tighter, cleaner) while its actual structural content degrades (fewer independent routes, invisible voids). The mitigation: the Irreducibility Check must explicitly include a length-and-redundancy audit, verifying that compression has not stripped Polyphonic Encoding rather than eliminated genuine repetition. Compression strips independent routes while making a document read more cleanly, reducing its precision and depth. Any reduction in Refinery entry length should be treated as a flag requiring explicit justification.
 
 ---
 
@@ -225,11 +223,11 @@ Once two people understand an idea clearly, a Constructo-Pragmatist Definition t
 
 > **Allegory: The Factory that Makes Factories**
 >
-> Ordinary factories make specific everyday goods: one factory makes shoes, another bakes bread, and another assembles cars. But before any of those ordinary factories can exist, you first need a special kind of factory: **the factory that makes the machine-tools for other factories**. In human society, specific laws, trade treaties, and peace agreements are ordinary factories producing particular coordination results. When deep communication breaks down across different groups, those ordinary factories cannot be built or repaired. The [[GMRTI]] is the toolmaking factory that makes factories: it does not settle specific disputes about land, taxes, or politics; it manufactures the basic tools of clear communication so that people can build their own working institutions and agreements (and feed into [[GMCR]]).
+> `Route: toolmaking factory (GMRTI) -> ordinary factories (institutions/treaties) -> specific goods (settled disputes).` Ordinary factories make specific everyday goods: one factory makes shoes, another bakes bread, and another assembles cars. But before any of those ordinary factories can exist, you first need a special kind of factory: **the factory that makes the machine-tools for other factories**. In human society, specific laws, trade treaties, and peace agreements are ordinary factories producing particular coordination results. When deep communication breaks down across different groups, those ordinary factories cannot be built or repaired. The [[GMRTI]] is the toolmaking factory that makes factories: it does not settle specific disputes about land, taxes, or politics; it manufactures the basic tools of clear communication so that people can build their own working institutions and agreements (and feed into [[GMCR]]).
 
 > **Allegory: The Referee's Whistle and Rulebook**
 >
-> Two chess players do not need to agree on the philosophy of defeat or honor for a resignation to work. They only need to share the concrete rulebook setup: a real game is underway, only a player can resign, tipping the king stops the clock, the referee records the score, and the match ends cleanly without ending the game of chess itself. Giving an idea clear steps, rules, and an ending ([[Constructo-Pragmatist Definition (CPD)|CPD]]) is how people coordinate in practice without having to agree on everything in their heads.
+> `Route: active chess game + clear resignation -> immediate game end + scoresheet recording -> concrete 7-tuple CPD.` Two chess players do not need to agree on the philosophy of defeat or honor for a resignation to work. They only need to share the concrete rulebook setup: a real game is underway, only a player can resign, tipping the king stops the clock, the referee records the score, and the match ends cleanly without ending the game of chess itself. Giving an idea clear steps, rules, and an ending ([[Constructo-Pragmatist Definition (CPD)|CPD]]) is how people coordinate in practice without having to agree on everything in their heads.
 
 ---
 
@@ -249,7 +247,7 @@ Having open puzzles does not break the method. Labeling unfinished parts honestl
 
 > **Allegory: The Sealed Light Switch Box**
 >
-> Two electricians build two black boxes with a switch on the front and a light bulb on top. Inside Box A, there are gears, springs, and clockwork levers; inside Box B, there are copper wires and a dry battery. We cannot open the sealed boxes to inspect what is hidden inside (just as we cannot see into another person's private thoughts). But whenever anyone flips the switch on either box, the bulb turns on with the exact same brightness and timing. For all practical work in the world, both boxes belong to the exact same functional class ([[Graph-Space Partitioning Axiom|Graph-Space Partitioning]] used to measure [[Semantic Entropy]]).
+> `Route: gears/springs Box A vs. wires/battery Box B -> identical switch/bulb behavior -> same quotient class.` Two electricians build two black boxes with a switch on the front and a light bulb on top. Inside Box A, there are gears, springs, and clockwork levers; inside Box B, there are copper wires and a dry battery. We cannot open the sealed boxes to inspect what is hidden inside (just as we cannot see into another person's private thoughts). But whenever anyone flips the switch on either box, the bulb turns on with the exact same brightness and timing. For all practical work in the world, both boxes belong to the exact same functional class ([[Graph-Space Partitioning Axiom|Graph-Space Partitioning]] used to measure [[Semantic Entropy]]).
 
 ---
 
@@ -338,7 +336,6 @@ license indistinguishable downstream operational inferences across all declared
 probes). Under tolerance-bounded [[Comosí|comosí]] ($\varepsilon > 0$),
 functional congruence is reflexive and symmetric but non-transitive, inducing a
 tolerance covering rather than disjoint equivalence classes. `[PROVISIONAL]`
-[provisional dependency boundary: §3c.3]
 
 #### * Transmission
 The attempted transfer of semantic content from one
@@ -411,20 +408,20 @@ single-path conditions. `[STABLE]`
 #### * Path-Stripping Probing
 The diagnostic protocol for detecting [[Redundancy-Masking]] by temporarily
 disabling all but one encoding path to check if the receiver's reconstruction
-still satisfies the [[Operational Action Threshold]]. `[STABLE]` [provisional
-dependency boundary: §3c.3]
+still satisfies the [[Operational Action Threshold]]. `[STABLE]`
 
 #### * Syntactic Edge-Forcing
 A transmission fidelity mechanism in which the grammatical or compositional
 structure of an expression compels the receiver to traverse a specific
 relational path through semantic space in order to decode the expression. In the
-v0.9 prototype, this is implemented by mandating canonical relational operators
-(e.g. `[->causal]`, `[->inferential]`) in key structural claims. `[STABLE]`
+v0.9 prototype, this is approximated via **Edge-Annotation** using canonical
+relational operators (e.g. `[->causal]`, `[->inferential]`) in key structural
+claims (§2g.4). `[STABLE]`
 
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered
-system: Tier 1 (Causal/Inferential/Other) for initial [[Covenant Declaration]],
-and Tier 2 (10-type taxonomy) deployed locally via
+system: Tier 1 (Inferential/Causal/Identity/Other) for initial
+[[Covenant Declaration]], and Tier 2 (10-type taxonomy) deployed locally via
 [[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]] for
 [[Edge-Type Misattribution]] repair. `[STABLE]`
 
@@ -454,12 +451,14 @@ reconstructed semantic clustering produces downstream operational choices,
 inferences, or behaviors that are functionally congruent with the transmission
 across all declared boundary conditions. Serves as the termination criterion for
 [[Operational Parking]] (§3a.1i) and [[Path-Stripping Probing]] (§2f.5iv).
-`[PROVISIONAL]`
+`[STABLE]`
 
 #### * Dynamic Re-Anchoring
-The process of treating [[Artifact Anchor|Artifact Anchors]] as an exponentially
-smoothed moving average, updated via continuous correction vectors to bound
-tracking lag against textual drift (§4b.3). `[PROVISIONAL]`
+The process of stabilizing [[Artifact Anchor|Artifact Anchors]] via an
+exponentially smoothed moving-average heuristic over discrete textual anchor
+updates (admitting a bounded fraction of proposed deltas per epoch), paired with
+a Discontinuous Paradigm-Shift Reset Gate triggered by per-step innovation
+exceeding $\Delta_{\text{step}}$ (§4b.3). `[PROVISIONAL]`
 
 #### * The Mirror
 Any [[Rational Agnosticism|Rationally Agnostic]] receiver (human, LLM, or
@@ -480,7 +479,6 @@ topological regions, edges, and Tier 1 coarse cuts so divergence can be detected
 #### * Operational Parking
 Algorithmic termination when reconstructed [[Comosí|comosí]] meets the
 [[Operational Action Threshold]] for the bounded domain (§3a.1i). `[STABLE]`
-[provisional dependency boundary: §3c.3]
 
 ---
 

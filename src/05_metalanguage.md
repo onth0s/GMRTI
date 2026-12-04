@@ -7,11 +7,16 @@ can touch water, while Tuesday and Justice exist only because people agreed on
 them.
 
 **5a.1** Natural language systematically conflates concepts of radically
-    different ontological types under identical syntactic forms. "Justice,"
-    "water," "Tuesday," "redness," "promise," and "I" are all nouns, but they
-    name topological regions with fundamentally different transmission fidelity
-    profiles — and therefore radically different semantic entropy levels upon
-    transmission:
+    different ontological types and logical forms under identical syntactic
+    forms. "Justice," "water," "Tuesday," "redness," and "promise" are all
+    nouns, while indexicals and deictic expressions ("I," "here," "now")
+    masquerade as stable terms even though their referents shift with speaker
+    and utterance context (requiring explicit speaker/context anchoring under
+    Rational Agnosticism). These categories cross-classify **ontological kind**
+    (`5a.1i–vi`) with **logical/structural form** (`5a.1vii–viii` — for
+    instance, *health* is simultaneously a normative social construct and a
+    gradient spectrum), yielding fundamentally different transmission fidelity
+    profiles and semantic entropy levels upon transmission:
 
 - **5a.1i** *Material entities* (water): fidelity is high; ostensive definition
     is available; edge divergence tends to be shallow and repairable. Semantic
@@ -79,9 +84,10 @@ For the purpose of JIT-OM markers, we partition the concept-type taxonomy of
 - **Boundary Concepts**: Concepts that straddle classes (e.g., formal
   mathematical structures, which are constructed via axioms yet operationally
   carved within trained communities — contrasting with unformalized abstract
-  universals in 5a.1ii). These are treated as
-  constructed-but-operationally-carved, utilizing formal syntactic constraints
-  to establish apodictic comosí.
+  universals in 5a.1ii — as well as cross-classified concepts such as *health*
+  where empirical physiology meets normative thresholds). These are treated as
+  constructed-but-operationally-carved, utilizing formal syntactic or threshold
+  constraints to establish apodictic comosí.
 - **Experiential / Phenomenological Concepts**: Includes qualia (5a.1iv). These
   are irreducibly private experiential states; repair cannot proceed by direct
   empirical pointing or covenant renegotiation and is strictly limited to
@@ -123,6 +129,8 @@ misunderstanding pops up.
     global requirement, sidestepping the metalanguage trap while retaining the
     diagnostic value of ontological classification.
 - **5b.2iv — The Emergency Wall Extinguisher Allegory** `[ALLEGORY: JIT-OM]`
+    `Route: full fire suit (upfront metalanguage) vs. wall extinguisher at smoke
+    site (JIT-OM) -> localized repair without global overhead.`
     You do not walk around your house all day wearing a heavy fire suit and
     carrying a pressurized hose just in case a spark appears (the heavy
     burden of an upfront metalanguage). Instead, you go about your everyday
@@ -150,8 +158,8 @@ problem within the framework's current architecture. (see §8a.3)
 TITLE: Why Just-In-Time Ontological Marking?
 TARGET: [[5b — Just-In-Time Ontological Marking]]
 PROBE: Why does GMRTI reject an upfront global metalanguage in favor of JIT-OM?
-[ ] Ontological categories are useless for diagnosing misunderstandings. --> They are essential at the site of divergence (§5a.2).
 [x] An upfront metalanguage triggers infinite regress (the metalanguage itself needs transmission) and imposes needless overhead where comosí already holds. --> Correct: JIT-OM deploys typing retroactively only where divergence is detected (§5b.1–2).
+[ ] Ontological categories are useless for diagnosing misunderstandings. --> They are essential at the site of divergence (§5a.2).
 [ ] Natural language already separates material entities from social constructs clearly. --> Natural language systematically conceals ontological differences (§5a.1).
 
 AUTHOR: JIT-OM treats ontological classification as localized emergency repair rather than an upfront global prerequisite.

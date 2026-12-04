@@ -7,17 +7,20 @@ the word means, even if the word itself stays the same.
 
 **2a.1** A semantic covenant is modeled as a **typed, weighted directed
     hypergraph** in which directed hyperedges — written in convenience incidence
-    notation as $e = (\text{src}, \text{dst}, \tau, w)$ over co-occurring
-    morphism-bundles (§2a.4ii) — represent meaning-carrying relations of type
-    $\tau$ and optional salience/confidence weight $w \in [0, 1]$ between
-    conceptual regions. Hyperedges natively express $n$-ary relations (such as
-    *between* in §5a.1v), context-conditioned edges ("A causes B given C"), and
-    higher-order edges over edge-sets, with binary directed edges as the common
-    2-ary special case.
+    notation as $e = (\text{src}, \text{dst}, \tau, w_s, w_c)$ over co-occurring
+    morphism-bundles (endpoint-vs-edge-primacy deferred to the object-free
+    categorical construction in §2a.4ii) — represent meaning-carrying relations
+    of type $\tau$ with optional salience $w_s \in [0, 1]$ and confidence
+    $w_c \in [0, 1]$ between conceptual regions. Hyperedges natively express
+    $n$-ary relations (such as *between* in §5a.1v), context-conditioned edges
+    ("A causes B given C"), and higher-order edges over edge-sets, with binary
+    directed edges as the common 2-ary special case.
 
 **2a.2** **Meaning `[->structural]` resides in relational edges, where an
-    edge-cluster of sufficient density `[->identity]` constitutes the concept
-    rather than an isolated atom.** A concept is not a self-subsistent semantic
+    edge-cluster of sufficient density `[->identity]` — measured by normalized
+    internal-to-boundary edge cohesion $\rho = |E_{\text{int}}| /
+    (|E_{\text{int}}| + |E_{\text{ext}}|)$ — constitutes the concept rather than
+    an isolated atom.** A concept is not a self-subsistent semantic
     particle; it is a localized stability in a relational network. The label
     attached to that region is a handle, not a container of meaning in itself.
     `[STABLE][RECURSIVE]`
@@ -29,7 +32,8 @@ the word means, even if the word itself stays the same.
     that have achieved sufficient internal density to be worth labeling.
     `[STABLE]`
 
-**2a.4 — The Edge-Grounding Resolution** `[STABLE]`
+**2a.4 — The Edge-Grounding Resolution** `[STABLE]` [provisional dependency
+boundary: §2a.4ii]
 
 The topological model raises an immediate regress: if nodes are merely clusters
 of edges, then edges must connect *something* — and that something appears to
@@ -45,12 +49,15 @@ reintroduce the node under a different name. This is resolved as follows:
     equivalence classes / identity bundles of co-occurring morphisms — requiring
     no pre-existing coordinate manifold or substrate of substantialist atoms
     (full categorical construction deferred). `[PROVISIONAL]`
-- **2a.4iii** This means the edge-primacy claim is not viciously circular. The
+- **2a.4iii** This means the edge-primacy claim is not viciously circular
+    (inheriting §2a.4ii's provisional boundary). The
     edges are not "between" pre-existing nodes; nodes are post-hoc labels for
     regions where edges have become sufficiently dense and stable to warrant
     naming. The naming is a convenience for transmission — it becomes a source
     of transmission failure when the label is mistaken for the thing itself.
 - **2a.4iv — The Whirlpool in the River Allegory** `[ALLEGORY: EDGE-PRIMACY]`
+    `Route: moving water currents (relational edges) -> emergent whirlpool swirl
+    (node label).`
     A whirlpool in a river is not an object that someone dropped into the water
     which then causes the water to rotate. It is simply what happens when
     rushing water forces meet, push against each other, and spin. The swirl (the
@@ -125,8 +132,8 @@ Stage 3:
   conditioning, quantifier scoping, and cross-cluster routing) that organize a
   covenant's topology without collapsing into any of the categories above.
 
-All Tier 2 hyperedges optionally carry a salience/confidence weight
-$w \in [0, 1]$.
+All Tier 2 hyperedges optionally carry salience and confidence weights
+$w_s, w_c \in [0, 1]$.
 
 **Taxonomy Switching Rule**: The GMRTI operates under the Tier 1 coarse cut by
 default during initial Covenant Declaration (note: `[->identity]` is a core
@@ -189,17 +196,26 @@ depends on a given edge-cluster remaining stable.
 **2b.2 — Detection via Dependency-Tracing Scan** `[PROVISIONAL]`
 
 To locate Axiomatic Edge-Clusters without relying purely on subjective
-introspection, the GMRTI prescribes the **Dependency-Tracing Scan**: an
-algorithmic traversal calculating the downstream propagation impact of
-hypothetical edge revisions within the **declared domain subgraph** (subject to
-a domain-calibrated minimum subgraph size floor so trivial toy graphs do not
-false-positive). Any declared edge-cluster whose alteration forces structural
-reconfiguration in more than a declared fraction of dependent nodes in that
-domain subgraph (provisionally calibrated to a 30% node threshold, subject to
-domain-specific calibration) is classified as *Axiomatically Active*. Because
-this scan operates strictly over *declared* edges, it cannot detect undeclared
-axiomatic clusters; undeclared axioms must be surfaced via probe-driven
-Path-Stripping Probing and PCP (§2f.5iv–v).
+introspection, the GMRTI prescribes two complementary checks:
+1. **Dependency-Tracing Scan**: an algorithmic traversal calculating the
+   downstream propagation impact of hypothetical edge revisions within the
+   **declared domain subgraph** (subject to a domain-calibrated minimum subgraph
+   size floor — default $|V_{\text{sub}}| \ge 8$ domain nodes, recommended range
+   $5\text{–}15$ — so trivial toy graphs do not false-positive). Any declared
+   edge-cluster whose alteration forces structural reconfiguration in more than
+   a
+   declared fraction of dependent nodes in that domain subgraph (provisionally
+   calibrated to a 30% node threshold, subject to domain-specific calibration)
+   is
+   classified as *Axiomatically Active*. Because this scan operates strictly
+   over *declared* edges, it cannot detect undeclared axiomatic clusters;
+   undeclared axioms must be surfaced via probe-driven Path-Stripping Probing
+   and PCP (§2f.5iv–v).
+2. **Foundational-Commitment Test**: a qualitative/behavioral check asking
+   whether the disputed premise encodes a logical, ontological, epistemological,
+   or value commitment (§3f.1) whose revision is rejected regardless of
+   centrality — catching peripheral irreducible value splits while preventing
+   central but revisable lemmas from being misclassified as axiomatic.
 
 
 ### 2c — Divergence Taxonomy `[STABLE]`
@@ -231,6 +247,8 @@ kind of error you are dealing with tells you how to fix it.
   a single continuous covenant.
 - **2c.1iv — The Empty Wrapper vs. Mismatched Currencies Allegory**
   `[ALLEGORY: DIVERGENCE-TYPES]`
+  `Route: empty chocolate wrapper (Anchor-Only Subgraph) vs. USD vs. AUD
+  ("dollar" Edge Divergence).`
   An *Anchor-Only Subgraph* is like an empty golden chocolate wrapper with no
   chocolate inside: a person can repeat the word "sovereignty", but has zero
   working operational connections attached to it. An
@@ -308,13 +326,19 @@ updated.
 
 - **2d.2i — The Vault Kilogram and Measurement Scientists Allegory**
     `[ALLEGORY: ARTIFACT-ANCHORS]`
-    A country agrees on what a "kilogram" means by keeping a polished cylinder
-    of platinum in a sealed vault (the [[Artifact Anchor]]). But over the
-    decades, dust gathers and tiny flecks of metal wear away. Without a
-    dedicated team of scientists regularly cleaning, checking, and
-    re-calibrating it (the Maintenance Covenant running
-    [[Periodic Re-Mirroring Protocol|Periodic Re-Mirroring]]), every scale
-    across the nation will slowly drift apart without anyone realizing it.
+    `Route: platinum cylinder (Artifact Anchor) + calibration team (Maintenance
+    Covenant) -> 2019 Planck-constant protocol upgrade.`
+    Historically, international metrology anchored what a "kilogram" meant by
+    keeping a polished cylinder of platinum-iridium in a sealed vault near Paris
+    (the [[Artifact Anchor]]). Over decades, microscopic contamination and wear
+    caused tiny mass drifts. Without a dedicated team of scientists regularly
+    cleaning, checking, and re-calibrating secondary standards against it (the
+    Maintenance Covenant running
+    [[Periodic Re-Mirroring Protocol|Periodic Re-Mirroring]]), scales would
+    slowly drift apart without anyone realizing it — until 2019, when metrology
+    replaced the physical cylinder with a procedure-defined Planck-constant
+    standard, illustrating how a Maintenance Covenant can upgrade a decaying
+    physical anchor into an operational protocol.
 
 **2d.3** The Federated Graph model has a critical implication: institutional
     transmission failures are not the same as individual transmission failures.
@@ -350,6 +374,8 @@ is solid.
 
 - **2e.1i — The Literal Robot Stress-Test Allegory**
     `[ALLEGORY: RATIONAL-AGNOSTICISM]`
+    `Route: friend's eye-glance charity vs. literal robot halting on missing
+    referents (The Mirror).`
     When a friend says *"Hand me that thing by the door"*, you guess correctly
     because you know your friend and notice their eyes glance at the umbrella.
     That is natural human charity. Rational Agnosticism (acting as
@@ -399,33 +425,46 @@ layers:
   includes the three core primitive relational operators (`[->causal]`,
   `[->inferential]`, `[->identity]`) bootstrapped via CZP, the edge-primacy
   structural commitment (2a.2), and the Tier 1 coarse taxonomy
-  (inferential/causal/other). Of the remaining seven Tier 2 operators,
-  `[->procedural]`, `[->referential]`, `[->excludes]`, `[->mereological]`, and
-  `[->structural]` are operationally introduced via interactive ostension or
-  compositional templates, whereas `[->normative]` and `[->affective]` cannot be
-  reduced to non-normative or non-experiential primitives and are negotiated
-  locally via JIT-OM. The Primitive Covenant is itself a semantic framework
+  (inferential/causal/identity/other). Of the remaining seven Tier 2-only
+  operators, `[->procedural]`, `[->referential]`, `[->excludes]`,
+  `[->mereological]`, and `[->structural]` are operationally introduced via
+  interactive ostension or compositional templates, whereas `[->normative]` and
+  `[->affective]` cannot be reduced to non-normative or non-experiential
+  primitives and are negotiated locally via JIT-OM (3 CZP primitives + 7
+  additional operators = 10 Tier 2 operators in total). The Primitive Covenant
+  is
+  itself a semantic framework
   subject to transmission error — its establishment between agents is a
   transmission problem that the MIB does not solve but CZP and JIT-OM address.
   `[STABLE]`
 
 - **2e.5iii — The Covenant Zero Protocol (CZP)**: The procedure for
   bootstrapping the GMRTI-specific Primitive Covenant from the Minimal
-  Substrate. CZP operates via interactive ostensive reference and structural
-  association games (establishing shared salience and relational similarity
-  matching rather than presupposing them in the Minimal Substrate): (a) agents
-  map causal relations by pairing physical signals with temporal co-occurrence
-  (defining `[->causal]`); (b) agents map inferential relations by verifying
-  pattern co-occurrence and logical consistency checks (defining
-  `[->inferential]`); (c) agents map identity by establishing signal
-  substitution (defining `[->identity]`). Once these core primitives are
+  Substrate. CZP operates via interactive ostensive reference and intervention
+  games (establishing shared salience and relational similarity matching rather
+  than presupposing them in the Minimal Substrate): (a) agents map causal
+  relations via **intervention and counterfactual dependence** tests — verifying
+  that manipulating $A$ alters $B$ while holding confounders fixed, rather than
+  bare temporal co-occurrence (defining `[->causal]`); (b) agents map
+  inferential relations via **truth-preserving entailment** checks across
+  substitutions, rather than bare pattern co-occurrence (defining
+  `[->inferential]`); (c) agents map identity by establishing biconditional
+  signal substitution across probes (defining `[->identity]`). For text-only or
+  LLM Mirrors where physical ostension is unavailable, CZP is replaced by
+  explicit **Compositional Operator Calibration Examples** embedded inside the
+  frozen Mirror Profile $\Pi$ (§3a.4). Once these core primitives are
   established, the coarse taxonomy is active and Tier 2 operators can be
   deployed as needed.
 
 Calibrating the DRC to maximum (1.0) reduces interpretive charity to the Minimal
-Substrate baseline. GMRTI-mediated repair additionally requires the Primitive
-Covenant, whose sharing between agents is a precondition acknowledged as
-non-trivial, not a background assumption that can be silently presupposed.
+Substrate baseline. Because the Minimal Substrate itself supplies no natural-
+language lexicon or syntax, Audit Mode (§3a.4) binds natural-language evaluation
+to an explicit, frozen **Mirror Profile** inside $\Pi$ (declaring permitted base
+vocabulary/grammar, excluded domain knowledge, tool access, sampling parameters,
+and session isolation) so lexical competence is bounded and reproducible rather
+than smuggled in unstated. GMRTI-mediated repair additionally requires the
+Primitive Covenant, whose sharing between agents is a precondition acknowledged
+as non-trivial, not a background assumption that can be silently presupposed.
 
 ```diagram LR
 TITLE: Stratified Minimal Intelligibility Bootstrap (MIB)
@@ -538,14 +577,18 @@ backup path, PSP is stratified into two operational regimes:
   diagnostic signal than split-cohort isolation.
 
 If reconstruction under the isolated path fails or drops below the Operational
-Action Threshold [provisional dependency boundary: §3c.3], a hidden void is
-localized. Under **Split-Cohort / Fresh-Session PSP**, this transforms
-redundancy-masking from an unobservable limit into a testable boundary
-(`[STABLE]` for deterministic receivers; for **stochastic receivers** such as
-fresh LLM sessions, a path passes iff it clears the threshold in at least 2 of 3
-independent stateless sessions in Refinement Mode, or 5 of 5 in Audit Mode).
-Under **$N=1$ Single-Cue Reconstruction**, prior-path bleed introduces an
-unquantified false-negative rate and the result is advisory only `[OPEN]`.
+Action Threshold (§3c.3), a hidden void is localized. Under **Split-Cohort /
+Fresh-Session PSP**, this transforms redundancy-masking from an unobservable
+limit into a testable boundary (`[STABLE]` for deterministic receivers; for
+**stochastic receivers** such as fresh LLM sessions, a path passes under a
+**one-sided binomial criterion** against a declared per-session success target
+$p_0$ and confidence $1-\alpha$ — e.g., default $p_0 = 0.70, \alpha = 0.05$ over
+$K = 5$ sessions requiring $\ge 4$ passes in Refinement Mode, and
+$p_0 = 0.90, \alpha = 0.01$ over $K = 7$ sessions requiring $7$ of $7$ passes in
+Audit Mode — preventing coin-flip paths from passing while calibrating
+false-rejection risk). Under **$N=1$ Single-Cue Reconstruction**, prior-path
+bleed introduces an unquantified false-negative rate and the result is advisory
+only `[OPEN]`.
 
 **Polyphonic Node Detection**: PSP produces false positives on legitimately
 polysemous/disjunctive hub nodes — nodes where a single lexical label routes
@@ -577,8 +620,8 @@ fail before a void is declared, rather than any single path. On convergent
 polyphonically encoded nodes (destination-isomorphic paths to a single meaning
 per §2f.6), PSP tests each path $p_i$ in isolation with paths $p_{\neq i}$
 stripped: if any single path $p_i$ drops below the Operational Action Threshold
-[provisional dependency boundary: §3c.3] when the others are stripped, a local
-topological void on $p_i$ is confirmed.
+(§3c.3) when the others are stripped, a local topological void on $p_i$ is
+confirmed.
 
 ```diagram
 TITLE: Path-Stripping Probing & Disjunctive Hub Pre-Screen
@@ -596,8 +639,8 @@ TITLE: Redundancy-Masking & Path-Stripping
 TARGET: [[2f — Polyphonic Encoding]]
 PROBE: Why does GMRTI pair Polyphonic Encoding with Path-Stripping Probing?
 [ ] To delete redundant paths and shorten the document. --> Compression without proof is covenant intrusion (§6b.4).
-[x] To detect local topological voids (Anchor-Only Subgraphs) that backup paths might be routing around. --> Correct: Path-Stripping exposes false comosí masked by redundancy (§2f.5).
 [ ] To prove that all paths use identical intermediate nodes. --> Polyphonic paths must be route-independent (§2f.6).
+[x] To detect local topological voids (Anchor-Only Subgraphs) that backup paths might be routing around. --> Correct: Path-Stripping exposes false comosí masked by redundancy (§2f.5).
 
 AUTHOR: Backup paths can route around a local void, creating false comosí; stripping paths one by one surfaces the hidden deficit.
 DIVERGENCE: Assuming multi-path success proves single-path health leaves the transmission fragile under context shift.
@@ -608,7 +651,7 @@ DIVERGENCE: Assuming multi-path success proves single-path health leaves the tra
 - **Null-Effect Equivalence Axiom**: If a latent topological divergence between
   two covenants has no behavioral consequence across all declared boundary
   conditions of the active domain, it is treated as operationally null under
-  comosí [provisional dependency boundary: §3c.3]. This null-effect status is
+  comosí (§3c.3). This null-effect status is
   strictly provisional and is invalidated whenever boundary conditions expand;
   it carries zero operational risk only within the currently declared domain.
 - **Proactive Chaotic Probing (PCP)**: To detect latent divergences that *would*
@@ -621,8 +664,10 @@ DIVERGENCE: Assuming multi-path success proves single-path health leaves the tra
 
 - **2f.5vi — The Four-Engine Airplane Ground Test Allegory**
   `[ALLEGORY: PATH-STRIPPING]`
+  `Route: 4-engine flight masking broken fuel pipe (Redundancy-Masking) -> solo
+  engine ground test (Path-Stripping Probing).`
   A four-engine airplane can fly smoothly even if Engine #3 has a broken fuel
-  pipe, because the other three engines supply enough lift to hide the problem
+  pipe, because the other three engines supply enough thrust to hide the problem
   during cruising flight
   ([[Redundancy-Masking]]).
   [[Path-Stripping Probing]] is the ground
@@ -662,25 +707,27 @@ misunderstandings before they can even start.
     load-bearing in the very act of comprehension. `[STABLE]`
 
 **2g.3** The clearest natural examples appear in oligosynthetic and
-    root-compounding formal languages. When a concept is built compositionally
-    from primitive roots — rather than assigned an arbitrary label — the
-    receiver cannot understand the compound without activating the relational
-    edge between its components. The grammar forces a specific traversal of the
-    semantic network. This is structurally different from a natural language
-    word, which assigns an arbitrary label to a concept without encoding the
-    relational path by which the concept was reached. `[STABLE]`
+    root-compounding formal languages. When a concept is built transparently
+    from
+    compositional roots — rather than assigned an opaque or lexicalized label —
+    the receiver cannot decode the compound without activating the relational
+    edge between its components (though lexicalized compounds in natural
+    language often drift into opaque labels, losing this forcing property). The
+    grammar forces a specific traversal of the semantic network. This is
+    structurally different from a non-compositional word, which assigns an
+    arbitrary label to a concept without encoding the relational path by which
+    the concept was reached. `[STABLE]`
 
-**2g.4 — The Concatenation Insight** `[STABLE]`
+**2g.4 — The Concatenation Insight & Edge-Annotation Prototype** `[STABLE]`
 
 In a compositional expression of the form `A + B`, the `+` operator is not
-merely additive labeling. It is, at the structural level, a mandatory edge
-declaration. The receiver, in order to decode `A + B`, must traverse the
-relational edge between A and B. This traversal is enforced by the expression's
-syntax; it cannot be bypassed.
+merely additive labeling: it declares that a structural relation exists between
+A and B, though it leaves *which* relation underspecified. The receiver, in
+order to decode `A + B`, must traverse a relational edge between A and B.
 
 We prescribe a formal set of ten canonical relational operators (the 3 CZP
-primitives plus 7 Tier 2 JIT-OM operators, each optionally carrying a
-salience/confidence weight $w \in [0, 1]$):
+primitives, plus `[->other]` at Tier 1, expanding to 10 operators at Tier 2,
+each optionally carrying salience and confidence weights $w_s, w_c \in [0, 1]$):
 - `[->inferential]` (logical consequence)
 - `[->causal]` (physical/worldly production)
 - `[->procedural]` (methodological sequence)
@@ -695,11 +742,14 @@ salience/confidence weight $w \in [0, 1]$):
 A compositional expression that specifies not only *that* A connects to B but
 *what kind* of connection it is — e.g., `A [->causal] B` versus `A
 [->inferential] B` — achieves a stronger entropy reduction by preemptively
-preventing Edge-Type Misattribution (2c.3). As an operational prototype, we
-mandate that key stable claims in this treatise be annotated with Tier 2
-edge-forcing operators as exemplars (see 2g.7).
+preventing Edge-Type Misattribution (2c.3). As an **Edge-Annotation**
+operational prototype (distinguished from true grammatical forcing, since
+bracketed tags remain removable labels in English prose), we annotate key stable
+claims in this treatise with Tier 2 operators as exemplars (see 2g.7).
 
 - **2g.4i — The Jigsaw Puzzle Joint Allegory** `[ALLEGORY: EDGE-FORCING]`
+  `Route: flat square blocks (untyped link) vs. tongue-and-groove joint
+  (Edge-Forcing) -> single alignment.`
   If you lay two flat, square wooden blocks side-by-side, someone could stack
   them, push them apart, or glue them backwards.
   [[Syntactic Edge-Forcing]] is cutting a specific tongue-and-groove puzzle
@@ -756,10 +806,9 @@ bounded by two structural conditions:
     where concept-type and shared primitive vocabulary permit it, as a
     complement to Polyphonic Encoding and JIT-OM — not as a replacement for
     either. Its deployment should be calibrated to the concept-type taxonomy of
-    Section 5a. As Tier 2 Syntactic Edge-Forcing exemplars (distinct from Stage
-    1
-    Tier 1 coarse declarations), key stable claims in this treatise are formally
-    edge-forced in situ:
+    Section 5a. As Tier 2 **Edge-Annotation** exemplars (distinct from Stage 1
+    Tier 1 coarse declarations), key stable claims in this treatise are
+    annotated in situ:
 - **§1a.1 (In Situ):** `Every idea [->identity] is a working configuration of
   relational edges [->mereological] within a semantic covenant.`
 - **§1a.2 (In Situ):** `Distinct experiential histories [->causal] produce
@@ -793,6 +842,8 @@ boundary around your fix so the ripples don't spread.
 
 - **2h.2i — The Submarine Watertight Bulkhead Allegory**
     `[ALLEGORY: ENCAPSULATION]`
+    `Route: burst compartment pipe -> locked bulkhead doors (BTE wrapper) +
+    controlled cables (typed interfaces).`
     If a pipe bursts in one compartment of a submarine, the crew does not let
     seawater flood the entire vessel. They immediately lock shut the heavy
     watertight doors on that specific room (the
@@ -820,8 +871,12 @@ TITLE: Functorial Mapping F: Submarine Bulkhead -> BTE (§2h.2i)
     boundary except through declared interfaces — it does not guarantee that the
     *meaning* of those interfaces is immune to external context change. This
     residual holistic leakage is a known structural limitation, bounded in
-    practice by keeping interface edge sets small and explicitly typed.
-    `[STABLE]`
+    practice for Surface and Structural repairs by keeping interface edge sets
+    small and explicitly typed. For **Axiomatic repairs** (where dependent-node
+    impact exceeds 30% per §2b.2), small-interface isolation is unavailable; BTE
+    instead serves strictly as an explicit **interface quarantine and staged
+    cutover boundary**, enumerating all affected downstream edges for
+    coordinated migration rather than silent leakage. `[STABLE]`
 
 ```mirror clarification
 TITLE: Limits of Syntactic Edge-Forcing

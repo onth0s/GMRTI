@@ -47,16 +47,19 @@ CR -->|yields| COM
 TITLE: Comosí vs. Semantic Identity
 TARGET: [[1a — The Fundamental Transmission Problem]]
 PROBE: When two covenants achieve a stable comosí in everyday coordination, what has actually been established?
-[ ] Both covenants now hold identical internal edge-topologies for the shared terms. --> That confuses practical overlap with structural identity (§1a.5).
 [x] Their distinct topologies overlap functionally enough for the current bounded domain, without guaranteeing identity if conditions shift. --> Exact: comosí is bounded functional sufficiency, not topological identity.
+[ ] Both covenants now hold identical internal edge-topologies for the shared terms. --> That confuses practical overlap with structural identity (§1a.5).
 [ ] They have eliminated semantic entropy to zero across all contexts. --> Metaagnosticism rules out zero absolute entropy (§1a.4).
 
 AUTHOR: Comosí is functional sufficiency within a bounded domain, not guaranteed identity of underlying edge-structure.
 DIVERGENCE: Treating comosí as identity leaves both parties blind when novel boundary conditions expose hidden divergence.
 ```
 
-- **1a.5i — The Commercial Purchase Allegory** `[ALLEGORY: COMOSÍ]` A customer
-    walks into a corner shop and buys a loaf of bread. She hands over the
+- **1a.5i — The Commercial Purchase Allegory** `[ALLEGORY: COMOSÍ]`
+    `Route: customer bills <-> shopkeeper bread -> bounded exchange despite
+    diverging concepts of money/fairness.`
+    A customer walks into a corner shop and buys a loaf of bread. She hands over
+    the
     asked-for bills and walks out with the bread. Everything goes smoothly,
     even if the two people have completely different ideas about what "money"
     or "fairness" really means. Because their words and actions fit together
@@ -64,7 +67,10 @@ DIVERGENCE: Treating comosí as identity leaves both parties blind when novel bo
     ([[Comosí|comosí]])
     they shared the exact same [[Semantic Covenant|inner dictionary]].
 - **1a.5ii — The Living Room vs. Art Gallery Allegory**
-    `[ALLEGORY: COMOSÍ-BOUNDARY]` Two friends in a living room easily agree on
+    `[ALLEGORY: COMOSÍ-BOUNDARY]`
+    `Route: living room wall/shelf heuristics -> museum floor/ceiling
+    counterexamples -> hidden divergence exposed.`
+    Two friends in a living room easily agree on
     what is a "painting" (hung on the wall) and what is a "sculpture" (placed
     on a shelf). At home, their meanings match well enough for everyday
     conversation ([[Comosí|comosí]]). Later that afternoon, they
@@ -74,7 +80,8 @@ DIVERGENCE: Treating comosí as identity leaves both parties blind when novel bo
     conditions changed and exposed the hidden
     [[Divergence|divergence]].
 
-**1a.6 — Semantic Entropy as the Adversarial Target** `[STABLE]`
+**1a.6 — Semantic Entropy as the Adversarial Target** `[STABLE]` [provisional
+dependency boundary: §8b.1]
 
 `[PLAIN]` The more ways a message can be misread, the higher its "confusion
 score." The GMRTI's main job is to lower that score — not to zero, which is
@@ -99,12 +106,12 @@ satisfies $S$):
 $$H_s(S \mid \Pi, P) = -\sum_{[G_R] \text{ compatible with } S} P([G_R] \mid S) \log_2 P([G_R] \mid S)$$
 Where a domain-plausible prior $P$ is unavailable, unweighted Hartley entropy
 $H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with } S\}|$
-serves as the uniform-prior upper bound (worst-case diagnostic floor). To
-prevent **probe-suite trivialization** (where a coarse $\Pi$ artificially
-collapses distinct topologies into one class so $H_s \to 0$), probe-suite
-adequacy is separated from signal clarity: the receiver or auditor retains the
-right to inject distinguishing probes up to DRC coverage before freezing $\Pi$
-for a cycle (dropping or weakening probes mid-cycle is invalid; expanding $\Pi$
+serves as the uniform-prior upper bound (worst-case ceiling). To prevent
+**probe-suite trivialization** (where a coarse $\Pi$ artificially collapses
+distinct topologies into one class so $H_s \to 0$), probe-suite adequacy is
+separated from signal clarity: the receiver or auditor retains the right to
+inject distinguishing probes up to DRC coverage before freezing $\Pi$ for a
+cycle (dropping or weakening probes mid-cycle is invalid; expanding $\Pi$
 monotonically refines or increases $H_s$).
 
 When $|\{[G_R]\}| = 0$ globally (**Signal Contradiction / Unsatisfiability**),
@@ -118,13 +125,13 @@ Because direct measurement of $H_s(S \mid \Pi, P)$ is constrained by
 metaagnosticism, we operationalize it via the **Behavioral Convergence Proxy
 (Path-Count Metric)**: the number of independent Polyphonic Encoding paths that
 must be successfully reconstructed and verified by the receiver before they
-reach the Operational Action Threshold [provisional dependency boundary: §3c.3,
-§8b.1]. For a single pair of covenants $(C_T, C_R)$, this path count measures
-pairwise reconstruction divergence (analogous to Shannon cross-entropy under
-prior $P$), not intrinsic signal entropy directly: if each independent non-void
-path also exhibits *filtering independence* over rival equivalence classes
-(contracting the posterior mass by a factor $k > 1$, which topological
-route-independence alone does not guarantee), the required path count scales as
+reach the Operational Action Threshold [provisional dependency boundary: §8b.1].
+For a single pair of covenants $(C_T, C_R)$, this path count measures pairwise
+reconstruction divergence (analogous to Shannon cross-entropy under prior $P$),
+not intrinsic signal entropy directly: if each independent non-void path also
+exhibits *filtering independence* over rival equivalence classes (contracting
+the posterior mass by a factor $k > 1$, which topological route-independence
+alone does not guarantee), the required path count scales as
 $O(H_s(S \mid \Pi, P) / \log_2 k)$. Because correlated paths and Anchor-Only
 Subgraphs inflate the count while lucky comosí deflates it, the metric is a
 **two-sided (confounded) estimator** rather than a strict bound; it converges to
@@ -143,10 +150,14 @@ indicates high initial semantic entropy. `[PROVISIONAL]`
     $\{[G_1], [G_2]\}$ with $H_s = 1.0\text{ bit}$.
 - Under a **skewed plausibility prior** $P = (0.70, 0.20, 0.05, 0.05)$ where
     $[G_3], [G_4]$ are contrived "grue"-like readings,
-    $H_s(S_0 \mid \Pi, P) \approx 1.30\text{ bits}$ (bounded above by Hartley
+    $H_s(S_0 \mid \Pi, P) \approx 1.26\text{ bits}$ (bounded above by Hartley
     $H_{\max} = 2.0$), and eliminating $[G_3], [G_4]$ contracts
     $H_s(S_1 \mid \Pi, P)$ to
     $-\frac{7}{9}\log_2\frac{7}{9} - \frac{2}{9}\log_2\frac{2}{9} \approx 0.76\text{ bits}$.
+  When $P$ is unavailable, $H_s$ can also be estimated empirically by sampling
+  $K$ stateless reconstructions under a frozen Mirror Profile (§3a.4),
+  clustering by $\Pi$-behavior, and computing empirical entropy with a
+  small-sample (e.g., Miller–Madow) bias correction.
 
 The GMRTI's central purpose is the controlled reduction of semantic entropy:
 progressively constraining the space of consistent receiving-covenant
@@ -173,8 +184,8 @@ TITLE: Signal Contradiction vs. Zero Entropy
 TARGET: [[1a — The Fundamental Transmission Problem]]
 PROBE: What does |{[G_R]}| = 0 signify in the Semantic Entropy model?
 [ ] Zero semantic entropy (perfect univocal transmission). --> Zero entropy corresponds to |{[G_R]}| = 1, a single compatible class.
-[x] Signal Contradiction / Unsatisfiability — no receiving configuration is consistent with the signal. --> Correct: an empty compatible set is contradiction, not clarity.
 [ ] An Anchor-Only Subgraph with no internal edges. --> Anchor-Only Subgraphs still admit many compatible completions.
+[x] Signal Contradiction / Unsatisfiability — no receiving configuration is consistent with the signal. --> Correct: an empty compatible set is contradiction, not clarity.
 
 AUTHOR: H_s(S) = 0 requires |{[G_R]}| = 1; an empty set |{[G_R]}| = 0 denotes Signal Contradiction / Unsatisfiability (§1a.6).
 DIVERGENCE: Conflating 0 compatible topologies with 0 bits of ambiguity mistakes contradiction for precision.
@@ -207,12 +218,14 @@ will stop the plan from falling apart at the worst possible moment.
     failures that constitute the GMRTI's ultimate target domain. `[PROVISIONAL]`
 
 **1b.3** The GMRTI's foundational thesis: a systematic method for locating and
-    repairing transmission failures is a prerequisite for any General Method for
-    Conflict Resolution, because without it, conflict resolution cannot isolate
-    resolvable miscommunication from non-semantic conflict drivers — including
-    genuine axiomatic disagreements (logical, ontological, epistemological, or
-    value commitments), empirical/evidential disputes, zero-sum material
-    scarcity, and strategic incentive traps. `[STABLE]`
+    repairing transmission failures is a prerequisite for accurate attribution
+    of
+    residual conflict in any General Method for Conflict Resolution, because
+    without it, conflict resolution cannot isolate resolvable miscommunication
+    from non-semantic conflict drivers — including genuine axiomatic
+    disagreements (logical, ontological, epistemological, or value commitments),
+    empirical/evidential disputes, zero-sum material scarcity, and strategic
+    incentive traps. `[STABLE]`
 
 ### 1c — The Three Transmission Modes `[STABLE]`
 
@@ -267,11 +280,14 @@ or interpersonal covenant drift; however, multi-party negotiation protocols
 (`§2d`, `§3e.1v`, `§3g.4`, `§7d`) introduce strategic incentives and
 unobservable priors not present at $N=1$, and remain `[PROVISIONAL]`/`[OPEN]`
 until validated beyond Self-Annotation. **v0.9 Falsification & Baseline
-Criterion:** Self-Annotation is empirically disconfirmed if, across a
-representative $t_1 \to t_2$ corpus, practitioners using GMRTI (Tier 1
-edge-typing + Two-Pass Mirror Audit) fail to achieve lower reconstruction
-divergence or faster root-cause localization than a simpler control baseline of
-**plain-text rationale comments** attached to invariants. `[OPEN]`
+Criterion:** Self-Annotation is empirically disconfirmed if, in a pre-registered
+comparative trial (~30 invariants with frozen $t_1$ behavioral predictions
+across four arms: bare notes, plain-text rationale comments, GMRTI-annotated,
+and a shuffled-annotation control, evaluated by stateless LLM receivers under a
+fixed Mirror Profile §3a.4 plus a small naive human cohort), the GMRTI arm fails
+to outperform the rationale-comment and shuffled controls on (1) agreement with
+frozen $t_1$ predictions, (2) seeded-error localization time, or (3) net
+verification cost. `[OPEN]`
 
 ```table
 TITLE: Three Transmission Modes & Developmental Ordering

@@ -12,23 +12,23 @@ practical work.
 
 - **3a.1i** *Operational Parking*: the transmission has achieved a comosí of
     sufficient depth for the practical purposes at hand — operationally defined
-    by the Operational Action Threshold [provisional dependency boundary: §3c.3]
-    as producing functionally congruent downstream actions or operational
-    definitions within the specific bounded domain.
+    by the Operational Action Threshold (§3c.3) as producing functionally
+    congruent downstream actions or operational definitions within the specific
+    bounded domain.
 - **3a.1ii** *Epistemic Termination (Irreducibility Declaration)*: the
     divergence
     has been localized to the Axiomatic layer and confirmed as irreducible —
     meaning the parties genuinely differ in foundational commitments rather than
     in their understanding of each other (§3f).
-- **3a.1iii** *Cost-Bounded Termination*: the observed marginal divergence
-    reduction over the last $m$ probes or repair cycles (default $m = 3$,
-    recommended range $2\text{–}5$) falls below a domain-declared operational
-    effort budget (time, friction, or retry cap $k_{\max}$). In low-risk
-    domains, a weaker comosí may be rationally
-    sufficient even when deeper repair remains theoretically possible. This
-    condition prevents the framework from becoming self-consuming: a method that
-    cannot say "enough for now" is indistinguishable from a method that cannot
-    act. `[STABLE]`
+- **3a.1iii** *Cost-Bounded Termination*: the observed rate of divergence
+    reduction per unit effort over the last $m$ probes or repair cycles (default
+    $m = 3$, recommended range $2\text{–}5$) falls below a DRC-declared rate
+    threshold $\gamma_{\min}$ (minimum resolved divergences per unit effort),
+    or the session/retry cap $k_{\max}$ is reached. In low-risk domains, a
+    weaker comosí may be rationally sufficient even when deeper repair remains
+    theoretically possible. This condition prevents the framework from becoming
+    self-consuming: a method that cannot say "enough for now" is
+    indistinguishable from a method that cannot act. `[STABLE]`
 
 **3a.2** Distinguishing 3a.1i from 3a.1ii is one of the framework's most
     demanding practical challenges. Distinguishing either from 3a.1iii is
@@ -83,8 +83,10 @@ governed by the Domain Risk Coefficient (DRC), defined on the bounded scale
   coarse taxonomy.
 - **Audit Mode**: DRC is calibrated to maximum (DRC → 1.0). Interpretive
   charity is suspended. The receiver operates under the Mirror posture, using
-  only the Minimal Substrate to perform Generative Reconstruction, forcing
-  latent differences to surface for repair.
+  only the Minimal Substrate plus a frozen **Mirror Profile** declared inside
+  $\Pi$ (specifying permitted base lexicon/syntax, excluded domain knowledge,
+  tool access, sampling settings, and session isolation) to perform Generative
+  Reconstruction, forcing latent differences to surface for repair.
 
 The framework deliberately leaves the assignment of numerical DRC values to
 specific domains un-prescribed. GMRTI is a structural diagnostic instrument for
@@ -106,8 +108,8 @@ TITLE: Domain Risk Coefficient (DRC) Operational Modes
 TITLE: Meta-DRC Defaulting & Stake Guard
 TARGET: [[3a — Overview and Termination Conditions]]
 PROBE: When two parties disagree on the Domain Risk Coefficient (DRC), what prevents a participant from stalling low-risk work by demanding DRC = 1.0?
-[ ] GMRTI hardcodes numerical DRC values for every domain. --> GMRTI deliberately leaves domain risk ranking to participating covenants (§3a.4).
 [x] Defaulting to the highest DRC requires declaring a commensurate failure-cost or boundary stake, else Cost-Bounded Termination or TCA applies. --> Correct: asymmetric risk is protected without enabling unbounded DoS stalling (§3e.1v).
+[ ] GMRTI hardcodes numerical DRC values for every domain. --> GMRTI deliberately leaves domain risk ranking to participating covenants (§3a.4).
 [ ] The lower DRC always wins to keep friction minimal. --> That would expose high-risk parties to catastrophic failure.
 
 AUTHOR: Meta-DRC defaults to the highest demanded DRC only when backed by a commensurate stake; unbacked 1.0 demands trigger §3a.1iii or §3g.4.
@@ -136,13 +138,14 @@ can see what you are building on.
     applying it retroactively whenever Stage 3 surfaces an unrecognized
     axiom per §2f.4iii).
 - **3b.1v** `[STABLE]` Stage 1 mandates *at least* the Tier 1 Coarse Cut
-  (Inferential / Causal / Other) in Refinement and Audit modes (moderate-to-high
-  DRC) for initial Covenant Declaration orientation; in Generative Mode (low
-  DRC), taxonomy tagging at declaration is optional. Tier 2 10-type granularity
-  is strictly deferred to Stage 3 JIT-OM divergence resolution by default,
-  except under the **Opt-In Upfront Edge-Forcing Rule**: an author may
-  proactively annotate load-bearing claims with Tier 2 operators in Stage 1
-  (§2g.7) when shared primitive training warrants preemptive disambiguation.
+  (Inferential / Causal / Identity / Other) in Refinement and Audit modes
+  (moderate-to-high DRC) for initial Covenant Declaration orientation; in
+  Generative Mode (low DRC), taxonomy tagging at declaration is optional. Tier 2
+  10-type granularity is strictly deferred to Stage 3 JIT-OM divergence
+  resolution by default, except under the **Opt-In Upfront Edge-Annotation
+  Rule**: an author may proactively annotate key structural claims with Tier 2
+  operators in Stage 1 (§2g.7) when shared primitive training warrants
+  preemptive disambiguation.
 
 
 **3b.2** Covenant Declaration is not a demand for agreement. It is a demand for
@@ -167,7 +170,10 @@ every spot where you had to guess.
 - **3c.1i (Mirror Audit Pass):** The receiving party audits the transmitting
   party's declared edges strictly against what is written, explicitly tagging
   every inference not directly licensed by the text as an *unstated assumption*
-  or structural gap.
+  or structural gap. Because receiver self-report tagging (especially in LLMs)
+  cannot reliably observe its own implicit influences, behavioral evidence
+  (Path-Stripping Probing, ablations, and cross-model disagreement) strictly
+  outranks self-report tagging whenever the two diverge.
 - **3c.1ii (Generative Bridging Pass):** Interpretive charity is calibrated to
   the active DRC and applied explicitly. The receiver uses their own covenant's
   topology to build active bridges and scaffolds across the gaps tagged in the
@@ -184,9 +190,8 @@ charity, governed by the DRC:
   sustained throughout.
 - **Low-DRC Domains** (casual dialogue, early-stage creative brainstorming,
   arts): interpretive charity is maximized. Minor divergences are treated as
-  noise, provided the Operational Action Threshold [provisional dependency
-  boundary: §3c.3] is met. The Mirror posture is adopted only when a divergence
-  becomes operationally significant.
+  noise, provided the Operational Action Threshold (§3c.3) is met. The Mirror
+  posture is adopted only when a divergence becomes operationally significant.
 
 **Meta-DRC Divergence**: A meta-divergence arises when the communicating parties
 disagree on the DRC classification itself (e.g., Party A demands High-DRC
@@ -201,7 +206,7 @@ party declares a commensurate failure-cost or boundary-condition stake
 dependency boundary: §3e.1v]
 
 
-**3c.3 — The Operational Action Threshold** `[PROVISIONAL]`
+**3c.3 — The Operational Action Threshold** `[STABLE]`
 
 Comosí is pragmatically sufficient when the reconstructed semantic clustering
 within the receiving covenant produces downstream operational choices,
@@ -256,7 +261,8 @@ disagree at the deepest level.
     is one of the framework's most consequential error modes.
 - **3d.2iv (Axiomatic Escalation Short-Circuit)**: To prevent greedy local
     patching of surface symptoms caused by a single root clash, if divergences
-    recur across $\ge k_{\text{esc}}$ distinct surface sites sharing a common
+    recur across $\ge k_{\text{esc}}$ distinct surface sites (default
+    $k_{\text{esc}} = 3$, recommended range $2\text{–}5$) sharing a common
     upstream dependency — or if local surface repairs generate mutually
     conflicting constraints — localization short-circuits directly to the
     Structural or Axiomatic layer.
@@ -302,9 +308,10 @@ connects two ideas.
 - **3e.1iv** *Temporal Drift Repair (Archival Reconstruction)*: the encoding
     party's earlier state is audited via the Temporal Stranger protocol (Section
     6c) against **frozen $t_1$ behavioral predictions and worked test cases**
-    archived alongside the notes — testing internal consistency and surfacing
-    drift against frozen outputs rather than assuming an uncorrupted $t_1$
-    oracle.
+    persisted in durable repository snapshots (such as versioned `specs/` or
+    `refinery/snapshots/`, surviving resolved-log purges) — testing internal
+    consistency and surfacing drift against frozen outputs rather than assuming
+    an uncorrupted $t_1$ oracle.
 - **3e.1v** *Meta-DRC Divergence Repair (DRC Negotiation & Defaulting)*
     `[PROVISIONAL]`: The parties pause the primary transmission and explicitly
     negotiate the DRC for the domain (multi-party protocol, deferred beyond the
@@ -312,15 +319,18 @@ connects two ideas.
     defaults to the highest demanded DRC of any participating covenant,
     provided the demanding party declares a **commensurate failure-cost or
     boundary-condition stake** — operationally defined as a concrete failure
-    consequence whose declared cost exceeds the estimated verification cost of
-    Audit Mode — adjudicated by the domain's governance authority or neutral
-    arbiter (falling back to Cost-Bounded Termination §3a.1iii if no
-    adjudicator exists). This prevents asymmetric risk failure (where one party
-    treats an operation as low-risk while it carries catastrophic failure risk
-    for another); if a party demands `DRC = 1.0` without declaring a
-    commensurate stake, the counterparty may invoke Cost-Bounded Termination
-    (§3a.1iii) or TCA (§3g.4). Once the DRC is established, the transmission
-    resumes from Stage 2 under the new joint coefficient.
+    consequence whose declared cost exceeds the estimated Audit-Mode
+    verification
+    cost ($K_{\text{audit}} \cdot C_{\text{session}}$ across affected paths,
+    where $C_{\text{session}}$ is the declared per-session effort) — adjudicated
+    by the domain's governance authority or neutral arbiter (falling back to
+    Cost-Bounded Termination §3a.1iii if no adjudicator exists). This prevents
+    asymmetric risk failure (where one party treats an operation as low-risk
+    while it carries catastrophic failure risk for another); if a party demands
+    `DRC = 1.0` without declaring a commensurate stake, the counterparty may
+    invoke Cost-Bounded Termination (§3a.1iii) or TCA (§3g.4). Once the DRC is
+    established, the transmission resumes from Stage 2 under the new joint
+    coefficient.
 - **3e.1vi** *Relational Operator Regress Terminus*: To prevent the infinite
   regress of tagging metadata, the relational operators defined in 2g.4 are
   structurally non-markable at the content level (preventing meta-tagging of
@@ -337,57 +347,63 @@ semantic relations within concept-graphs. To coordinate transmission repair
 without triggering an infinite metalanguage regress, the GMRTI algorithm
 stratifies protocol actions into a closed set of *performative protocol acts*
 operating over the state set `{Active, Under-Review, Paused, Operational-Park,
-Terminated, Irreducible}` with a domain-declared retry budget $k_{\max} \ge 1$
-(default $k_{\max} = 3$, recommended range $1\text{–}5$):
+Terminated, Irreducible}` (initial state: `Active`) with a cycle-level retry
+budget $k_{\max} \ge 1$ (default $k_{\max} = 3$, recommended range $1\text{–}5$,
+tracking cumulative rejections across the repair cycle rather than resetting on
+interleaved accepts):
 - `propose(target, edge_type)`: `Active -> Under-Review` (submits candidate
   repair or edge typing).
 - `accept(proposal)`: `Under-Review -> Active` (ratifies candidate edge typing
-  and resets rejection count).
-- `reject(proposal)`: increments `reject_count` **before** checking the budget;
-  if `reject_count < k_max` after incrementing, returns `Under-Review -> Active`
-  (triggering alternative routing); if `reject_count >= k_max`, transitions to
-  `Terminated` (`Cost-Bounded / Budget Exhausted`, §3a.1iii). (For example, at
-  `k_max = 1`, the first `reject` increments `reject_count` to `1 == k_max` and
-  terminates immediately; at `k_max = 2`, the first `reject` retries and the
-  second terminates.) Exhausting `k_max` never directly implies `Irreducible`:
-  entering `Irreducible` (§3f.1)
-  requires positive mutual confirmation of incompatible axiomatic premises plus
-  the Stage 5 evidence package.
-- `pause(scope)`: `Active -> Paused` (halts primary traversal; initiates
-  localized diagnostic probe).
+  and clears the pending proposal without resetting cycle `reject_count`).
+- `reject(proposal)`: increments cycle `reject_count` **before** checking the
+  budget; if `reject_count < k_max` after incrementing, returns `Under-Review ->
+  Active` (triggering alternative routing); if `reject_count >= k_max`,
+  transitions to `Terminated` (`Cost-Bounded / Budget Exhausted`, §3a.1iii).
+  (For example, at `k_max = 1`, the first `reject` increments `reject_count` to
+  `1 == k_max` and terminates immediately; at `k_max = 2`, the first `reject`
+  retries and the second terminates.) Exhausting `k_max` never directly implies
+  `Irreducible`: entering `Irreducible` (§3f.1) requires positive mutual
+  confirmation of incompatible axiomatic premises plus the Stage 5 evidence
+  package.
+- `pause(scope)`: `Active | Under-Review -> Paused` (halts primary traversal;
+  initiates localized diagnostic probe).
 - `resume()`: `Paused -> Active` (restores traversal following diagnostic or
   repair ratification).
 - `default(drc_level)`: `Under-Review | Paused -> Active` (enforces highest
   staked DRC upon unresolved meta-dispute).
-- `park()`: `Active -> Operational-Park` (exits cleanly when reconstructed
-  comosí meets the Operational Action Threshold per §3a.1i).
+- `park()`: `Active | Under-Review -> Operational-Park` (exits cleanly when
+  reconstructed comosí meets the Operational Action Threshold per §3a.1i).
 - `declare_irreducible()`: `Active | Under-Review -> Irreducible` (exits to
   Stage 5 upon mutually confirmed axiomatic incompatibility and evidence
   package per §3f.1).
 - `terminate_budget()`: `Active | Under-Review | Paused -> Terminated` (exits
-  under empirical marginal-yield / effort-budget stopping rule per §3a.1iii).
+  under empirical rate-of-reduction / effort-budget stopping rule per §3a.1iii).
 - `reopen()`: `Operational-Park | Irreducible | Terminated -> Active`
   (re-enters repair when domain conditions expand, new bridge-concepts emerge,
-  or prior budgets are reset per §3f.3).
+  or prior budgets are reset per §3f.3; **disallowed** from `Terminated` when
+  termination resulted from `Adversarial Non-Compliance` §3g.4 without
+  governance/arbiter override).
 
 Because protocol commands perform state-transitions rather than asserting
-truth-claims about semantic edges, they reduce meta-level ambiguity to
-verifiable state-transition preconditions grounded in the Minimal Substrate,
-halting the regress without resort to dogmatic fiat. `[STABLE]`
+truth-claims about semantic edges, they relocate semantic judgment to auditable
+state-transition preconditions grounded in the Minimal Substrate rather than
+open-ended metalanguage, avoiding infinite tagging regress without resort to
+dogmatic fiat. `[STABLE]`
 
 ```table
 TITLE: Content–Protocol Stratification State Machine
 | Performative Act | Transition | Condition / Guard |
+|---|---|---|
 | `propose(target, edge_type)` | Active -> Under-Review | Submits candidate repair or edge typing |
-| `accept(proposal)` | Under-Review -> Active | Ratifies typing; resets rejection count |
-| `reject(proposal)` | Under-Review -> Active / Terminated | Retries if `reject_count < k_max`; else `Terminated` (Budget Exhausted, §3a.1iii) |
-| `pause(scope)` | Active -> Paused | Halts primary traversal for localized probe |
+| `accept(proposal)` | Under-Review -> Active | Ratifies typing; preserves cycle `reject_count` |
+| `reject(proposal)` | Under-Review -> Active / Terminated | Increments cycle `reject_count`; retries if `< k_max`, else `Terminated` (§3a.1iii) |
+| `pause(scope)` | Active / Under-Review -> Paused | Halts primary traversal for localized probe |
 | `resume()` | Paused -> Active | Restores traversal after repair ratification |
 | `default(drc_level)` | Under-Review / Paused -> Active | Enforces highest staked DRC on meta-dispute |
-| `park()` | Active -> Operational-Park | Operational Action Threshold met (§3a.1i) |
+| `park()` | Active / Under-Review -> Operational-Park | Operational Action Threshold met (§3a.1i) |
 | `declare_irreducible()` | Active / Under-Review -> Irreducible | Mutual axiomatic confirmation + Stage 5 evidence package (§3f.1) |
-| `terminate_budget()` | Active / Under-Review / Paused -> Terminated | Marginal-yield / effort budget reached (§3a.1iii) |
-| `reopen()` | Operational-Park / Irreducible / Terminated -> Active | Expanded domain conditions or new bridge-concepts (§3f.3) |
+| `terminate_budget()` | Active / Under-Review / Paused -> Terminated | Rate-of-reduction / effort budget reached (§3a.1iii) |
+| `reopen()` | Operational-Park / Irreducible / Terminated -> Active | Expanded domain or new bridges (§3f.3); blocked after TCA termination without arbiter override |
 ```
 
 
@@ -438,8 +454,8 @@ TITLE: Irreducibility Declaration
 TARGET: [[3f — Stage 5: Irreducibility Declaration]]
 PROBE: What does an Irreducibility Declaration signify at Stage 5?
 [ ] A permanent metaphysical impossibility that can never be revisited. --> Declarations are provisional and revisable if new bridges emerge (§3f.3).
-[x] A formal acknowledgment that the divergence is a genuine difference in axiomatic commitments rather than a wording mix-up, handing off to GMCR. --> Correct: accurate disagreement is the entry point for GMCR (§3f.1–2).
 [ ] That Surface and Structural repairs were skipped to save time. --> Localization must exhaust Surface and Structural layers first (§3d.2).
+[x] A formal acknowledgment that the divergence is a genuine difference in axiomatic commitments rather than a wording mix-up, handing off to GMCR. --> Correct: accurate disagreement is the entry point for GMCR (§3f.1–2).
 
 AUTHOR: Stage 5 distinguishes genuine value divergence from miscommunication, redirecting from semantic repair to negotiation (GMCR).
 DIVERGENCE: Treating irreducibility as permanent dogma or issuing it prematurely blocks discoverable repairs.
@@ -451,12 +467,19 @@ than the remaining risk of misunderstanding.
 
 **3g.1** Recursive refinement is not meant to continue indefinitely. Because
     undetected divergence is unavailable ex-ante under the metaagnostic
-    posture, a GMRTI process uses an **empirical marginal-yield stopping rule**:
-    stop when observed divergence reduction over the last $m$ probes or repair
-    cycles (default $m = 3$, range $2\text{–}5$) falls below a domain-declared
-    operational effort budget (time, friction, or $k_{\max}$), rather than
-    attempting to convert epistemic bits
-    into human attention units.
+    posture, a GMRTI process uses an **empirical rate-of-reduction stopping
+    rule**: stop when the observed divergence reduction per unit effort
+    (resolved
+    probes or edge divergences divided by effort spent) over the last $m$ probes
+    or repair cycles (default $m = 3$, range $2\text{–}5$) falls below a
+    DRC-declared rate threshold $\gamma_{\min}$, or when the effort budget
+    (time, friction, or $k_{\max}$) is exhausted. Under stochastic
+    Path-Stripping
+    Probing (§2f.5iv) with $\le 3$ polyphonic paths per claim and $K = 5$
+    (Refinement) or $K = 7$ (Audit) sessions per path, verification cost scales
+    at $15\text{–}21$ stateless sessions per audited claim, bounding
+    treatise-wide
+    budgeting explicitly.
 
 **3g.2** This principle is not a retreat from rigor. It is a way of preserving
     rigor against self-consuming refinement. A framework that can never say

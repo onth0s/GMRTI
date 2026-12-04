@@ -7,10 +7,12 @@ into the unified monolithic treatise ``GMRTI_<timestamp>.md``.
 Manages monolithic revision archival in ``archive/`` per AGENTS.md rules
 and verifies synchronization between modular sources and root monolithic document.
 """
+from datetime import datetime, timezone
 import hashlib
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -52,7 +54,46 @@ accent: "#3b82f6"
 ---"""
 
 
-def assemble_monolithic_document(base_dir: str) -> str:
+_DYNAMIC_SUBTITLE_RE = re.compile(
+    r'^subtitle: "A Living Framework Document · Tenth Iteration \(v0\.9\)'
+    r'(?: · [^"]+)?"$',
+    re.MULTILINE,
+)
+
+
+def _get_git_short_commit(base_dir: str) -> str:
+    """Return short git commit hash for *base_dir*, or ``'unknown'``."""
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=base_dir,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        return out.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
+def _strip_dynamic_frontmatter(text: str) -> str:
+    """Normalize dynamic revision/date/commit metadata in YAML frontmatter."""
+    if not text.startswith("---\n"):
+        return text
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        return text
+    fm = _DYNAMIC_SUBTITLE_RE.sub(
+        'subtitle: "A Living Framework Document · Tenth Iteration (v0.9)"',
+        text[: end + 5],
+    )
+    return fm + text[end + 5 :]
+
+
+def assemble_monolithic_document(
+    base_dir: str,
+    timestamp: int | None = None,
+    commit: str | None = None,
+) -> str:
     readme_path = os.path.join(base_dir, "README.md")
     if not os.path.exists(readme_path):
         raise FileNotFoundError(f"Missing root readme: {readme_path}")
@@ -97,7 +138,18 @@ def assemble_monolithic_document(base_dir: str) -> str:
             body_parts.append(content)
 
     body_text = "\n\n---\n\n".join(body_parts)
-    return _MONOLITH_FRONTMATTER + "\n\n" + header + "\n\n" + body_text + "\n"
+    frontmatter = _MONOLITH_FRONTMATTER
+    if timestamp is not None:
+        iso_date = datetime.fromtimestamp(timestamp, tz=timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        )
+        commit_val = commit or _get_git_short_commit(base_dir)
+        frontmatter = frontmatter.replace(
+            'subtitle: "A Living Framework Document · Tenth Iteration (v0.9)"',
+            'subtitle: "A Living Framework Document · Tenth Iteration (v0.9)'
+            f' · GMRTI_{timestamp} ({iso_date}, {commit_val})"',
+        )
+    return frontmatter + "\n\n" + header + "\n\n" + body_text + "\n"
 
 
 _ARCHIVE_RETENTION = 10
@@ -184,7 +236,7 @@ def check_monolithic_sync(base_dir: str) -> SyncResult:
     existing_content = read_utf8(latest_path)
 
     assembled = assemble_monolithic_document(base_dir)
-    in_sync = existing_content == assembled
+    in_sync = _strip_dynamic_frontmatter(existing_content) == assembled
     return {"in_sync": in_sync, "mono_file": latest, "error": None}
 
 
@@ -204,7 +256,7 @@ def create_monolithic_document(
         mono_files = list_monolithic_files(base_dir)
         if len(mono_files) == 1:
             existing_path = os.path.join(base_dir, mono_files[0])
-            if read_utf8(existing_path) == assembled:
+            if _strip_dynamic_frontmatter(read_utf8(existing_path)) == assembled:
                 prefix = "[DRY RUN] " if dry_run else ""
                 print(
                     f"{prefix}Root monolithic document {mono_files[0]} "
@@ -221,10 +273,20 @@ def create_monolithic_document(
     if output_path is None:
         output_path = os.path.join(base_dir, f"GMRTI_{epoch_time}.md")
 
+    compiled = (
+        assemble_monolithic_document(
+            base_dir,
+            timestamp=epoch_time,
+            commit=_get_git_short_commit(base_dir),
+        )
+        if is_root_monolith
+        else assembled
+    )
+
     if dry_run:
         print(
             f"[DRY RUN] Would compile monolithic document to: "
-            f"{output_path} ({len(assembled)} bytes)"
+            f"{output_path} ({len(compiled)} bytes)"
         )
         if archive and is_root_monolith:
             prior = list_monolithic_files(base_dir)
@@ -232,7 +294,7 @@ def create_monolithic_document(
                 print(f"[DRY RUN] Would archive prior revisions: {prior}")
         return output_path
 
-    write_utf8(output_path, assembled)
+    write_utf8(output_path, compiled)
     if archive and is_root_monolith:
         archive_prior_monolithic_files(
             base_dir, current_output_path=output_path

@@ -19,12 +19,17 @@ words. The GMRTI gives you the tools to tell the difference.
     are systematically mis-targeted: applying negotiation or mechanism design to
     an Anchor-Only Subgraph, or applying semantic clarification to an Axiomatic,
     empirical, scarcity, or incentive conflict.
-- **7a.1iii** The GMRTI provides the diagnostic apparatus for isolating source
-    (1) — specifically through Divergence Localization and the Irreducibility
-    Declaration [provisional dependency boundary: §3f.2].
+- **7a.1iii** The GMRTI provides the diagnostic apparatus for separating source
+    (1) from non-transmission residue (sources 2–5) — specifically through
+    Divergence Localization and the Irreducibility Declaration (for source 2)
+    [provisional dependency boundary: §3f.2]. When Stage 2 reaches Operational
+    Parking without detecting divergence under probe suite $\Pi$ at DRC $d$, any
+    remaining dispute is handed off as non-transmission residue (empirical,
+    scarcity, or incentive) for GMCR to classify using domain-specific tests.
 - **7a.1iv** The GMCR therefore presupposes the GMRTI: it can only target
-    sources (2)–(5) accurately once the GMRTI has ruled out or repaired
-    transmission failure [provisional dependency boundary: §3f.2].
+    sources (2)–(5) accurately once the GMRTI has repaired detected divergence
+    or confirmed that no divergence is detected under probe suite $\Pi$ at DRC
+    $d$ [provisional dependency boundary: §3f.2].
 
 **7a.2** In its logical dependency, the GMCR presupposes the GMRTI's diagnostic
     separation (§7a.1iv); in live operation, the two run in an interleaved
@@ -44,18 +49,16 @@ coordination tools needed to solve big problems together and survive.
     miscommunication from genuine axiomatic, empirical, and material conflicts
     amplifies every other coordination failure at scale.
 
-**7b.2** *(Speculative Macro-Historical Conjecture, Non-Load-Bearing)* Under
-    this hypothesis, the Fermi Paradox's silence could partially reflect the
-    failure of complex civilizations to develop the epistemic infrastructure — a
-    GMRTI-equivalent — needed to coordinate across internal semantic diversity.
+**7b.2** Within that contributory framing (§7b.1), the GMRTI is not an academic
+    exercise or a direct settlement mechanism for specific disputes, but
+    foundational epistemic infrastructure — a factory that produces the
+    capacity to build other factories of coordination, rather than itself being
+    a solution to any specific coordination problem. `[PROVISIONAL]`
 
-**7b.3** The GMRTI is framed not as an academic contribution but as a
-    prerequisite technology for civilizational survival: a factory that produces
-    the capacity to build other factories of coordination, rather than itself
-    being a solution to any specific coordination problem. `[PROVISIONAL]`
-
-- **7b.3i — The Factory that Makes Factories Allegory**
+- **7b.2i — The Factory that Makes Factories Allegory**
     `[ALLEGORY: CIVILIZATIONAL-COORDINATION][PROVISIONAL]`
+    `Route: toolmaking factory (GMRTI) -> ordinary factories
+    (institutions/treaties) -> specific goods (settled disputes).`
     Ordinary factories make specific everyday goods: one factory makes shoes,
     another bakes bread, and another assembles cars. But before any of those
     ordinary factories can exist, you first need a special kind of factory:
@@ -89,14 +92,15 @@ just talking past each other.
     goal.
 
 **7c.3** The GMRTI's actual and achievable ambition is **accurate
-    disagreement**: the capacity to determine, within the validated
-    Self-Annotation baseline (and conjectured for multi-party conflict), whether
-    a given conflict is rooted in resolvable transmission failure or in a
-    non-semantic driver (axiomatic commitment, empirical dispute, material
-    scarcity, or incentive structure) — and to act accordingly. This is the
-    contribution to the GMCR. This is the civilization-level intervention. Not
-    universal understanding, but the consistent ability to know *what we are
-    actually disagreeing about*. `[STABLE]` [provisional dependency boundary:
+    disagreement**: the capacity to separate detectable transmission failure
+    from non-transmission residue, within the scoped Self-Annotation baseline
+    (and conjectured for multi-party conflict), under probe suite $\Pi$ at DRC
+    $d$ — distinguishing resolvable miscommunication from axiomatic commitment,
+    empirical dispute, material scarcity, or incentive structure, and handing
+    off the residue accordingly. This is the contribution to the GMCR. This is
+    the civilization-level intervention. Not universal understanding, but the
+    consistent ability to separate transmission failure from what we are
+    actually disagreeing about. `[STABLE]` [provisional dependency boundary:
     §1c.4, §3f.2]
 
 ```mirror probe
@@ -211,46 +215,41 @@ governing its instantiation within the operational domain of chess:
   recording mechanism. (Without an active game, resignation cannot instantiate
   the abstraction).
 - **State Space ($\Sigma$)**: $\Sigma = \{\text{GameActive},
-  \text{ResignationDeclared}, \text{DisputedResignation}, \text{ClockFlagged},
-  \text{ResignationRecorded}, \text{GameTerminated}\}$.
-- **Actors & Inputs**: `Actors = {White, Black, Arbiter, Clock}`; `Inputs =
-  {declare_resign, contest, flag_fall, confirm, override}`.
-- **Transition Relation ($T$)**: Normal sequence $\text{GameActive}
-  \xrightarrow{\text{Player}: \text{declare\_resign}} \text{ResignationDeclared}
-  \xrightarrow{\text{Arbiter}: \text{confirm}} \text{ResignationRecorded}
-  \rightarrow \text{GameTerminated}$, plus error/dispute branches:
-  $\text{GameActive} \xrightarrow{\text{Clock}: \text{flag\_fall}}
-  \text{ClockFlagged} \xrightarrow{\text{Arbiter}: \text{confirm}}
-  \text{GameTerminated}$, and $\text{ResignationDeclared}
-  \xrightarrow{\text{Player}: \text{contest}} \text{DisputedResignation}
-  \xrightarrow{\text{Arbiter}: \text{override}} \{\text{GameActive},
-  \text{ResignationRecorded}\}$. No transition exits $\text{GameTerminated}$
+  \text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall}\}$.
+- **Actors & Inputs**: `Actors = {White, Black, Clock, Arbiter}`; `Inputs =
+  {declare_resign, flag_fall_claim, record_result}`.
+- **Transition Relation ($T$)**: Under FIDE Laws of Chess, a clear resignation
+  by an active player ends the game immediately without an arbiter confirmation
+  gate: $\text{GameActive} \xrightarrow{\text{Player}: \text{declare\_resign}}
+  \text{GameTerminated\_Resignation}$, while a valid flag-fall claim yields
+  $\text{GameActive} \xrightarrow{\text{Clock}: \text{flag\_fall\_claim}}
+  \text{GameTerminated\_FlagFall}$. No transition exits either terminal state
   within the same instance.
 - **Invariants ($I$)**: Only an active participant in the game can resign
   (spectators cannot resign on behalf of a player); resignation is attributable
-  to the player; once validly recorded, it produces the prescribed game result
-  and cannot be converted into an ordinary continuation.
+  to the player; once declared, the match ends immediately and cannot be
+  converted into an ordinary continuation.
 - **Enforcement Architecture ($E$)**: Tournament arbiters and the governing
-  FIDE/match ruleset supply operational force. CPD does not assert that the
-  rules of chess are metaphysically true, but that given the domain's governing
-  architecture, this is the mechanism through which resignation becomes binding.
-- **Yield ($Y$)**: Tournament rating/standings update and prize/pairing
-  consequences triggered by the recorded result (external institutional yield
-  beyond the state transition to $\Omega$).
+  FIDE/match ruleset supply operational force (recording the already-binding
+  result via `record_result`). CPD does not assert that the rules of chess are
+  metaphysically true, but that given the domain's governing architecture, this
+  is the mechanism through which resignation becomes binding.
+- **Yield ($Y$)**: Arbiter scoresheet logging, tournament rating/standings
+  update, and prize/pairing consequences triggered by the terminal state
+  (external institutional yield beyond the state transition to $\Omega$).
 - **Terminal Condition ($\Omega \subseteq \Sigma$)**: $\Omega =
-  \{\text{GameTerminated}\}$. The instantiated abstraction terminates upon
-  recording the result; this dissolves the specific game instance without
-  requiring the dissolution of the institution of chess.
+  \{\text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall}\}$. The
+  instantiated resignation abstraction terminates immediately upon declaration,
+  dissolving the specific game instance without requiring the dissolution of
+  the institution of chess.
 
 ```diagram LR
 TITLE: Valid Chess Resignation State Machine
 GA["GameActive — Legally constituted match"]
-RD["ResignationDeclared — Player tips king / declares"]
-RR["ResignationRecorded — Arbiter logs result"]
-GT("GameTerminated — Match ends; chess continues")
-GA --> RD
-RD --> RR
-RR --> GT
+GTR("GameTerminated_Resignation — Immediate on declare_resign")
+GTF("GameTerminated_FlagFall — On valid flag_fall_claim")
+GA -->|declare_resign| GTR
+GA -->|flag_fall_claim| GTF
 ```
 
 **Allegorical Significance**: Players do not require identical philosophies of
@@ -262,6 +261,8 @@ object and coordinate around it.
 
 - **7d.4i — The Referee's Whistle and Rulebook Allegory** `[ALLEGORY:
   CPD][PROVISIONAL]`
+  `Route: active chess game + clear resignation -> immediate game end +
+  scoresheet recording -> concrete 7-tuple CPD.`
   Two chess players do not need to agree on the philosophy of defeat or honor
   for a resignation to work. They only need to share the concrete rulebook
   setup: a real game is underway, only a player can resign, tipping the king
@@ -286,3 +287,12 @@ TARGET: [[7d — GMRTI to Constructo-Pragmatist Definition (CPD)]]
 Q: Why do CPDs require both a Self-Consuming Clause and Institutional Dissolution?
 A: Concentrated authority needed to instantiate an abstraction must be exhausted upon execution, and the executing apparatus must dissolve once its justifying context expires — preventing temporary operational tools from hardening into permanent self-serving institutions (§7d.3).
 ```
+
+### 7e — Speculative Extensions (Non-Load-Bearing) `[OPEN]`
+
+**7e.1 — The Fermi Silence Conjecture** *(Non-Load-Bearing Speculation)* Under
+the civilizational hypothesis of §7b.1, the Fermi Paradox's silence could
+partially reflect the failure of complex civilizations to develop the epistemic
+infrastructure — a GMRTI-equivalent — needed to coordinate across internal
+semantic diversity. This conjecture carries zero structural weight in the GMRTI
+algorithm. `[OPEN]`

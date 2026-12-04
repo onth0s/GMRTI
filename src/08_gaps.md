@@ -26,10 +26,12 @@ we haven't solved yet is how we make progress.
     Section 5b.3, Just-In-Time Ontological Marking is strictly triggered by
     *detected* edge divergence. Where shared surface vocabulary creates a false
     comosí that persists across all standard test vectors, divergence remains
-    latent. This limitation is architectural: no finite diagnostic sequence can
-    guarantee the absence of un-encountered boundary conditions. The GMRTI's
-    defense is Polyphonic Encoding and Path-Stripping Probing, but these reduce
-    risk asymptotically rather than eliminating it. `[STABLE]`
+    latent. This limitation is architectural for open/unbounded domains: no
+    finite diagnostic sequence can guarantee the absence of un-encountered
+    boundary conditions (whereas for a declared finite domain and finite probe
+    suite $\Pi$ at $\varepsilon = 0$, the quotient partition is decidable). The
+    GMRTI's defense is Polyphonic Encoding and Path-Stripping Probing, but these
+    reduce risk asymptotically rather than eliminating it. `[STABLE]`
 
 ### 8b — Active Theoretical Contentions `[PROVISIONAL][OPEN]`
 `[PLAIN]` Three hard puzzles are still being refined: how to group equivalent
@@ -60,7 +62,10 @@ metaagnostic boundary.
   contradiction for Stage 3/4 repair per §1a.6). Under tolerance-bounded comosí
   ($\varepsilon > 0$), functional congruence is reflexive and symmetric but
   non-transitive, inducing a tolerance covering of overlapping neighborhoods
-  rather than disjoint equivalence classes. The prior-weighted Shannon entropy
+  rather than disjoint equivalence classes (tolerance default $\varepsilon = 0$
+  in Audit Mode; recommended tolerance range $\varepsilon \in [0, 0.10]$ of
+  probe-response divergence in Refinement Mode). The prior-weighted Shannon
+  entropy
   $H_s(S \mid \Pi, P)$ (and its uniform-prior Hartley upper bound) is strictly
   defined at the $\varepsilon = 0$ Audit-Mode quotient level.
 - *Operational Alignment*: This quotient partition grounds the Behavioral
@@ -69,6 +74,8 @@ metaagnostic boundary.
   demanding impossible metaphysical access to unobservable private nodes.
 - **8b.1i — The Sealed Light Switch Box Allegory**
   `[ALLEGORY: GRAPH-PARTITIONING]`
+  `Route: gears/springs Box A vs. wires/battery Box B -> identical switch/bulb
+  behavior -> same quotient class.`
   Two electricians build two black boxes with a switch on the front and a light
   bulb on top. Inside Box A, there are gears, springs, and clockwork levers;
   inside Box B, there are copper wires and a dry battery. We cannot open the
@@ -89,8 +96,12 @@ mirror to surface voids and edge divergences. The critical vulnerability is
 priors or cultural covenant of the author, it will systematically overlook the
 same axiomatic blind spots. Interpretive charity is structurally reduced, but
 shared axiomatic distortion remains undetected.
-- *Mitigation & Resolution*: Enacting the Temporal Stranger Protocol (Section
-  6c) and cross-model adversarial audits with opposed prompt-covenants.
+- *Mitigation & Resolution*: Cross-family model audits (running independent
+  model families rather than a single shared prior), opposed system-prompt
+  covenants, a naive human cohort baseline, and explicit inter-auditor
+  agreement statistics (e.g., Fleiss' $\kappa$ / Krippendorff's $\alpha$ over
+  flagged divergences). (Note: the Temporal Stranger Protocol in §6c addresses
+  *temporal author drift*, not shared model-family priors.)
 
 **8b.3 — Contention 3: Holistic Boundary Leakage in Encapsulation**
 `[PROVISIONAL]`
@@ -108,7 +119,7 @@ TITLE: Active Theoretical Contentions & Mitigations
 | Contention | Core Vulnerability | Current Mitigation / Resolution |
 |---|---|---|
 | §8b.1 Graph-Space Partitioning | Unobservable private graph individuation | Audit-Mode exact equivalence ($\varepsilon = 0$) quotient partition |
-| §8b.2 Mirror-Prior Synchronization | Adversarial LLM shares authorial blind spots | [[Temporal Stranger]] + cross-model opposed prompt-covenants |
+| §8b.2 Mirror-Prior Synchronization | Adversarial LLM shares authorial blind spots | Cross-family audits + opposed prompts + naive human cohort + agreement stats |
 | §8b.3 Holistic Boundary Leakage | Distant shifts alter encapsulated interface terms | [[Dynamic Re-Anchoring]] + periodic [[Path-Stripping Probing]] |
 ```
 
@@ -128,3 +139,26 @@ bedrock, and shows exactly where the next round of testing belongs.
     these contentions through the Ratified Execution Protocol, graduating
     provisional mitigations to `[STABLE]` authorial closure only after review
     and transitive `Ma.3` dependency closure (`METHODOLOGY.md`).
+
+### 8d — Prior Art and Terminological Positioning `[STABLE]`
+
+**8d.1** The GMRTI synthesizes and operationalizes insights from several
+    established traditions without claiming to invent them in isolation:
+    indeterminacy of translation and holism (Quine), inferentialism and the
+    game of giving and asking for reasons (Sellars, Brandom), radical
+    interpretation and triangulation (Davidson), pragmatic implicature and
+    relevance (Grice, Sperber & Wilson), common ground and coordination (Clark),
+    boundary objects (Star & Griesemer), paradigm incommensurability (Kuhn),
+    behavioral equivalence / bisimulation (grounding the §8b.1 quotient), and
+    labeled transition systems (grounding CPD in §7d).
+
+**8d.2 — Terminological Disambiguation (`Semantic Entropy`)**: In machine
+learning, *semantic entropy* (Farquhar et al., *Nature*, 2024) denotes entropy
+over semantic-equivalence clusters of sampled LLM outputs given a fixed prompt.
+In GMRTI (§1a.6, §8b.1), *Semantic Entropy* $H_s(S \mid \Pi, P)$ instead
+measures prior-weighted Shannon entropy over functional equivalence classes
+$\{[G_R]\}$ of receiving-covenant topologies compatible with a transmitted
+signal $S$ under probe suite $\Pi$. Both share the core idea of quotienting
+syntactic surface realizations by meaning equivalence, but GMRTI's formulation
+applies to arbitrary human or institutional covenants and couples directly to
+Stage 3/4 topological repair.

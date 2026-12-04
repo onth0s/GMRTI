@@ -16,5 +16,5 @@ invariants:
   - >-
       Serves as the explicit termination criterion for Operational Parking
       (§3a.1i) and Path-Stripping Probing (§2f.5iv).
-status: PROVISIONAL
-last_modified: "2026-09-18"
+status: STABLE
+last_modified: "2026-12-04"

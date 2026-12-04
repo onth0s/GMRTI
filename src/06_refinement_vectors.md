@@ -129,6 +129,8 @@ summary). Any editorial pruning of a protected path that cannot make this
 explicit showing is classified as presumptive covenant intrusion and rejected.
 
 - **6b.4i — The Art Tutorials Allegory** `[ALLEGORY: COMPRESSION-ASYMMETRY]`
+  `Route: railroad tracks vs. cardboard boxes vs. camera lenses -> distinct
+  learners fail if alternative routes are pruned.`
   Consider online art tutorials for drawing hands or perspective. Nobody looks
   at the thousands of drawing tutorials and says "we already have one good
   explanation, delete the rest." One instructor explains perspective using

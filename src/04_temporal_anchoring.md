@@ -77,15 +77,19 @@ regime $\delta \le \frac{\lambda}{1 - \lambda}$ (e.g., $\delta \le 0.176$ at the
 default $\lambda = 0.15$).
 - **Discontinuous Paradigm-Shift Reset Gate**: Exponential smoothing assumes
   gradual drift ($\delta$ small). When a ratified Axiomatic replacement (§2b,
-  §6c.3) produces a discontinuous jump exceeding a declared threshold
-  $d(A_{decl,t}, A_t) > \Delta_{\text{paradigm}}$ (default
-  $\Delta_{\text{paradigm}} = 0.40$, recommended range $0.25\text{–}0.60$, set
-  above the gradual-drift regime $\frac{\lambda}{1-\lambda}$), EMA smoothing at
-  $\lambda = 0.15$ would trap the Artifact Anchor in an incoherent hybrid state
-  for $\sim 15+$ epochs ($0.85^{15} \approx 0.087$). Crossing
-  $\Delta_{\text{paradigm}}$ therefore bypasses smoothing and triggers an
-  explicit **discrete anchor reset** ($A_{t+1} := A_{decl,t}$) logged as a
-  paradigm transition. The update is a continuous-space heuristic modeling
+  §3f) produces a discontinuous per-step innovation exceeding a declared
+  threshold $d(A_{decl,t}, A_{decl,t-1}) > \Delta_{\text{step}}$ (default
+  $\Delta_{\text{step}} = 0.25$, recommended range $0.20\text{–}0.40$, strictly
+  above the gradual-drift regime $\frac{\lambda}{1-\lambda} \approx 0.176$ at
+  $\lambda = 0.15$) — or when an explicit Axiomatic replacement is ratified —
+  EMA
+  smoothing at $\lambda = 0.15$ would trap the Artifact Anchor in an incoherent
+  hybrid state for $\sim 15+$ epochs ($0.85^{15} \approx 0.087$). Crossing
+  $\Delta_{\text{step}}$ therefore bypasses smoothing and triggers an explicit
+  **discrete anchor reset** ($A_{t+1} := A_{decl,t}$) logged as a paradigm
+  transition, while steady gradual drift ($\delta \le \frac{\lambda}{1-\lambda}
+  < \Delta_{\text{step}}$) never triggers a spurious reset. The update is a
+  continuous-space heuristic modeling
   revision inertia (on discrete textual anchors, it is operationalized by
   admitting a bounded fraction of proposed deltas per maintenance epoch); $A_t$
   as a discrete hypergraph is not directly averaged, and any transient initial
@@ -114,6 +118,8 @@ A: An immutable anchor snaps under authentic covenant evolution, while immediate
 
 - **4b.3i — The Floating Sea-Anchor Allegory**
     `[ALLEGORY: DYNAMIC-REANCHORING]`
+    `Route: iron anchor (rigid) vs. no anchor (lambda=1) vs. sea-anchor (damped
+    lambda in (0,1]) -> stability with bounded lag.`
     In deep, stormy waters, a ship cannot drop a heavy iron anchor down to the
     ocean floor: the seabed is too deep and rigid, and the chain will snap. But
     if the captain drops no anchor at all (full tracking, gain equal to 1),

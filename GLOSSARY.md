@@ -97,7 +97,6 @@ license indistinguishable downstream operational inferences across all declared
 probes). Under tolerance-bounded [[Comosí|comosí]] ($\varepsilon > 0$),
 functional congruence is reflexive and symmetric but non-transitive, inducing a
 tolerance covering rather than disjoint equivalence classes. `[PROVISIONAL]`
-[provisional dependency boundary: §3c.3]
 
 #### * Transmission
 The attempted transfer of semantic content from one
@@ -125,9 +124,10 @@ An edge-cluster that routes meaning between large regions of a
 
 #### * Axiomatic Edge-Cluster
 An edge-cluster with maximal structural centrality within a
-[[Semantic Covenant]], flagged as *Axiomatically Active* by the
-[[Dependency-Tracing Scan]]; alteration requires rebuilding the covenant's
-identity (§2b). `[STABLE]`
+[[Semantic Covenant]] (flagged as *Axiomatically Active* by the
+[[Dependency-Tracing Scan]]), or a premise encoding a foundational commitment
+under §2b.2; alteration requires rebuilding the covenant's identity (§2b).
+`[STABLE]` [provisional dependency boundary: §2b.2]
 
 #### * Anchor-Only Subgraph
 A divergence type in which the receiver holds a domain-empty lexical handle — a
@@ -193,7 +193,7 @@ structure-preserving morphism (functor)
 $F : \mathcal{D}_{\text{allegory}} \to \mathcal{D}_{\text{target}}$ that maps
 allegorical operational relations to target-domain inferences under
 [[Core Path Minimization]] (§2f.6) to reduce [[Semantic Entropy]]. `[STABLE]`
-[provisional dependency boundary: §7d.1]
+[provisional dependency boundary: §1a.6, §8b.1]
 
 #### * Redundancy-Masking
 The failure mode in which successful [[Polyphonic Encoding]] conceals a local
@@ -203,8 +203,7 @@ single-path conditions. `[STABLE]`
 #### * Path-Stripping Probing
 The diagnostic protocol for detecting [[Redundancy-Masking]] by temporarily
 disabling all but one encoding path to check if the receiver's reconstruction
-still satisfies the [[Operational Action Threshold]]. `[STABLE]` [provisional
-dependency boundary: §3c.3]
+still satisfies the [[Operational Action Threshold]]. `[STABLE]`
 
 #### * Proactive Chaotic Probing (PCP)
 The scheduled maintenance protocol that runs [[Path-Stripping Probing]] on
@@ -216,13 +215,14 @@ during audit states to surface latent divergence before real-time faults occur
 A transmission fidelity mechanism in which the grammatical or compositional
 structure of an expression compels the receiver to traverse a specific
 relational path through semantic space in order to decode the expression. In the
-v0.9 prototype, this is implemented by mandating canonical relational operators
-(e.g. `[->causal]`, `[->inferential]`) in key structural claims. `[STABLE]`
+v0.9 prototype, this is approximated via **Edge-Annotation** using canonical
+relational operators (e.g. `[->causal]`, `[->inferential]`) in key structural
+claims (§2g.4). `[STABLE]`
 
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered
-system: Tier 1 (Causal/Inferential/Other) for initial [[Covenant Declaration]],
-and Tier 2 (10-type taxonomy) deployed locally via
+system: Tier 1 (Inferential/Causal/Identity/Other) for initial
+[[Covenant Declaration]], and Tier 2 (10-type taxonomy) deployed locally via
 [[Just-In-Time Ontological Marking (JIT-OM)|JIT-OM]] for
 [[Edge-Type Misattribution]] repair. `[STABLE]`
 
@@ -254,7 +254,7 @@ posture to produce a desynchronization Delta Graph. `[PROVISIONAL]`
 A scan of the topological network that calculates the downstream propagation
 impact of altering specific edge-clusters, flagging those above a configurable
 node threshold (default 30%, subject to empirical calibration) as
-[[Axiomatic Edge-Cluster|Axiomatically Active]]. `[STABLE]`
+[[Axiomatic Edge-Cluster|Axiomatically Active]]. `[PROVISIONAL]`
 
 #### * Boundary-Tracing Encapsulation
 A formal containment wrapper drawn around a repaired subgraph that treats it as
@@ -300,7 +300,7 @@ reconstructed semantic clustering produces downstream operational choices,
 inferences, or behaviors that are functionally congruent with the transmission
 across all declared boundary conditions. Serves as the termination criterion for
 [[Operational Parking]] (§3a.1i) and [[Path-Stripping Probing]] (§2f.5iv).
-`[PROVISIONAL]`
+`[STABLE]`
 
 #### * Core Path Minimization
 The complexity governor requiring that redundant paths in
@@ -310,9 +310,11 @@ while preserving route-independence across disjoint intermediate topological
 structures. `[STABLE]`
 
 #### * Dynamic Re-Anchoring
-The process of treating [[Artifact Anchor|Artifact Anchors]] as an exponentially
-smoothed moving average, updated via continuous correction vectors to bound
-tracking lag against textual drift (§4b.3). `[PROVISIONAL]`
+The process of stabilizing [[Artifact Anchor|Artifact Anchors]] via an
+exponentially smoothed moving-average heuristic over discrete textual anchor
+updates (admitting a bounded fraction of proposed deltas per epoch), paired with
+a Discontinuous Paradigm-Shift Reset Gate triggered by per-step innovation
+exceeding $\Delta_{\text{step}}$ (§4b.3). `[PROVISIONAL]`
 
 #### * The Mirror
 Any [[Rational Agnosticism|Rationally Agnostic]] receiver (human, LLM, or
@@ -349,12 +351,12 @@ Archival Reconstruction (§3e). `[STABLE]`
 #### * Operational Parking
 Algorithmic termination when reconstructed [[Comosí|comosí]] meets the
 [[Operational Action Threshold]] for the bounded domain (§3a.1i). `[STABLE]`
-[provisional dependency boundary: §3c.3]
 
 #### * Cost-Bounded Termination
-Algorithmic termination when the expected epistemic gain of further refinement
-falls below the [[Domain Risk Coefficient (DRC)|DRC]]-adjusted cost (§3a.1iii,
-§3g). `[STABLE]`
+Algorithmic termination when the observed rate of divergence reduction per unit
+effort falls below the [[Domain Risk Coefficient (DRC)|DRC]]-declared rate
+threshold $\gamma_{\min}$, or when the session/retry budget $k_{\max}$ is
+exhausted (§3a.1iii, §3g.1). `[STABLE]`
 
 #### * Irreducibility Declaration
 Stage 5 of the GMRTI algorithm: provisional formal acknowledgment that a
@@ -381,4 +383,4 @@ continuously audit, negotiate, and counteract semantic drift via
 The provisional rule that latent topological divergence with no behavioral
 consequence across all declared boundary conditions of the active domain is
 treated as operationally null under [[Comosí|comosí]] until boundary conditions
-expand (§2f.5v). `[STABLE]` [provisional dependency boundary: §3c.3]
+expand (§2f.5v). `[STABLE]`

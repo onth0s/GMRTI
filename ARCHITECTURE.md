@@ -8,9 +8,11 @@ addition cannot be expressed in terms of these entities, either the addition is
 structural debt, or this model must be deliberately evolved.
 
 ### Aa — Irreducible Domain Entities
-**Aa.1 Semantic Covenant**: The unique, accumulated configuration of relational
-edges and conceptual regions held by a transmitting or receiving entity. It is
-the fundamental bounded context of meaning.
+*(Each entity inherits its epistemic status from its governing section:
+`[STABLE]` unless explicitly marked `[PROVISIONAL]` below.)* **Aa.1 Semantic
+Covenant**: The unique, accumulated configuration of relational edges and
+conceptual regions held by a transmitting or receiving entity. It is the
+fundamental bounded context of meaning.
 
 **Aa.2 Topological Network**: The field-like structural model of a covenant.
 Concepts are emergent densities in this field, not self-subsistent particles.
@@ -50,10 +52,11 @@ specifically when Edge Divergence or Edge-Type Misattribution is detected.
 diagnostic-and-reconstruction sequence (Covenant Declaration -> Generative
 Reconstruction -> Divergence Localization -> Targeted Repair -> Irreducibility).
 
-**Aa.12 Constructo-Pragmatist Definition (CPD)**: The 7-tuple operational
-specification framework $\langle P, \Sigma, T, I, E, Y, \Omega \rangle$
-transforming refined semantic concepts into bounded, executable operational
-architectures within declared domains.
+**Aa.12 Constructo-Pragmatist Definition (CPD)** `[PROVISIONAL]`: The 7-tuple
+operational specification framework
+$\langle P, \Sigma, T, I, E, Y, \Omega \rangle$ transforming refined semantic
+concepts into bounded, executable operational architectures within declared
+domains.
 
 **Aa.13 Allegorical Polyphony (Allegory)**: A concrete, domain-bounded
 polyphonic-encoding path whose intermediate nodes and edges reside in an
@@ -73,17 +76,17 @@ Protocol bootstrapping the GMRTI Primitive Covenant (§2e.5).
 localized repairs with declared interface edges — opaque to live edit
 propagation and transparent to audit scans (§2h).
 
-**Aa.17 Dynamic Re-Anchoring**: Smoothed moving-average stabilization of
-Artifact Anchors under gradual drift paired with a discrete Paradigm-Shift Reset
-Gate for discontinuous Axiomatic replacement (§4b.3).
+**Aa.17 Dynamic Re-Anchoring** `[PROVISIONAL]`: Smoothed moving-average
+stabilization of Artifact Anchors under gradual drift paired with a discrete
+Paradigm-Shift Reset Gate for discontinuous Axiomatic replacement (§4b.3).
 
-**Aa.18 Federated Graph & Artifact Anchor**: Distributed institutional semantic
-topology stabilized by externalized textual anchors and an active Maintenance
-Covenant (§2d).
+**Aa.18 Federated Graph & Artifact Anchor** `[PROVISIONAL]`: Distributed
+institutional semantic topology stabilized by externalized textual anchors and
+an active Maintenance Covenant (§2d).
 
-**Aa.19 Topological Consistency Audit (TCA)**: Adversarial consistency protocol
-auditing declared subgraphs for mutual-exclusion violations and bad-faith repair
-refusal (§3g.4).
+**Aa.19 Topological Consistency Audit (TCA)** `[PROVISIONAL]`: Adversarial
+consistency protocol auditing declared subgraphs for mutual-exclusion violations
+and bad-faith repair refusal (§3g.4).
 
 ```diagram LR
 TITLE: GMRTI Irreducible Domain Entities

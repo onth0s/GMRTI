@@ -191,3 +191,39 @@ def test_glossary_ma3_dependency_invariant(base_dir):
             if status_by_term.get(ref_clean) in ("PROVISIONAL", "OPEN"):
                 violations.append((term, ref_clean, status_by_term[ref_clean]))
     assert not violations, f"Ma.3 glossary violations: {violations}"
+
+
+def test_allegory_blocks_have_route_witness(base_dir):
+    """D-36: Every [ALLEGORY: ...] block in src/ must declare a Route: witness line."""
+    missing = []
+    for name, text in _read_all_src(base_dir).items():
+        lines = text.splitlines()
+        for idx, line in enumerate(lines):
+            if "[ALLEGORY:" in line:
+                window = "\n".join(lines[idx : idx + 5])
+                if "Route:" not in window:
+                    missing.append(f"{name}:{idx + 1}")
+    assert not missing, f"Allegory blocks missing Route: witness: {missing}"
+
+
+def test_mirror_probe_answer_positions_varied(base_dir):
+    """D-30: Mirror probe correct-answer positions must not all sit at one index."""
+    positions = []
+    for text in _read_all_src(base_dir).values():
+        lines = text.splitlines()
+        in_probe = False
+        opt_idx = 0
+        for line in lines:
+            if line.strip().startswith("```mirror probe"):
+                in_probe = True
+                opt_idx = 0
+            elif in_probe and line.strip() == "```":
+                in_probe = False
+            elif in_probe and line.lstrip().startswith(("[ ] ", "[x] ")):
+                if line.lstrip().startswith("[x] "):
+                    positions.append(opt_idx)
+                opt_idx += 1
+    assert len(positions) >= 3, f"Expected >= 3 mirror probes, found {len(positions)}"
+    assert len(set(positions)) >= 2, (
+        f"All mirror probe answers share position {positions[0]}: {positions}"
+    )
