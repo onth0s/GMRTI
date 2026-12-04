@@ -25,8 +25,9 @@ non-negotiable behavioral contracts for authoring and refactoring the treatise.
   checked for self-consistency (e.g., the claim that all language is
   high-entropy applies to the language of GMRTI).
 - `[ALLEGORY]` (or `[ALLEGORY: <TargetConcept>]`): A concrete domain-specific
-  worked instantiation serving as an independent, functorially structured
-  polyphonic-encoding path to an abstract target concept.
+  worked instantiation serving as an independent polyphonic-encoding path to an
+  abstract target concept (optionally accompanied by an explicit mapping table
+  showing relational correspondence).
 - `[PLAIN]`: A lossy, non-normative plain-language entry ramp for a section or
   concept, written at a high-school reading level and compiled into the plain
   companion guide (`PEBBLE.md`). Must appear as the first sub-paragraph of a

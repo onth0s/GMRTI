@@ -41,9 +41,10 @@ reintroduce the node under a different name. This is resolved as follows:
     the edge-field, not an input to it.
 - **2a.4ii** The formal grounding is **pure-relational (morphism-first)**, as
     in object-free category theory: morphisms (relational events) are primitive
-    and compose with one another, while "nodes" are defined post-hoc as
+    and compose with one another, while "nodes" are treated post-hoc as
     equivalence classes / identity bundles of co-occurring morphisms — requiring
-    no pre-existing coordinate manifold or substrate of substantialist atoms.
+    no pre-existing coordinate manifold or substrate of substantialist atoms
+    (full categorical construction deferred). `[PROVISIONAL]`
 - **2a.4iii** This means the edge-primacy claim is not viciously circular. The
     edges are not "between" pre-existing nodes; nodes are post-hoc labels for
     regions where edges have become sufficiently dense and stable to warrant
@@ -91,10 +92,11 @@ The current working partition introduces a **lightweight tiered approach** to
 manage the classification overhead:
 
 **Tier 1: The Primary Coarse Cut (For Covenant Declaration)** Used upfront in
-Stage 1 to establish basic orientation without excessive cognitive load:
-- **Inferential / Causal** — distinguishing logical consequence from worldly
-  production.
-- **Other** — deferred until required.
+Stage 1 to establish basic orientation without excessive cognitive load
+(aligning directly with the three CZP-bootstrapped primitives in §2e.5ii):
+- **Inferential / Causal / Identity** — distinguishing logical consequence,
+  worldly production, and semantic equivalence.
+- **Other** — non-primitive relations deferred to Tier 2 unless flagged.
 
 **Tier 2: The Finer Cut via JIT-OM (For Misattribution Repair)** Deployed
 locally and retroactively only when an Edge-Type Misattribution is detected in
@@ -140,7 +142,7 @@ mismatch.
 TITLE: Two-Tier Edge Taxonomy
 | Tier | Operator | Primary Function | Activation |
 |---|---|---|---|
-| Tier 1 (Coarse) | Inferential / Causal | Logical consequence vs. worldly production | Stage 1 (Covenant Declaration) |
+| Tier 1 (Coarse) | Inferential / Causal / Identity | Logical consequence, worldly production, equivalence | Stage 1 (Covenant Declaration) |
 | Tier 1 (Coarse) | Other | Deferred non-causal/non-inferential links | Stage 1 (Covenant Declaration) |
 | Tier 2 (Refined) | Procedural / Normative / Affective | Method sequence, obligation, salience | Stage 3 (JIT-OM Repair) |
 | Tier 2 (Refined) | Identity / Referential / Excludes | Equivalence, designation, mutual exclusion | Stage 3 (JIT-OM Repair) |
@@ -538,29 +540,36 @@ backup path, PSP is stratified into two operational regimes:
 If reconstruction under the isolated path fails or drops below the Operational
 Action Threshold [provisional dependency boundary: §3c.3], a hidden void is
 localized. Under **Split-Cohort / Fresh-Session PSP**, this transforms
-redundancy-masking from an unobservable limit into a testable boundary; under
-$N=1$ Single-Cue Reconstruction, prior-path bleed introduces an unquantified
-false-negative rate and the result is advisory only.
+redundancy-masking from an unobservable limit into a testable boundary
+(`[STABLE]` for deterministic receivers; for **stochastic receivers** such as
+fresh LLM sessions, a path passes iff it clears the threshold in at least 2 of 3
+independent stateless sessions in Refinement Mode, or 5 of 5 in Audit Mode).
+Under **$N=1$ Single-Cue Reconstruction**, prior-path bleed introduces an
+unquantified false-negative rate and the result is advisory only `[OPEN]`.
 
 **Polyphonic Node Detection**: PSP produces false positives on legitimately
 polysemous/disjunctive hub nodes — nodes where a single lexical label routes
 structurally independent, context-conditional meanings. To break the diagnostic
 circularity without prematurely requiring Tier 2 edge-typing, the GMRTI defines
 a two-tiered disambiguation pre-check restricted to **content-bearing domain
-edges** (excluding generic lexical/syntactic links, and sampled according to
-DRC):
-- **Tier 1 Structural Pre-screen**: In the default state, any node with domain
-  in-degree ≥ 2 and out-degree ≥ 2 (regardless of edge-types) is flagged for a
-  **Disambiguation Pre-Check**: test whether the incoming paths license the
-  *same* downstream inferences across declared probes (convergent polyphonic
-  node) or *context-disjoint* inferences (candidate disjunctive/polysemous hub).
+edges** — operationally defined as edges carrying a declared §2a.5 type or
+domain-relation label (excluding bare syntactic/lexical co-occurrence), bounded
+to the top-20% highest-degree domain nodes in Refinement Mode and 100% of domain
+nodes in Audit Mode:
+- **Tier 1 Structural Pre-screen**: In the default state, any node in the
+  sampled set with domain in-degree ≥ 2 and out-degree ≥ 2 (regardless of
+  edge-types) is flagged for a **Disambiguation Pre-Check**: test whether the
+  incoming paths license the *same* downstream inferences across declared probes
+  (convergent polyphonic node) or *context-disjoint* inferences (candidate
+  disjunctive/polysemous hub).
 - **Tier 2 Refined Pre-screen**: Where Tier 2 JIT-OM is already active,
   flagging requires two or more incoming domain edges of distinct types and two
   or more outgoing domain edges of distinct types, followed by the same
   inference-disjointness check.
 
-Classifying a node as a disjunctive/polysemous hub is auditable and requires
-supplying **explicit context-disjointness witness probes** demonstrating
+Classifying a node as a disjunctive/polysemous hub is auditable and requires the
+**party invoking hub classification** (or the author/auditor in Self-Annotation)
+to supply **explicit context-disjointness witness probes** demonstrating
 distinct downstream behaviors across contexts (preventing arbitrary hub
 reclassification to evade single-path testing). PSP applied to confirmed
 disjunctive/polysemous hub nodes uses a strengthened threshold: *all* paths must

@@ -113,11 +113,14 @@ differing intermediate concept, domain, or inference — mere tagging without
 distinct intermediate structure does not confer protection; `[PLAIN]` blocks are
 separately retained for lossy accessibility in companion guides, not as
 epistemic polyphonic paths); untagged or witness-free duplicate restatements may
-be pruned. Furthermore, polyphonic expansion is capped when marginal entropy
-reduction falls below the reader/agentic context-budget threshold. Conversely,
-cutting a witnessed, route-independent path within budget is legitimate only
-when at least one of the following holds: (1) the removed path is demonstrated
-under Core Path Minimization (§2f.6) to be both *destination-isomorphic* and
+be pruned. Furthermore, polyphonic expansion is capped by default at **3
+independent polyphonic paths per claim** (recommended range 2–4; additional
+paths require an expected marginal entropy reduction $\ge 0.25\text{ bits}$ or
+an explicit High-DRC justification) to prevent cumulative bloat from degrading
+human and agentic context windows. Conversely, cutting a witnessed,
+route-independent path within budget is legitimate only when at least one of the
+following holds: (1) the removed path is demonstrated under Core Path
+Minimization (§2f.6) to be both *destination-isomorphic* and
 *non-route-independent* with a surviving path (proving true duplicate
 redundancy); (2) the content is demonstrated false, contradictory, or orphaned
 (referenced by nothing) and deleted outright; or (3) the output is explicitly
@@ -194,24 +197,30 @@ drifted.
     development has happened, and therefore where the most important insights
     are waiting to be explicitly recognized. `[STABLE]`
 
-**6c.4 — Worked Self-Annotation Trace (Stages 1–4)** `[PROVISIONAL]`
+**6c.4 — Worked Self-Annotation Trace (Stages 1–4 on §4b.3)** `[PROVISIONAL]`
 
-To illustrate an end-to-end Self-Annotation cycle on a concrete artifact:
-- **Stage 1 (Covenant Declaration)**: At $t_1$, a developer records *"Caching
-  makes the endpoint fast; `TTL = 300s` is invariant."* (Tier 1 cut: `Caching
-  [->causal] FastLatency`; `TTL=300s` left untyped as `Other`, with a frozen
-  $t_1$ behavioral test: stale reads $< 300\text{s}$ are acceptable).
-- **Stage 2 (Generative Reconstruction at $t_2$)**: Six months later, at $t_2$,
-  the developer reads the note under a changed compliance regime requiring
-  immediate revocation. Pass 1 (Mirror Audit) flags an unstated assumption: does
-  `TTL = 300s` mean a hard *normative* SLA or a *procedural* tuning parameter?
-- **Stage 3 (Divergence Localization)**: Localized to a Surface/Structural
-  **Edge-Type Misattribution** (§2c.3) between $t_1$'s `[->procedural]`
-  performance knob and $t_2$'s `[->normative]` compliance rule, verified against
-  the frozen $t_1$ stale-read test case.
-- **Stage 4 (Targeted Repair & Exit)**: JIT-OM explicitly types `TTL = 300s` as
-  `[->procedural]` for latency and adds `[->excludes]` against
-  revocation-critical
-  endpoints, wrapping the auth-cache subgraph in BTE (§2h). Re-testing against
-  the $t_1$ and $t_2$ probes clears the Operational Action Threshold and exits
-  via `park()` (`Operational-Park`, §3a.1i).
+To illustrate a complete Self-Annotation cycle on an actual treatise artifact
+(auditing §4b.3's $\lambda$ parameter under **Refinement Mode, DRC ~ 0.5**, with
+Operational Action Threshold = `100%` agreement on $\lambda$-increase response
+across 2 operational probes):
+- **Stage 1 (Covenant Declaration)**: At $t_1$, the §4b.3 note declares the
+  EMA equation $A_{t+1} = (1-\lambda)A_t + \lambda A_{decl,t}$ (`[->causal]`
+  update) and labels $\lambda = 0.15$ as `"damping factor"` (`Other`), paired
+  with **Polyphonic Encoding** via the Sea-Anchor allegory (§4b.3i: `"gentle
+  drag, 0.15"`).
+- **Stage 2 (Generative Reconstruction at $t_2$)**: During a later audit, Pass 1
+  (Mirror Audit) flags an unstated assumption / contradiction: increasing
+  $\lambda \to 1.0$ *increases* responsiveness to $A_{decl,t}$ (zero damping),
+  so calling $\lambda$ `"damping"` and `"drag = 0.15"` conflicts with the
+  equation's behavior.
+- **Stage 3 (Divergence Localization)**: Localized via **Single-Cue
+  Reconstruction PSP** (`[OPEN]` advisory heuristic: reading only the allegory
+  predicts higher $\lambda$ = *more* drag, failing the 2-probe threshold;
+  reading only the equation predicts higher $\lambda$ = *less* drag). Diagnosed
+  as **Edge-Type / Role Misattribution** (§2c.3) between `[->causal]` update
+  *gain* ($\lambda$) and `[->structural]` *inertia/drag* ($1 - \lambda$).
+- **Stage 4 (Targeted Repair & Exit)**: §4b.3 is repaired to name $\lambda$
+  **smoothing gain** and $1 - \lambda$ **damping weight**, and §4b.3i is
+  updated to `"small gain 0.15, giving 0.85 drag"`. Re-testing both paths
+  clears the `100%` 2-probe Operational Action Threshold and exits via `park()`
+  (`Operational-Park`, §3a.1i).

@@ -23,6 +23,9 @@ def test_no_diachronic_leftovers_v2(base_dir):
         os.path.join(base_dir, p)
         for p in ("GLOSSARY.md", "METHODOLOGY.md", "ARCHITECTURE.md", "REFINEMENT.md", "README.md")
     ]
+    from _gmrti_common import list_monolithic_files
+
+    targets.extend(os.path.join(base_dir, f) for f in list_monolithic_files(base_dir))
     hits = []
     for path in targets:
         with open(path, encoding="utf-8") as f:
@@ -102,6 +105,9 @@ def test_no_tail_duplication(base_dir):
         os.path.join(base_dir, p)
         for p in ("GLOSSARY.md", "METHODOLOGY.md", "ARCHITECTURE.md", "REFINEMENT.md", "README.md")
     ]
+    from _gmrti_common import list_monolithic_files
+
+    targets.extend(os.path.join(base_dir, f) for f in list_monolithic_files(base_dir))
     hits = []
     for path in targets:
         for lineno, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -114,11 +120,13 @@ def test_no_tail_duplication(base_dir):
 
 def test_latex_balance_and_integrity(base_dir):
     """D-02: Display ($$) and inline ($) math delimiters must be balanced."""
-    from _gmrti_common import CodeFenceTracker
+    from _gmrti_common import CodeFenceTracker, list_monolithic_files
 
-    targets = sorted(glob.glob(os.path.join(base_dir, "src", "*.md"))) + [
-        os.path.join(base_dir, "GLOSSARY.md")
-    ]
+    targets = (
+        sorted(glob.glob(os.path.join(base_dir, "src", "*.md")))
+        + [os.path.join(base_dir, "GLOSSARY.md")]
+        + [os.path.join(base_dir, f) for f in list_monolithic_files(base_dir)]
+    )
     errors = []
     for path in targets:
         tracker = CodeFenceTracker()

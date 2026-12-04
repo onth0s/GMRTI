@@ -78,7 +78,9 @@ default $\lambda = 0.15$).
 - **Discontinuous Paradigm-Shift Reset Gate**: Exponential smoothing assumes
   gradual drift ($\delta$ small). When a ratified Axiomatic replacement (§2b,
   §6c.3) produces a discontinuous jump exceeding a declared threshold
-  $d(A_{decl,t}, A_t) > \Delta_{\text{paradigm}}$, EMA smoothing at
+  $d(A_{decl,t}, A_t) > \Delta_{\text{paradigm}}$ (default
+  $\Delta_{\text{paradigm}} = 0.40$, recommended range $0.25\text{–}0.60$, set
+  above the gradual-drift regime $\frac{\lambda}{1-\lambda}$), EMA smoothing at
   $\lambda = 0.15$ would trap the Artifact Anchor in an incoherent hybrid state
   for $\sim 15+$ epochs ($0.85^{15} \approx 0.087$). Crossing
   $\Delta_{\text{paradigm}}$ therefore bypasses smoothing and triggers an

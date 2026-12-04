@@ -89,13 +89,15 @@ just talking past each other.
     goal.
 
 **7c.3** The GMRTI's actual and achievable ambition is **accurate
-    disagreement**: the capacity to determine, efficiently and reliably, whether
+    disagreement**: the capacity to determine, within the validated
+    Self-Annotation baseline (and conjectured for multi-party conflict), whether
     a given conflict is rooted in resolvable transmission failure or in a
     non-semantic driver (axiomatic commitment, empirical dispute, material
     scarcity, or incentive structure) — and to act accordingly. This is the
     contribution to the GMCR. This is the civilization-level intervention. Not
     universal understanding, but the consistent ability to know *what we are
-    actually disagreeing about*. `[STABLE]`
+    actually disagreeing about*. `[STABLE]` [provisional dependency boundary:
+    §1c.4, §3f.2]
 
 ```mirror probe
 TITLE: Accurate Disagreement vs. Consensus

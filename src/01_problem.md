@@ -266,7 +266,12 @@ multi-party settings because both modes decode textual artifacts under temporal
 or interpersonal covenant drift; however, multi-party negotiation protocols
 (`§2d`, `§3e.1v`, `§3g.4`, `§7d`) introduce strategic incentives and
 unobservable priors not present at $N=1$, and remain `[PROVISIONAL]`/`[OPEN]`
-until validated beyond Self-Annotation. `[OPEN]`
+until validated beyond Self-Annotation. **v0.9 Falsification & Baseline
+Criterion:** Self-Annotation is empirically disconfirmed if, across a
+representative $t_1 \to t_2$ corpus, practitioners using GMRTI (Tier 1
+edge-typing + Two-Pass Mirror Audit) fail to achieve lower reconstruction
+divergence or faster root-cause localization than a simpler control baseline of
+**plain-text rationale comments** attached to invariants. `[OPEN]`
 
 ```table
 TITLE: Three Transmission Modes & Developmental Ordering

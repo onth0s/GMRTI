@@ -53,7 +53,7 @@ guaranteeing identity of underlying edge-structure. `[STABLE]`
 A functional overlap between [[Semantic Covenant|covenants]] so tightly
 constrained by [[Syntactic Edge-Forcing]] (e.g., formal mathematical notation)
 that residual [[Semantic Entropy]] is negligible relative to natural language
-within a trained community. `[STABLE]`
+within a trained community. `[STABLE]` [provisional dependency boundary: §1a.6]
 
 #### * Metaagnosticism
 The reflexive epistemological posture operating under two working boundaries:
@@ -73,8 +73,8 @@ unweighted Hartley entropy $\log_2 |\{[G_R]\}|$ as the uniform-prior upper bound
 when $P$ is unavailable; under the §8b.1 quotient, a class $[G_R]$ is compatible
 with $S$ iff at least one representative $G \in [G_R]$ satisfies $S$).
 Operationally estimated — with two-sided confounding caveats — via the
-[[Behavioral Convergence Proxy]] (§1a.6). `[STABLE]` [provisional dependency
-boundary: §3c.3, §8b.1]
+[[Behavioral Convergence Proxy]] (see §1a.6 for a 4-topology worked
+calculation). `[PROVISIONAL]`
 
 #### * Behavioral Convergence Proxy
 The operational path-count estimator for [[Semantic Entropy]]: the number of
@@ -85,8 +85,7 @@ pair, it measures pairwise reconstruction divergence (analogous to Shannon
 cross-entropy under prior $P$) and acts as a **two-sided (confounded)
 estimator** — inflated by correlated paths or Anchor-Only Subgraphs and deflated
 by lucky comosí — converging only under Audit-Mode Path-Stripping Probes against
-ratified $\Pi$ (§1a.6). `[STABLE]` [provisional dependency boundary: §3c.3,
-§8b.1]
+ratified $\Pi$ (§1a.6). `[PROVISIONAL]`
 
 #### * Graph-Space Partitioning Axiom
 The formal individuation criterion resolving §8b.1: under Audit-Mode exact

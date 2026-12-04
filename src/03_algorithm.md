@@ -21,9 +21,10 @@ practical work.
     meaning the parties genuinely differ in foundational commitments rather than
     in their understanding of each other (§3f).
 - **3a.1iii** *Cost-Bounded Termination*: the observed marginal divergence
-    reduction over the last $m$ probes or repair cycles falls below a
-    domain-declared operational effort budget (time, friction, or retry cap
-    $k_{\max}$). In low-risk domains, a weaker comosí may be rationally
+    reduction over the last $m$ probes or repair cycles (default $m = 3$,
+    recommended range $2\text{–}5$) falls below a domain-declared operational
+    effort budget (time, friction, or retry cap $k_{\max}$). In low-risk
+    domains, a weaker comosí may be rationally
     sufficient even when deeper repair remains theoretically possible. This
     condition prevents the framework from becoming self-consuming: a method that
     cannot say "enough for now" is indistinguishable from a method that cannot
@@ -309,9 +310,11 @@ connects two ideas.
     negotiate the DRC for the domain (multi-party protocol, deferred beyond the
     Self-Annotation baseline). If consensus cannot be reached, the protocol
     defaults to the highest demanded DRC of any participating covenant,
-    provided the demanding party declares a commensurate failure-cost or
-    boundary-condition stake — adjudicated by the domain's governance authority
-    or neutral arbiter (falling back to Cost-Bounded Termination §3a.1iii if no
+    provided the demanding party declares a **commensurate failure-cost or
+    boundary-condition stake** — operationally defined as a concrete failure
+    consequence whose declared cost exceeds the estimated verification cost of
+    Audit Mode — adjudicated by the domain's governance authority or neutral
+    arbiter (falling back to Cost-Bounded Termination §3a.1iii if no
     adjudicator exists). This prevents asymmetric risk failure (where one party
     treats an operation as low-risk while it carries catastrophic failure risk
     for another); if a party demands `DRC = 1.0` without declaring a
@@ -334,15 +337,20 @@ semantic relations within concept-graphs. To coordinate transmission repair
 without triggering an infinite metalanguage regress, the GMRTI algorithm
 stratifies protocol actions into a closed set of *performative protocol acts*
 operating over the state set `{Active, Under-Review, Paused, Operational-Park,
-Terminated, Irreducible}` with a domain-declared retry budget $k_{\max} \ge 1$:
+Terminated, Irreducible}` with a domain-declared retry budget $k_{\max} \ge 1$
+(default $k_{\max} = 3$, recommended range $1\text{–}5$):
 - `propose(target, edge_type)`: `Active -> Under-Review` (submits candidate
   repair or edge typing).
 - `accept(proposal)`: `Under-Review -> Active` (ratifies candidate edge typing
   and resets rejection count).
-- `reject(proposal)`: `Under-Review -> Active` if `reject_count < k_max`
-  (triggers alternative routing); when `reject_count == k_max`, transitions to
-  `Terminated` (`Cost-Bounded / Budget Exhausted`, §3a.1iii). Exhausting
-  `k_max` never directly implies `Irreducible`: entering `Irreducible` (§3f.1)
+- `reject(proposal)`: increments `reject_count` **before** checking the budget;
+  if `reject_count < k_max` after incrementing, returns `Under-Review -> Active`
+  (triggering alternative routing); if `reject_count >= k_max`, transitions to
+  `Terminated` (`Cost-Bounded / Budget Exhausted`, §3a.1iii). (For example, at
+  `k_max = 1`, the first `reject` increments `reject_count` to `1 == k_max` and
+  terminates immediately; at `k_max = 2`, the first `reject` retries and the
+  second terminates.) Exhausting `k_max` never directly implies `Irreducible`:
+  entering `Irreducible` (§3f.1)
   requires positive mutual confirmation of incompatible axiomatic premises plus
   the Stage 5 evidence package.
 - `pause(scope)`: `Active -> Paused` (halts primary traversal; initiates
@@ -445,8 +453,9 @@ than the remaining risk of misunderstanding.
     undetected divergence is unavailable ex-ante under the metaagnostic
     posture, a GMRTI process uses an **empirical marginal-yield stopping rule**:
     stop when observed divergence reduction over the last $m$ probes or repair
-    cycles falls below a domain-declared operational effort budget (time,
-    friction, or $k_{\max}$), rather than attempting to convert epistemic bits
+    cycles (default $m = 3$, range $2\text{–}5$) falls below a domain-declared
+    operational effort budget (time, friction, or $k_{\max}$), rather than
+    attempting to convert epistemic bits
     into human attention units.
 
 **3g.2** This principle is not a retreat from rigor. It is a way of preserving
@@ -484,4 +493,4 @@ a compiler error (§3a.3), the GMRTI deploys the **Topological Consistency Audit
   condition, they receive one appeal opportunity to supply a distinguishing
   probe; if none is supplied, the protocol records Adversarial Non-Compliance
   and terminates cooperative exchange under Cost-Bounded Termination
-  (§3a.1iii), preventing bad-faith epistemic exhaustion.
+  (§3a.1iii), preventing repeated ungrounded rejection loops.

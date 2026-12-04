@@ -37,6 +37,7 @@ Its core structural commitments are:
 4. **Empirical Validation Protocol for Semantic Entropy (§1a, §2f):** Specifying
    an empirical protocol for the Semantic Entropy Metric by counting Polyphonic
    Encoding paths to reach Operational Parking (trial data pending validation).
+   `[OPEN]`
 5. **Meta-DRC Alignment (§3c.2, §3e.1v):** Codifying the protocol to handle
    divergence over Domain Risk Coefficient classification itself.
 6. **Local Authoring Instantiation (Non-Normative):** As a local repository
