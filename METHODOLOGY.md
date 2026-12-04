@@ -53,6 +53,8 @@ Claims may carry compound markers (e.g., `[STABLE][RECURSIVE]`,
 
 In compound forms, the primary epistemic status dictates the claim's invariant
 rigidity; the secondary tag specifies its reflexive scope or structural role.
+Allegories (`[ALLEGORY]`) without an explicit primary epistemic tag inherit the
+epistemic status of their governing parent clause (§0.3).
 
 **Ma.3 — Transitive Invariant Dependency Constraint** `[STABLE]`
 
@@ -85,6 +87,9 @@ claim remains `[PROVISIONAL]`.
 > control (`git`) already preserves the complete commit-level history
 > implicitly, this repository deliberately trades in-document audit trails for a
 > clean current monolith and periodically purges resolved update-cycle logs.
+> Scheduled purges of resolved logs (`nuke.ps1`) are exempt from §6b.4's
+> length-reduction flag once `refinery/snapshots/` preserves frozen $t_1$
+> predictions.
 
 ```diagram LR
 TITLE: Authorial Closure Gate (Ma.3 + Ma.4)

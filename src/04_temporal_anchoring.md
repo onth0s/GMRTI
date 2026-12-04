@@ -79,27 +79,30 @@ regime $\delta \le \frac{\lambda}{1 - \lambda}$ (e.g., $\delta \le 0.176$ at the
 default $\lambda = 0.15$).
 - **Discontinuous Paradigm-Shift Reset Gate**: Exponential smoothing assumes
   gradual drift ($\delta$ small). When a ratified Axiomatic replacement (§2b,
-  §3f) produces a discontinuous per-step innovation exceeding a declared
-  threshold $d(A_{decl,t}, A_{decl,t-1}) > \Delta_{\text{step}}$ (default
-  $\Delta_{\text{step}} = 0.25$, recommended range $0.20\text{–}0.40$, strictly
-  above the gradual-drift regime $\frac{\lambda}{1-\lambda} \approx 0.176$ at
-  $\lambda = 0.15$) — or when an explicit Axiomatic replacement is ratified —
-  EMA
+  §3f) produces a discontinuous per-step innovation exceeding a coupled
+  threshold $d(A_{decl,t}, A_{decl,t-1}) > \Delta_{\text{step}}$ — coupled
+  directly to the non-triviality ceiling $\Delta_{\text{step}} :=
+  \frac{\lambda}{1 - \lambda}$ (default $\Delta_{\text{step}} \approx 0.176$ at
+  $\lambda = 0.15$, eliminating any unguaranteed dead zone) — or when an
+  explicit Axiomatic replacement is ratified, EMA
   smoothing at $\lambda = 0.15$ would trap the Artifact Anchor in an incoherent
   hybrid state for $\sim 15+$ epochs ($0.85^{15} \approx 0.087$). Crossing
   $\Delta_{\text{step}}$ therefore bypasses smoothing and triggers an explicit
   **discrete anchor reset** ($A_{t+1} := A_{decl,t}$) logged as a paradigm
-  transition, while steady gradual drift ($\delta \le \frac{\lambda}{1-\lambda}
-  < \Delta_{\text{step}}$) never triggers a spurious reset. The update is a
+  transition, while steady gradual drift ($\delta \le \Delta_{\text{step}}$)
+  remains strictly within the non-trivial tracking bound. The update is a
   continuous-space heuristic modeling
-  revision inertia (on discrete textual anchors, it is operationalized by
-  admitting a bounded fraction of proposed deltas per maintenance epoch); $A_t$
-  as a discrete hypergraph is not directly averaged, and any transient initial
-  offset decays geometrically as $(1 - \lambda)^t$. At $\lambda = 1.0$ the lag
-  is $0$ (no anchor, full tracking), consistent with §4b.3i. This frames the
-  choice of $\lambda$ as a formal tradeoff: smaller $\lambda$ suppresses local
-  variance and prevents oscillation, while larger $\lambda$ minimizes
-  steady-state tracking lag behind authentic covenant evolution.
+  revision inertia (on discrete textual or hypergraph anchors, it is
+  operationalized by admitting a bounded fraction of proposed deltas per
+  maintenance epoch; `[PROVISIONAL]` for discrete anchors, as $A_t$ as a
+  discrete hypergraph is not directly averaged and no formal equivalence to the
+  normed-space lag bound is proven). Any transient initial
+  offset in the normed embedding decays geometrically as $(1 - \lambda)^t$. At
+  $\lambda = 1.0$ the lag is $0$ (no anchor, full tracking), consistent with
+  §4b.3i. This frames the choice of $\lambda$ as a formal tradeoff: smaller
+  $\lambda$ suppresses local variance and prevents oscillation, while larger
+  $\lambda$ minimizes steady-state tracking lag behind authentic covenant
+  evolution.
 
 ```diagram LR
 TITLE: Dynamic Re-Anchoring Exponential Smoothing Loop
@@ -114,7 +117,7 @@ ANCHOR -->|inertia (1 - lambda)| DAMP
 ```mirror qa
 TITLE: Dynamic Re-Anchoring Tradeoff
 TARGET: [[4b — Temporal Anchoring Operations]]
-Q: Why use a damping factor lambda in (0, 1] instead of locking Artifact Anchors immutably or updating them immediately?
+Q: Why use a smoothing gain lambda in (0, 1] instead of locking Artifact Anchors immutably or updating them immediately?
 A: An immutable anchor snaps under authentic covenant evolution, while immediate full tracking (lambda = 1.0) chases transient noise. Exponential smoothing with default lambda = 0.15 suppresses local chop while bounding steady-state tracking lag to delta * (1 - lambda) / lambda (§4b.3).
 ```
 

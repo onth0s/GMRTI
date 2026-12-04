@@ -17,7 +17,8 @@ document over time.
     authors themselves.
 
 **6a.3** The framework's commitment to self-application operates through
-    adversarial audit (`refinery/DISSONANCE.md`) performing Mirror-mode
+    adversarial audit (`DISSONANCE.md`, with subsystem audits in
+    `refinery/DISSONANCE.md`) performing Mirror-mode
     reconstruction and Divergence Localization against declared claims
     (Stages 2–3), with resulting repairs carried out via the Ratified Execution
     Protocol (`DECISIONS.md`, `PLAN.md`) under authorial oversight. A complete
@@ -114,20 +115,21 @@ distinct intermediate structure does not confer protection; `[PLAIN]` blocks are
 separately retained for lossy accessibility in companion guides, not as
 epistemic polyphonic paths); untagged or witness-free duplicate restatements may
 be pruned. Furthermore, polyphonic expansion is capped by default at **3
-independent polyphonic paths per claim** (recommended range 2–4; additional
-paths require an expected marginal entropy reduction — or Hartley ceiling
-contraction — $\ge 0.25\text{ bits}$, or an explicit High-DRC justification) to
-prevent cumulative bloat from degrading human and agentic context windows.
-Conversely, cutting a witnessed, route-independent path within budget is
-legitimate only when at least one of the following holds: (1) the removed path
-is demonstrated under Core Path Minimization (§2f.6) to be both
-*destination-isomorphic* and *non-route-independent* with a surviving path
-(proving true duplicate redundancy); (2) the content is demonstrated false,
-contradictory, or orphaned (referenced by nothing) and deleted outright; or (3)
-the output is explicitly scoped as a declared lossy derivative (e.g., a
-plain-language guide or low-DRC summary). Any editorial pruning of a protected
-path that cannot make this explicit showing is classified as presumptive
-covenant intrusion and rejected.
+independent polyphonic paths per claim** (recommended range 2–4, with a
+working-context budget of $\le 120$ tokens / $\le 3$ sentences per concise
+non-worked-example path; additional paths require an expected marginal entropy
+reduction — or Hartley ceiling contraction — $\ge 0.25\text{ bits}$, or an
+explicit High-DRC justification) to prevent cumulative bloat from degrading
+human and agentic context windows. Conversely, cutting a witnessed,
+route-independent path within budget is legitimate only when at least one of the
+following holds: (1) the removed path is demonstrated under Core Path
+Minimization (§2f.6) to be both *destination-isomorphic* and
+*non-route-independent* with a surviving path (proving true duplicate
+redundancy); (2) the content is demonstrated false, contradictory, or orphaned
+(referenced by nothing) and deleted outright; or (3) the output is explicitly
+scoped as a declared lossy derivative (e.g., a plain-language guide or low-DRC
+summary). Any editorial pruning of a protected path that cannot make this
+explicit showing is classified as presumptive covenant intrusion and rejected.
 
 - **6b.4i — The Art Tutorials Allegory** `[ALLEGORY: COMPRESSION-ASYMMETRY]`
   `Route: railroad tracks vs. cardboard boxes vs. camera lenses -> distinct
@@ -200,30 +202,35 @@ drifted.
     development has happened, and therefore where the most important insights
     are waiting to be explicitly recognized. `[STABLE]`
 
-**6c.4 — Worked Self-Annotation Trace (Stages 1–4 on §4b.3)** `[PROVISIONAL]`
+**6c.4 — Illustrative Self-Annotation Walkthrough (Stages 1–4 on §4b.3)**
+`[PROVISIONAL]`
 
-To illustrate a complete Self-Annotation cycle on an actual treatise artifact
+To illustrate a Single-Cue Self-Annotation walkthrough on a treatise artifact
 (auditing §4b.3's $\lambda$ parameter under **Refinement Mode, DRC ~ 0.5**, with
 Operational Action Threshold = `100%` agreement on $\lambda$-increase response
-across 2 operational probes):
+across 2 operational probes; full Audit-Mode compliance requires §2f.5iv
+Fresh-Session PSP):
 - **Stage 1 (Covenant Declaration)**: At $t_1$, the §4b.3 note declares the
   EMA equation $A_{t+1} = (1-\lambda)A_t + \lambda A_{decl,t}$ (`[->causal]`
-  update) and labels $\lambda = 0.15$ as `"damping factor"` (`Other`), paired
-  with **Polyphonic Encoding** via the Sea-Anchor allegory (§4b.3i: `"gentle
-  drag, 0.15"`).
-- **Stage 2 (Generative Reconstruction at $t_2$)**: During a later audit, Pass 1
-  (Mirror Audit) flags an unstated assumption / contradiction: increasing
+  update), records the **frozen $t_1$ behavioral prediction** (`raising \lambda`
+  increases responsiveness to $A_{decl,t}$), and labels $\lambda = 0.15$ as
+  `"damping factor"` (`Other`), paired with **Polyphonic Encoding** via the
+  Sea-Anchor allegory (§4b.3i: `"gentle drag, 0.15"`).
+- **Stage 2 (Generative Reconstruction at $t_2$)**: During a later audit by a
+  stateless $t_2$ auditor under the §3a.4 Mirror Profile, Pass 1 (Mirror Audit)
+  flags a contradiction against the frozen $t_1$ prediction: increasing
   $\lambda \to 1.0$ *increases* responsiveness to $A_{decl,t}$ (zero damping),
   so calling $\lambda$ `"damping"` and `"drag = 0.15"` conflicts with the
   equation's behavior.
-- **Stage 3 (Divergence Localization)**: Localized via **Single-Cue
-  Reconstruction PSP** (`[OPEN]` advisory heuristic: reading only the allegory
-  predicts higher $\lambda$ = *more* drag, failing the 2-probe threshold;
-  reading only the equation predicts higher $\lambda$ = *less* drag). Diagnosed
-  as **Edge-Type / Role Misattribution** (§2c.3) between `[->causal]` update
-  *gain* ($\lambda$) and `[->structural]` *inertia/drag* ($1 - \lambda$).
+- **Stage 3 (Divergence Localization)**: Localized via advisory **Single-Cue
+  Reconstruction PSP** (`[OPEN]` heuristic: reading only the allegory predicts
+  higher $\lambda$ = *more* drag, failing the 2-probe threshold; reading only
+  the equation predicts higher $\lambda$ = *less* drag). Diagnosed as an
+  internal path-vs-prose **Role Misattribution** (analogous to two-covenant
+  §2c.3 Edge-Type Misattribution) between `[->causal]` update *gain*
+  ($\lambda$) and `[->structural]` *inertia/drag* ($1 - \lambda$).
 - **Stage 4 (Targeted Repair & Exit)**: §4b.3 is repaired to name $\lambda$
   **smoothing gain** and $1 - \lambda$ **damping weight**, and §4b.3i is
   updated to `"small gain 0.15, giving 0.85 drag"`. Re-testing both paths
-  clears the `100%` 2-probe Operational Action Threshold and exits via `park()`
-  (`Operational-Park`, §3a.1i).
+  against the frozen $t_1$ prediction clears the illustrative 2-probe check
+  and exits via `park()` (`Operational-Park`, §3a.1i).

@@ -188,10 +188,12 @@ primary proactive transmission fidelity strategy. `[STABLE]`
 #### * Allegory (Worked Instantiation)
 A concrete, domain-bounded [[Polyphonic Encoding|polyphonic-encoding]] path
 whose intermediate nodes and edges reside in an accessible operational domain
-$\mathcal{D}_{\text{allegory}}$, preserving relational structure via a
+$\mathcal{D}_{\text{allegory}}$, intended to preserve relational structure via a
 structure-preserving morphism (functor)
-$F : \mathcal{D}_{\text{allegory}} \to \mathcal{D}_{\text{target}}$ that maps
-allegorical operational relations to target-domain inferences under
+$F : \mathcal{D}_{\text{allegory}} \to \mathcal{D}_{\text{target}}$ (with
+explicit mapping tables supplied for complex structural allegories such as
+§2h.2i and optional for simple illustrative routes) that maps allegorical
+operational relations to target-domain inferences under
 [[Core Path Minimization]] (§2f.6) to reduce [[Semantic Entropy]]. `[STABLE]`
 [provisional dependency boundary: §1a.6, §8b.1]
 
@@ -214,10 +216,11 @@ during audit states to surface latent divergence before real-time faults occur
 #### * Syntactic Edge-Forcing
 A transmission fidelity mechanism in which the grammatical or compositional
 structure of an expression compels the receiver to traverse a specific
-relational path through semantic space in order to decode the expression. In the
-v0.9 prototype, this is approximated via **Edge-Annotation** using canonical
+relational path through semantic space in order to decode the expression
+(`[STABLE]` as instantiated in formal mathematical notation, §2g.5). In the v0.9
+prose prototype, this is approximated via **Edge-Annotation** using canonical
 relational operators (e.g. `[->causal]`, `[->inferential]`) in key structural
-claims (§2g.4). `[STABLE]`
+claims (§2g.4 `[PROVISIONAL]`).
 
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered

@@ -8,10 +8,12 @@ words. The GMRTI gives you the tools to tell the difference.
 **7a.1** The GMCR (General Method for Conflict Resolution) is the primary
     downstream application of the GMRTI. Its logical dependency:
 
-- **7a.1i** Conflict resolution, as conventionally practiced, cannot cleanly
-    separate five distinct conflict sources: (1) transmission failure
-    masquerading as substantive dispute, (2) axiomatic disagreement (spanning
-    logical, ontological, epistemological, and value commitments), (3)
+- **7a.1i** `[PROVISIONAL]` As a working diagnostic partition (not an asserted
+    exhaustive ontology — recognition, trust, power-asymmetry, and affect-driven
+    conflicts may span or refine these categories), conflict resolution
+    benefits from separating five primary conflict sources: (1) transmission
+    failure masquerading as substantive dispute, (2) axiomatic disagreement
+    (spanning logical, ontological, epistemological, and value commitments), (3)
     empirical/evidential disagreement over unobserved facts, (4) zero-sum
     material scarcity, and (5) strategic incentive traps (such as Prisoner's
     Dilemmas where rational defection dominates despite perfect understanding).
@@ -43,8 +45,9 @@ It doesn't solve one single disagreement — it gives humanity the basic
 coordination tools needed to solve big problems together and survive.
 
 **7b.1** The civilizational stakes of the GMRTI/GMCR project rest on the
-    hypothesis that civilizations fail to achieve the coordination required for
-    survival not solely from resource scarcity, strategic incentive traps, or
+    explicitly declared normative premise (Aa.0) that civilizations fail to
+    achieve the coordination required for survival not solely from resource
+    scarcity, strategic incentive traps, or
     malice, but also because the systematic inability to separate fixable
     miscommunication from genuine axiomatic, empirical, and material conflicts
     amplifies every other coordination failure at scale.
@@ -83,9 +86,10 @@ just talking past each other.
     the achievement of universal understanding. The GMRTI explicitly rejects
     this as its target.
 
-**7c.2** Complete semantic homogenization — enforcing identical axiomatic
-    covenants across all agents — would not be epistemically desirable even if
-    achievable. Productive divergence from distinct experiential histories and
+**7c.2** As an explicitly declared normative commitment of the treatise (Aa.0),
+    complete semantic homogenization — enforcing identical axiomatic covenants
+    across all agents — would not be epistemically desirable even if achievable.
+    Productive divergence from distinct experiential histories and
     new empirical or conceptual edges entering a covenant drives new thought,
     whereas snapshot alignment on a shared bounded problem does not preclude
     novelty. Maximum entropy reduction across all topics is not the GMRTI's
@@ -124,7 +128,10 @@ what steps happen in order, and when the process ends.
 refinement, reconstruction, and transmission of semantic objects across covenant
 difference. The Constructo-Pragmatist Definition (CPD) is the specialized
 downstream methodology governing their subsequent transformation into bounded
-operational protocols. Where GMRTI establishes a functional comosí, CPD
+operational protocols (distinct from, and complementary to, GMCR §7a: GMCR
+resolves substantive non-transmission conflicts once GMRTI isolates them,
+whereas CPD compiles GMRTI-refined concepts — or GMCR settlement rules — into
+executable 7-tuple protocols). Where GMRTI establishes a functional comosí, CPD
 specifies what that comosí permits, prohibits, executes, and terminates within a
 declared operational domain:
     $$\text{Covenant} \rightarrow \text{Transmission} \rightarrow \text{Reconstruction} \rightarrow \text{Specification (CPD)} \rightarrow \text{Runtime / Yield} \rightarrow \text{Termination}$$
@@ -190,71 +197,87 @@ TITLE: CPD 7-Tuple Specification Anatomy
 **7d.3 — Anti-Perpetuation Mechanisms** Where an operational abstraction
 involves the exercise of concentrated authority or creates an executing
 apparatus, CPD requires explicit boundaries to prevent self-perpetuation:
-- **Self-Consuming Clause**: Mandates that the power used to instantiate the
+- **[[Self-Consuming Clause]]**: Mandates that the power used to instantiate the
   abstraction is exhausted or transferred upon execution, ensuring
   $\text{Power}_{\text{instantiate}}(A) \rightarrow
   \text{Cost}_{\text{initiator}}$
   rather than $\text{Power}_{\text{permanent}}$.
-- **Institutional Dissolution**: Specifies that when the justifying context
+- **[[Institutional Dissolution]]**: Specifies that when the justifying context
   expires ($\text{ContextExpired}(A)$), the executing apparatus itself dissolves
   rather than remaining indefinitely available. Recursive specification of
   enforcement stops at declared primitive boundaries to prevent infinite
   regress.
   `[PROVISIONAL]`
 
-**7d.4 — Worked Didactic Instantiation: Valid Chess Resignation**
-`[PROVISIONAL]`
+**7d.4 — Worked Didactic Instantiation: Chess Resignation & Flag-Fall
+Termination** `[PROVISIONAL]`
 
 The distinction between nominal definition and operational specification is
-demonstrated by the abstraction: "A valid chess resignation." Rather than
-reducing the abstraction to the utterance "I resign", CPD constructs the
-complete 7-tuple protocol $\langle P, \Sigma, T, I, E, Y, \Omega \rangle$
-governing its instantiation within the operational domain of chess:
+demonstrated by the abstraction: "A valid chess termination by resignation or
+flag-fall." Rather than reducing the abstraction to the utterance "I resign",
+CPD constructs the complete 7-tuple protocol
+$\langle P, \Sigma, T, I, E, Y, \Omega \rangle$ governing its instantiation
+within the operational domain of chess:
 - **Preconditions ($P$)**: A legally constituted chess game, identifiable
   players, an active game state, a governing ruleset, and a recognized
-  recording mechanism. (Without an active game, resignation cannot instantiate
-  the abstraction).
+  recording mechanism. (Without an active game, resignation or flag-fall cannot
+  instantiate the abstraction).
 - **State Space ($\Sigma$)**: Scoped to the resignation/flag-fall sub-protocol
-  (omitting checkmate and draw states outside this abstraction's boundary),
-  $\Sigma = \{\text{GameActive}, \text{GameTerminated\_Resignation},
-  \text{GameTerminated\_FlagFall}, \text{GameTerminated\_FlagFallDraw}\}$.
+  (omitting checkmate and agreement-draw states outside this abstraction's
+  boundary, while including a dispute branch per §7d.2),
+  $\Sigma = \{\text{GameActive}, \text{DisputePending},
+  \text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall},
+  \text{GameTerminated\_FlagFallDraw}\}$.
 - **Actors & Inputs**: `Actors = {White, Black, Clock, Arbiter}`; `Inputs =
-  {declare_resign, flag_fall_claim, record_result}`.
+  {declare_resign, flag_fall_claim, dispute_claim, arbiter_resolve}`.
 - **Transition Relation ($T$)**: Under FIDE Laws of Chess, a clear resignation
   by an active player ends the game immediately without an arbiter confirmation
   gate: $\text{GameActive} \xrightarrow{\text{Player}: \text{declare\_resign}}
   \text{GameTerminated\_Resignation}$, while a valid flag-fall claim yields
   $\text{GameActive} \xrightarrow{\text{Clock}: \text{flag\_fall\_claim}}
-  \text{GameTerminated\_FlagFall}$ when the opponent can still mate by a
-  sequence of legal moves, or $\text{GameTerminated\_FlagFallDraw}$ if the
-  opponent has insufficient mating material. No transition within this
-  sub-protocol exits any terminal state in $\Omega$ within the same instance.
+  \text{GameTerminated\_FlagFall}$ when the opponent can checkmate the
+  player's king by some possible series of legal moves, or
+  $\text{GameTerminated\_FlagFallDraw}$ if the opponent cannot checkmate by any
+  possible series of legal moves (FIDE Laws Art. 6.9). Contested claims enter
+  $\text{GameActive} \xrightarrow{\text{Player}: \text{dispute\_claim}}
+  \text{DisputePending} \xrightarrow{\text{Arbiter}: \text{arbiter\_resolve}}
+  \Omega$. No transition within this sub-protocol exits any terminal state in
+  $\Omega$ within the same instance.
 - **Invariants ($I$)**: Only an active participant in the game can resign
   (spectators cannot resign on behalf of a player); resignation is attributable
   to the player; once declared, the match ends immediately and cannot be
   converted into an ordinary continuation.
 - **Enforcement Architecture ($E$)**: Tournament arbiters and the governing
-  FIDE/match ruleset supply operational force (recording the already-binding
-  result via `record_result`). CPD does not assert that the rules of chess are
-  metaphysically true, but that given the domain's governing architecture, this
-  is the mechanism through which resignation becomes binding.
-- **Yield ($Y$)**: Arbiter scoresheet logging, tournament rating/standings
-  update, and prize/pairing consequences triggered by the terminal state
-  (external institutional yield beyond the state transition to $\Omega$).
+  FIDE/match ruleset supply operational force. CPD does not assert that the
+  rules of chess are metaphysically true, but that given the domain's governing
+  architecture, this is the mechanism through which termination becomes binding.
+- **Yield ($Y$)**: Arbiter scoresheet logging (`record_result`), tournament
+  rating/standings update, and prize/pairing consequences triggered by the
+  terminal state (external institutional yield beyond the state transition to
+  $\Omega$).
 - **Terminal Condition ($\Omega \subseteq \Sigma$)**: $\Omega =
   \{\text{GameTerminated\_Resignation}, \text{GameTerminated\_FlagFall},
-  \text{GameTerminated\_FlagFallDraw}\}$. The
-  instantiated resignation abstraction terminates immediately upon declaration,
-  dissolving the specific game instance without requiring the dissolution of
-  the institution of chess.
+  \text{GameTerminated\_FlagFallDraw}\}$. The instantiated abstraction
+  terminates immediately upon resolution, dissolving the specific game instance
+  without requiring the dissolution of the institution of chess.
+  *Anti-perpetuation
+  status (§7d.3, §7d.5):* exempt, as no concentrated discretionary authority is
+  created and the match state dissolves on entry to $\Omega$.
 
 ```diagram LR
-TITLE: Valid Chess Resignation State Machine
+TITLE: Chess Resignation and Flag-Fall State Machine
 GA["GameActive — Legally constituted match"]
+DP["DisputePending — Contested claim"]
 GTR("GameTerminated_Resignation — Immediate on declare_resign")
-GTF("GameTerminated_FlagFall — On valid flag_fall_claim")
+GTF("GameTerminated_FlagFall — Mating series exists")
+GTFD("GameTerminated_FlagFallDraw — No legal mating series")
 GA -->|declare_resign| GTR
 GA -->|flag_fall_claim| GTF
+GA -->|flag_fall_claim| GTFD
+GA -->|dispute_claim| DP
+DP -->|arbiter_resolve| GTR
+DP -->|arbiter_resolve| GTF
+DP -->|arbiter_resolve| GTFD
 ```
 
 **Allegorical Significance**: Players do not require identical philosophies of
@@ -270,8 +293,9 @@ object and coordinate around it.
   scoresheet recording -> concrete 7-tuple CPD.`
   Two chess players do not need to agree on the philosophy of defeat or honor
   for a resignation to work. They only need to share the concrete rulebook
-  setup: a real game is underway, only a player can resign, tipping the king
-  stops the clock, the referee records the score, and the match ends cleanly
+  setup: a real game is underway, only a player can resign, a clear
+  resignation ends the match immediately, the referee records the score, and the
+  match ends cleanly
   without ending the game of chess itself. Giving an idea clear steps, rules,
   and an ending ([[Constructo-Pragmatist Definition (CPD)|CPD]]) is how people
   coordinate in practice without having to agree on everything in their heads.

@@ -1,15 +1,9 @@
 ## SECTION 0 — Preamble and Document Conventions
 
 ### 0.0 — Why This Exists
-`[PLAIN]` Humans are creatures of Science. Epistemology didn't begin with Newton
-describing the motion of rolling balls down slopes nor the orbital trajectories
-of celestial objects that have been shaping human myth for as long as we were
-capable of looking at the sky. No. Science began with burning meat and learning
-it tasted better that way. Crushing rock and dirt and learning that it could be
-heated and combined into better things. Planting seeds on the ground and
-learning that that place now belonged to you and your peers.
-
-And passing it along. And teaching it to your kids.
+`[PLAIN]` Humans are creatures of Science. Think of how practical know-how
+grows: cooking food over fire, shaping rock and clay into tools, planting seeds
+and tending crops — and passing those lessons along to the next generation.
 
 Humans are creatures of Science. And there must be a Science of Understanding.
 It has been long enough. It's time to pass it on to future generations.
@@ -46,8 +40,9 @@ Its core structural commitments are:
    (`METHODOLOGY.md`), and the Ratified Execution Protocol (`REFINEMENT.md`) to
    manage structural debt.
 
-A standalone Lean 4 formal verification package — proving quotient entropy
-monotonicity, refinement contraction, and EMA tracking lag bounds — is
+A standalone Lean 4 formal verification package — proving quotient-level
+Hartley-ceiling monotonicity ($H_{\max}(S \mid \Pi)$), refinement contraction
+under constraint accumulation, and continuous EMA tracking lag bounds — is
 maintained in `math/` as a satellite artifact and is explicitly outside the
 scope of this treatise.
 
@@ -61,6 +56,7 @@ TITLE: Companion Repository Artifacts (Non-Normative)
 | `ARCHITECTURE.md` | Appendix A: Irreducible domain entities (`Aa.1`–`Aa.19`) |
 | `GLOSSARY.md` | Canonical term definitions resolved via `[[wikilinks]]` |
 | `DISSONANCE.md` / `DECISIONS.md` | Active audit findings and resolved architectural decisions |
+| `refinery/` | Working audit workspace (`refinery/DISSONANCE.md`, `refinery/snapshots/`) |
 | `PLAN.md` | Roadmap for upcoming iterations |
 | `README.md` / `AGENTS.md` | Repository entry point and authoring invariants |
 | `build.ps1` | Local formatting, compilation, `mdd` HTML build, and test runner |
@@ -104,6 +100,12 @@ which parts are still under construction.
 - `[PLAIN]` — Lossy, non-normative plain-language entry ramp compiled into
   `PEBBLE.md` at a high-school reading level; not an epistemic invariant or
   destination-isomorphic polyphonic proof path
+
+**Marker Inheritance Rule:** A parent heading's epistemic status marker
+(`[`STABLE`]`, `[`PROVISIONAL`]`, `[`OPEN`]`) sets the default for its untagged
+child sub-clauses and allegories; any child tag overrides the parent default,
+and any `[`STABLE`]` parent with `[`PROVISIONAL`]` or `[`OPEN`]` children is
+governed by `Ma.3` dependency boundaries.
 
 ```table
 TITLE: Treatise Status Marker Reference

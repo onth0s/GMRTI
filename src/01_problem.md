@@ -23,8 +23,23 @@ quite the same as yours.
 
 **1a.4** The signals available at that boundary are themselves ambiguous,
     because the symbols used to encode an idea within one covenant carry no
-    guarantee of identical decoding within another. This is the metaagnostic
-    condition applied to communication. `[STABLE]`
+    guarantee of identical decoding within another. This is the
+    [[Metaagnosticism|metaagnostic]]
+    condition applied to communication: context-free, probe-independent
+    certainty across unbounded future contexts is treated as operationally
+    unavailable (even though finite-probe indistinguishability relative to a
+    frozen suite $\Pi$ remains attainable). `[STABLE][RECURSIVE]`
+
+- **1a.4i — The Sealed Map Bag Allegory** `[ALLEGORY: METAAGNOSTICISM]`
+  `[STABLE]`
+    `Route: two hikers comparing sketches through a fog -> matching landmarks on
+    tested trails without ever seeing inside each other's bags.`
+    Two hikers trying to meet in thick fog can call out turns and check whether
+    they pass the same bridges and signposts, without ever being able to open
+    each other's backpacks to compare the exact maps drawn inside.
+    [[Metaagnosticism|Metaagnosticism]] means never pretending you have seen
+    inside the other person's bag — only testing whether the landmarks you both
+    reach match well enough for the trail ahead.
 
 **1a.5** All apparent understanding is therefore a *comosí*: a functional
     overlap sufficient for practical coordination within a bounded domain, but
@@ -49,7 +64,7 @@ TARGET: [[1a — The Fundamental Transmission Problem]]
 PROBE: When two covenants achieve a stable comosí in everyday coordination, what has actually been established?
 [x] Their distinct topologies overlap functionally enough for the current bounded domain, without guaranteeing identity if conditions shift. --> Exact: comosí is bounded functional sufficiency, not topological identity.
 [ ] Both covenants now hold identical internal edge-topologies for the shared terms. --> That confuses practical overlap with structural identity (§1a.5).
-[ ] They have eliminated semantic entropy to zero across all contexts. --> Metaagnosticism rules out zero absolute entropy (§1a.4).
+[ ] They have eliminated semantic entropy to zero across all contexts. --> Metaagnosticism treats probe-independent certainty across unbounded contexts as operationally unavailable (§1a.4, §1a.6).
 
 AUTHOR: Comosí is functional sufficiency within a bounded domain, not guaranteed identity of underlying edge-structure.
 DIVERGENCE: Treating comosí as identity leaves both parties blind when novel boundary conditions expose hidden divergence.
@@ -100,9 +115,12 @@ We formalize Semantic Entropy $H_s(S \mid \Pi, P)$ of a consistent surface
 signal $S$ relative to a receiving covenant, a **mutually ratified, frozen,
 add-only operational probe suite $\Pi$**, and a domain-plausible prior
 distribution $P([G_R])$ over distinct functional equivalence classes $[G_R]$
-compatible with $S$ ($|\{[G_R]\}| \ge 1$; under the §8b.1 quotient, a class
-$[G_R]$ is compatible with $S$ iff at least one representative $G \in [G_R]$
-satisfies $S$):
+compatible with $S$ ($|\{[G_R]\}| \ge 1$). Under the §8b.1 quotient, a
+configuration $G$ satisfies $S$ ($G \models_{\Pi} S$) iff every behavioral
+constraint in $S$ is consistent with the $\Pi$-probe responses licensed by $G$
+(if $S$ introduces a distinction outside $\Pi$, $\Pi$ is expanded before
+freezing), and a class $[G_R]$ is compatible with $S$ iff at least one
+representative $G \in [G_R]$ satisfies $S$:
 $$H_s(S \mid \Pi, P) = -\sum_{[G_R] \text{ compatible with } S} P([G_R] \mid S) \log_2 P([G_R] \mid S)$$
 Where a domain-plausible prior $P$ is unavailable, unweighted Hartley entropy
 $H_{\max}(S \mid \Pi) = \log_2 |\{[G_R] : [G_R] \text{ is compatible with } S\}|$
@@ -118,13 +136,17 @@ so $H_s \to 0$), probe-suite adequacy is separated from signal clarity: the
 receiver or auditor retains the right to inject distinguishing probes up to DRC
 coverage before freezing $\Pi$ for a cycle (dropping or weakening probes
 mid-cycle is invalid; expanding $\Pi$ monotonically refines or increases $H_s$).
+Because expanding $\Pi$ across cycles can raise $H_s$ or $H_{\max}$ even as
+understanding improves, **cross-cycle comparisons** (including §3a.1iii
+convergence-rate checks) must evaluate against a fixed reference suite
+$\Pi_{\text{ref}}$ or normalize by $\log_2 |\mathcal{C}(\Pi_{\text{ref}})|$.
 
 When $|\{[G_R]\}| = 0$ globally (**Signal Contradiction / Unsatisfiability**),
 $H_s$ is undefined rather than zero; instead of halting in classical global
 collapse, the protocol applies **paraconsistent containment** — isolating a
 **Minimal Unsatisfiable Core (MUC)** and maximal consistent subsets (MCS) so the
-local contradiction hands off directly to Stage 3/4 Divergence Localization and
-Targeted Repair while leaving consistent regions intact.
+local contradiction hands off directly to Stage 3/4 [[Divergence Localization]]
+and [[Targeted Repair]] while leaving consistent regions intact.
 
 Because direct measurement of $H_s(S \mid \Pi, P)$ is constrained by
 metaagnosticism, we operationalize it via the **Behavioral Convergence Proxy
@@ -133,19 +155,22 @@ must be successfully reconstructed and verified by the receiver before they
 reach the Operational Action Threshold [provisional dependency boundary: §8b.1].
 For a single pair of covenants $(C_T, C_R)$, this path count measures pairwise
 reconstruction divergence (analogous to Shannon cross-entropy under prior $P$),
-not intrinsic signal entropy directly: if each independent non-void path also
-exhibits *filtering independence* over rival equivalence classes (eliminating a
-constant fraction $1 - 1/k$ of remaining classes per path with $k > 1$, which
-topological route-independence alone does not guarantee), the required path
-count scales as $O(H_{\max}(S \mid \Pi) / \log_2 k)$ under the Hartley ceiling
-(and tracks $-\log_2 P([G^*]) / \log_2 k$ for the true class $[G^*]$ under a
-skewed prior $P$). Because correlated paths and Anchor-Only Subgraphs inflate
-the count while lucky comosí deflates it, the metric is a **two-sided
-(confounded) estimator** rather than a strict bound; it converges to a reliable
-estimator only when evaluated under minimal interpretive charity (Audit Mode,
-DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against the ratified
-probe suite $\Pi$. Thus, a high path count under those conditions indicates high
-initial semantic entropy. `[PROVISIONAL]`
+not intrinsic signal entropy directly: if each independent non-void path
+exhibits *filtering independence* — eliminating a constant fraction $1 - 1/k$ of
+remaining compatible *classes* by count per path ($k > 1$, which topological
+route-independence alone does not guarantee) — the required path count scales as
+$O(H_{\max}(S \mid \Pi) / \log_2 k)$ under the Hartley ceiling; if each path
+instead eliminates a fraction $1 - 1/k$ of remaining *probability mass* outside
+the true class $[G^*]$ under prior $P$, the count tracks
+$-\log_2 P([G^*]) / \log_2 k$. Because correlated paths and Anchor-Only
+Subgraphs inflate the count while lucky comosí deflates it, the metric is a
+**two-sided (confounded) estimator** rather than a strict bound; it converges to
+a reliable estimator only when evaluated under minimal interpretive charity
+(Audit Mode, DRC → 1.0) along combined Path-Stripping Probes (§2f.5iv) against
+the ratified probe suite $\Pi$. Under those controlled Audit-Mode conditions
+(with correlated paths and lucky comosí excluded), a high path count serves as a
+diagnostic indicator of high initial semantic entropy relative to $\Pi$.
+`[PROVISIONAL]`
 
 - **Worked Toy Calculation ($H_s(S \mid \Pi, P)$):** Suppose four candidate
   topologies $\{[G_1], [G_2], [G_3], [G_4]\}$ are distinguishable by a 2-probe
@@ -171,11 +196,13 @@ monotonically contracting the Hartley ceiling $H_{\max}(S \mid \Pi)$ and
 reducing prior-weighted $H_s(S \mid \Pi, P)$ in expectation by progressively
 constraining the space of consistent receiving-covenant configurations until the
 residual divergence is either negligible for the transmission's purposes, or
-explicitly locatable and typeable when it is not. This is not entropy
-elimination — metaagnosticism establishes that as unachievable — but entropy
-management: bringing the receiving covenant's configuration into a neighborhood
-of the transmitting covenant's configuration that is close enough for the work
-at hand.
+explicitly locatable and typeable when it is not. This is not absolute,
+$\Pi$-independent entropy elimination across all future contexts —
+metaagnosticism treats context-free certainty as operationally unavailable (even
+where $\Pi$-relative entropy $H_s(S \mid \Pi, P)$ contracts to zero under a
+finite probe suite $\Pi$ at $\varepsilon = 0$) — but entropy management:
+bringing the receiving covenant's configuration into a neighborhood of the
+transmitting covenant's configuration that is close enough for the work at hand.
 
 This framing clarifies why natural language's high-entropy character is not
 merely a stylistic inconvenience. Natural language is expressive precisely
@@ -249,12 +276,12 @@ with a single unified algorithmic skeleton:
 
 **1c.1 — Self-to-Future-Self Transmission** A thinker at time *t₁* attempts to
 transmit an idea to their own future state at time *t₂*. The primary failure
-mode is Temporal Drift Divergence: the author's covenant has changed between
+mode is [[Temporal Drift Divergence]]: the author's covenant has changed between
 encoding and decoding such that the originally intended edge-structure is no
 longer recoverable from the encoded signal. The Temporal Stranger
 operationalization (Section 6c) directly addresses this mode. This mode is
 established as the canonical baseline sandbox for v0.9 under the practice of
-**Self-Annotation**: applying GMRTI's Covenant Declaration, edge-typing, and
+**[[Self-Annotation]]**: applying GMRTI's Covenant Declaration, edge-typing, and
 temporal-anchoring checks to one's own notes and artifacts as a single
 practitioner.
 
@@ -274,11 +301,14 @@ boundary: §2d].
 **1c.4 — Developmental Ordering** To prevent over-generalization and manage
 cognitive overhead, the GMRTI mandates a strict developmental ordering:
 Self-Annotation (Self-to-Future-Self) serves as the initial sandbox to generate
-and test conceptual primitives; Community-to-Community (Constitutional Drafting)
-[provisional dependency boundary: §2d] then formalizes these primitives; which
-are subsequently simplified for real-time Self-to-Other dialogue (GMRTI-Mediated
-Dialogue). The framework's operational complexity is scoped accordingly: v0.9
-targets Self-Annotation only, where the cognitive overhead is borne by a single
+and test conceptual primitives; Community-to-Community (**Constitutional
+Drafting**: multi-stakeholder formalization of shared institutional rules and
+[[Artifact Anchor|Artifact Anchors]], §2d) [provisional dependency boundary:
+§2d] then formalizes these primitives; which are subsequently simplified for
+real-time Self-to-Other dialogue (**GMRTI-Mediated Dialogue**: conversational
+repair using Tier 1 coarse tags and lightweight operational probes). The
+framework's operational complexity is scoped accordingly: v0.9 targets
+Self-Annotation only, where the cognitive overhead is borne by a single
 practitioner with full access to their own covenant. Scaling to real-time
 dialogue requires a simplified subset whose specification is deferred until the
 Self-Annotation validation is complete. **N=1 to N≥2 Transfer Boundary:** The
@@ -289,14 +319,22 @@ or interpersonal covenant drift; however, multi-party negotiation protocols
 (`§2d`, `§3e.1v`, `§3g.4`, `§7d`) introduce strategic incentives and
 unobservable priors not present at $N=1$, and remain `[PROVISIONAL]`/`[OPEN]`
 until validated beyond Self-Annotation. **v0.9 Falsification & Baseline
-Criterion:** Self-Annotation is empirically disconfirmed if, in a pre-registered
-comparative trial (~30 invariants with frozen $t_1$ behavioral predictions
-across four arms: bare notes, plain-text rationale comments, GMRTI-annotated,
-and a shuffled-annotation control, evaluated by stateless LLM receivers under a
-fixed Mirror Profile §3a.4 plus a small naive human cohort), the GMRTI arm fails
-to outperform the rationale-comment and shuffled controls on (1) agreement with
-frozen $t_1$ predictions, (2) seeded-error localization time, or (3) net
-verification cost. `[OPEN]`
+Criterion:** While $N=1$ Single-Cue PSP is advisory (`[OPEN]`, §2f.5iv),
+Self-Annotation artifacts are empirically evaluated under Fresh-Session
+isolation where stateless LLM receivers (under a fixed Mirror Profile §3a.4) and
+a naive human cohort act as a **declared proxy for the future self ($t_2$
+Temporal Stranger)** who has lost episodic recall of $t_1$. Self-Annotation is
+empirically disconfirmed if, in a pre-registered comparative trial ($n \ge 30$
+invariants with frozen $t_1$ behavioral predictions across four arms: bare
+notes, plain-text rationale comments, GMRTI-annotated, and a shuffled-annotation
+control), the GMRTI arm fails to demonstrate superiority over both the
+rationale-comment and shuffled controls on primary endpoint (1) agreement with
+frozen $t_1$ predictions (paired exact test, one-sided $\alpha = 0.05$ with
+Holm–Bonferroni correction across the two primary contrasts, minimum target
+effect $\ge +15$ percentage points) or secondary endpoint (2) seeded-error
+localization time (Wilcoxon signed-rank), while maintaining non-inferiority on
+(3) net verification cost (total author plus verifier minutes per invariant).
+`[OPEN]`
 
 ```table
 TITLE: Three Transmission Modes & Developmental Ordering

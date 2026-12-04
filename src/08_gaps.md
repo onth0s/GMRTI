@@ -111,8 +111,9 @@ boxes with declared interface sets. However, natural language covenants exhibit
 holistic interconnectedness: shifts in distant nodes can alter the inferential
 context of interface terms, inducing silent semantic drift inside encapsulated
 clusters without any interface violation having been triggered.
-- *Mitigation & Resolution*: Coupling BTE with Dynamic Re-Anchoring (Section
-  4b.3) and periodic Path-Stripping Probes across encapsulated boundaries.
+- *Mitigation & Resolution*: Coupling BTE with periodic **Boundary-Invariant
+  Re-Probing** (Path-Stripping Probes across encapsulated interfaces) and
+  **Dependency-Tracing Scans** (§2b.2) over external context shifts.
 
 ```table
 TITLE: Active Theoretical Contentions & Mitigations
@@ -120,7 +121,7 @@ TITLE: Active Theoretical Contentions & Mitigations
 |---|---|---|
 | §8b.1 Graph-Space Partitioning | Unobservable private graph individuation | Audit-Mode exact equivalence ($\varepsilon = 0$) quotient partition |
 | §8b.2 Mirror-Prior Synchronization | Adversarial LLM shares authorial blind spots | Cross-family audits + opposed prompts + naive human cohort + agreement stats |
-| §8b.3 Holistic Boundary Leakage | Distant shifts alter encapsulated interface terms | [[Dynamic Re-Anchoring]] + periodic [[Path-Stripping Probing]] |
+| §8b.3 Holistic Boundary Leakage | Distant shifts alter encapsulated interface terms | Boundary-Invariant Re-Probing + [[Dependency-Tracing Scan]] |
 ```
 
 ### 8c — Refinement Agenda `[STABLE]`
@@ -144,7 +145,11 @@ bedrock, and shows exactly where the next round of testing belongs.
 
 **8d.1** The GMRTI synthesizes and operationalizes insights from several
     established traditions without claiming to invent them in isolation:
-    indeterminacy of translation and holism (Quine), inferentialism and the
+    indeterminacy of translation and holism (Quine), explication of inexact
+    concepts into exact ones (Carnap, grounding Refinement), rule-following
+    indeterminacy (Wittgenstein, motivating comosí and the Mirror Profile
+    regress), coordination conventions (Lewis), structure-mapping analogy
+    (Gentner, grounding allegory-as-functor), inferentialism and the
     game of giving and asking for reasons (Sellars, Brandom), radical
     interpretation and triangulation (Davidson), pragmatic implicature and
     relevance (Grice, Sperber & Wilson), common ground and coordination (Clark),

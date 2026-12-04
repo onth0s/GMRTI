@@ -24,8 +24,8 @@ def test_assemble_pebble_document_success(base_dir):
 def test_pebble_contains_science_preamble(base_dir):
     doc = assemble_pebble_document(base_dir)
     assert "Humans are creatures of Science." in doc
-    assert "Epistemology didn't begin with Newton" in doc
-    assert "Science began with burning meat" in doc
+    assert "Think of how practical know-how grows:" in doc
+    assert "cooking food over fire" in doc
     assert "And there must be a Science of Understanding." in doc
 
 

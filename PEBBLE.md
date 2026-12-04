@@ -9,9 +9,7 @@
 
 ### 0.0 — Why This Exists
 
-Humans are creatures of Science. Epistemology didn't begin with Newton describing the motion of rolling balls down slopes nor the orbital trajectories of celestial objects that have been shaping human myth for as long as we were capable of looking at the sky. No. Science began with burning meat and learning it tasted better that way. Crushing rock and dirt and learning that it could be heated and combined into better things. Planting seeds on the ground and learning that that place now belonged to you and your peers.
-
-And passing it along. And teaching it to your kids.
+Humans are creatures of Science. Think of how practical know-how grows: cooking food over fire, shaping rock and clay into tools, planting seeds and tending crops — and passing those lessons along to the next generation.
 
 Humans are creatures of Science. And there must be a Science of Understanding. It has been long enough. It's time to pass it on to future generations.
 
@@ -45,6 +43,10 @@ Misunderstanding is not just uncomfortable — it is dangerous at scale. When pe
 
 Misunderstanding happens across three scales: talking to your own future self through old notes ([[Temporal Stranger]]), talking to another person right now, and translating ideas between whole communities ([[Federated Graph]]). The GMRTI starts with notes to yourself first because it is the safest place to practice before scaling up.
 
+> **Allegory: The Sealed Map Bag**
+>
+> `Route: two hikers comparing sketches through a fog -> matching landmarks on tested trails without ever seeing inside each other's bags.` Two hikers trying to meet in thick fog can call out turns and check whether they pass the same bridges and signposts, without ever being able to open each other's backpacks to compare the exact maps drawn inside. [[Metaagnosticism|Metaagnosticism]] means never pretending you have seen inside the other person's bag — only testing whether the landmarks you both reach match well enough for the trail ahead.
+
 > **Allegory: The Commercial Purchase**
 >
 > `Route: customer bills <-> shopkeeper bread -> bounded exchange despite diverging concepts of money/fairness.` A customer walks into a corner shop and buys a loaf of bread. She hands over the asked-for bills and walks out with the bread. Everything goes smoothly, even if the two people have completely different ideas about what "money" or "fairness" really means. Because their words and actions fit together well enough for buying bread, it works *as if* ([[Comosí|comosí]]) they shared the exact same [[Semantic Covenant|inner dictionary]].
@@ -75,7 +77,7 @@ A group or an organization doesn't have a single shared brain. Instead, they sha
 
 ### 2e — Rational Agnosticism as Operational Posture
 
-When testing how well you explained something, pretend you are a robot: use only the exact words on the page, and add nothing from your own memory or friendly guesses. If the meaning still gets through, your explanation is solid.
+When testing how well you explained something, pretend you are a robot: use only the exact words on the page, and add nothing from your own memory or friendly guesses. If the meaning still gets through, your explanation is off to a strong start — though important claims still need more than one independent check.
 
 ### 2f — Polyphonic Encoding
 
@@ -227,7 +229,7 @@ Once two people understand an idea clearly, a Constructo-Pragmatist Definition t
 
 > **Allegory: The Referee's Whistle and Rulebook**
 >
-> `Route: active chess game + clear resignation -> immediate game end + scoresheet recording -> concrete 7-tuple CPD.` Two chess players do not need to agree on the philosophy of defeat or honor for a resignation to work. They only need to share the concrete rulebook setup: a real game is underway, only a player can resign, tipping the king stops the clock, the referee records the score, and the match ends cleanly without ending the game of chess itself. Giving an idea clear steps, rules, and an ending ([[Constructo-Pragmatist Definition (CPD)|CPD]]) is how people coordinate in practice without having to agree on everything in their heads.
+> `Route: active chess game + clear resignation -> immediate game end + scoresheet recording -> concrete 7-tuple CPD.` Two chess players do not need to agree on the philosophy of defeat or honor for a resignation to work. They only need to share the concrete rulebook setup: a real game is underway, only a player can resign, a clear resignation ends the match immediately, the referee records the score, and the match ends cleanly without ending the game of chess itself. Giving an idea clear steps, rules, and an ending ([[Constructo-Pragmatist Definition (CPD)|CPD]]) is how people coordinate in practice without having to agree on everything in their heads.
 
 ---
 
@@ -413,10 +415,11 @@ still satisfies the [[Operational Action Threshold]]. `[STABLE]`
 #### * Syntactic Edge-Forcing
 A transmission fidelity mechanism in which the grammatical or compositional
 structure of an expression compels the receiver to traverse a specific
-relational path through semantic space in order to decode the expression. In the
-v0.9 prototype, this is approximated via **Edge-Annotation** using canonical
+relational path through semantic space in order to decode the expression
+(`[STABLE]` as instantiated in formal mathematical notation, §2g.5). In the v0.9
+prose prototype, this is approximated via **Edge-Annotation** using canonical
 relational operators (e.g. `[->causal]`, `[->inferential]`) in key structural
-claims (§2g.4). `[STABLE]`
+claims (§2g.4 `[PROVISIONAL]`).
 
 #### * Edge Taxonomy
 The partitioned classification of relation-types. Operates as a two-tiered

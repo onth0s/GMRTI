@@ -9,25 +9,58 @@ structural debt, or this model must be deliberately evolved.
 
 ### Aa — Irreducible Domain Entities
 *(Each entity inherits its epistemic status from its governing section:
-`[STABLE]` unless explicitly marked `[PROVISIONAL]` below.)* **Aa.1 Semantic
-Covenant**: The unique, accumulated configuration of relational edges and
-conceptual regions held by a transmitting or receiving entity. It is the
-fundamental bounded context of meaning.
+`[STABLE]` unless explicitly marked `[PROVISIONAL]` below.)*
 
-**Aa.2 Topological Network**: The field-like structural model of a covenant.
-Concepts are emergent densities in this field, not self-subsistent particles.
+**Aa.0 Declared Axioms of the GMRTI Treatise** *(per §3b.1, §6a.2, and §2f.4iii,
+every treatise-level foundational commitment is declared explicitly with at
+least two structurally independent non-`[PLAIN]` polyphonic routes)*:
+1. **Operationalist Equivalence Axiom** (`[PROVISIONAL]`, §3c.3, §8b.1):
+   Understanding is operationally individuated by $\Pi$-behavioral
+   indistinguishability across declared boundary conditions, setting private
+   phenomenological content aside (§5a.1iv). *Polyphonic routes:* (a) formal
+   $\varepsilon = 0$ quotient partition (§8b.1); (b) Sealed Light Switch Box
+   allegory (§8b.1i).
+2. **Edge-Primacy Modeling Axiom** (§2a.1 operational `[STABLE]`; §2a.2–§2a.4
+   pure-relational ontology `[PROVISIONAL]`): Covenants are modeled as typed,
+   weighted directed hypergraphs where concepts are treated as dense
+   edge-regions.
+   *Polyphonic routes:* (a) hypergraph incidence formalism (§2a.1); (b)
+   Whirlpool
+   in the River allegory (§2a.4iv).
+3. **Metaagnostic Posture Axiom** (`[STABLE][RECURSIVE]`, §1a.4): Context-free,
+   probe-independent certainty across unbounded contexts is treated as
+   operationally unavailable. *Polyphonic routes:* (a) §1a.4 epistemic regress
+   and Mirror-posture constraint (§2e.1); (b) Sealed Map Bag allegory (§1a.4i).
+4. **Conflict-Decomposition & Normative Scope Axiom** (`[PROVISIONAL]`,
+   §7a.1i, §7b.1, §7c.2): Conflict is analyzed across five working sources
+   (transmission, axiomatic, empirical, scarcity, incentive), paired with
+   explicitly declared treatise commitments to civilizational survival (§7b.1)
+   and epistemic pluralism against forced homogenization (§7c.2). *Polyphonic
+   routes:* (a) §7a.1 structural decomposition + GMCR/CPD handoff; (b) §7b.2i /
+   §7d.4i domain instantiations.
 
-**Aa.3 Edge (and Edge Taxonomy)**: The primitive relational event from which all
-structure is built (e.g., Inferential, Causal, Procedural, Normative). Meaning
-resides in the edge, not the atom.
+**Aa.1 Semantic Covenant**: The unique, accumulated configuration of relational
+edges and conceptual regions held by a transmitting or receiving entity. It is
+the fundamental bounded context of meaning.
+
+**Aa.2 Topological Network** `[PROVISIONAL]`: The field-like structural model of
+a covenant. Ontologically, concepts are treated as emergent densities in this
+field rather than self-subsistent particles (§2a.2–§2a.4; operational hypergraph
+encoding convention §2a.1 remains `[STABLE]`).
+
+**Aa.3 Edge (and Edge Taxonomy)** `[PROVISIONAL]`: The primitive relational
+event from which pure-relational structure is built (§2a.4; operational typed
+hyperedge taxonomy §2a.5 remains `[STABLE]`). Meaning resides in the edge, not
+the atom.
 
 **Aa.4 Topological Depth**: The dependency hierarchy of the network, divided
 into Surface Subgraphs, Structural Subgraphs, and Axiomatic Edge-Clusters.
 
-**Aa.5 Semantic Entropy**: The log-measure of structural ambiguity in a
-transmitted signal ($H_s(S) = \log_2 |\{[G_R]\}|$); the log-count of distinct
-functional equivalence classes of receiving-covenant edge-configurations
-compatible with the signal under the §8b.1 quotient.
+**Aa.5 Semantic Entropy** `[PROVISIONAL]`: The prior-weighted Shannon entropy
+$H_s(S \mid \Pi, P) = -\sum P([G_R] \mid S) \log_2 P([G_R] \mid S)$ over
+functional equivalence classes of receiving-covenant configurations compatible
+with signal $S$ under the §8b.1 quotient, bounded above by the unweighted
+Hartley ceiling $H_{\max}(S \mid \Pi) = \log_2 |\{[G_R]\}|$ (§1a.6).
 
 **Aa.6 Divergence**: A topological or temporal failure in transmission between
 covenants. Primary types include Anchor-Only Subgraph, Edge Divergence (and
@@ -40,15 +73,17 @@ practical coordination, though not a guarantee of semantic identity.
 independent edge-paths to the same semantic destination to combat semantic
 entropy and redundancy-masking.
 
-**Aa.9 Syntactic Edge-Forcing**: Constraining the receiving covenant's
-interpretation by building mandatory edge-traversals directly into the
-grammatical or compositional structure of the expression.
+**Aa.9 Syntactic Edge-Forcing** `[PROVISIONAL]`: Constraining the receiving
+covenant's interpretation by building mandatory edge-traversals directly into
+the grammatical or compositional structure of the expression (realized in formal
+notation §2g.5 `[STABLE]`; approximated via Edge-Annotation §2g.4
+`[PROVISIONAL]` in v0.9 prose).
 
 **Aa.10 Just-In-Time Ontological Marking (JIT-OM)**: The retroactive, local
 labeling of concept-types (§5a.4) and Tier 2 edge-types (§2a.5) deployed
 specifically when Edge Divergence or Edge-Type Misattribution is detected.
 
-**Aa.11 The Refinement Cycle (The Algorithm)**: The recursive
+**Aa.11 The [[Refinement]] Cycle (The Algorithm)**: The recursive
 diagnostic-and-reconstruction sequence (Covenant Declaration -> Generative
 Reconstruction -> Divergence Localization -> Targeted Repair -> Irreducibility).
 
@@ -58,11 +93,12 @@ $\langle P, \Sigma, T, I, E, Y, \Omega \rangle$ transforming refined semantic
 concepts into bounded, executable operational architectures within declared
 domains.
 
-**Aa.13 Allegorical Polyphony (Allegory)**: A concrete, domain-bounded
-polyphonic-encoding path whose intermediate nodes and edges reside in an
-accessible operational domain, preserving relational structure via a
-structure-preserving morphism (functor) to an abstract target concept to reduce
-transmission entropy.
+**Aa.13 [[Allegory (Worked Instantiation)|Allegorical Polyphony (Allegory)]]**
+`[STABLE]` [provisional dependency boundary: §1a.6, §8b.1]: A concrete,
+domain-bounded polyphonic-encoding path whose intermediate nodes and edges
+reside in an accessible operational domain, intended to preserve relational
+structure via a structure-preserving morphism (functor) to an abstract target
+concept to reduce transmission entropy.
 
 **Aa.14 Domain Risk Coefficient (DRC)**: The domain-assigned risk posture
 calibrating interpretive charity and verification depth across Generative,
